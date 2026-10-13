@@ -1,0 +1,23 @@
+{
+  "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+  "output_dir": "dataset/processed/iotid20",
+  "split_dir": "dataset/splits/iotid20",
+  "target": "Cat",
+  "classes": ["Normal", "DoS", "Mirai", "Scan", "MITM ARP Spoofing"],
+  "seed": 42,
+  "split": {"train": 0.8, "validation": 0.1, "test": 0.1},
+  "invalid_numeric_policy": "replace_with_zero",
+  "duplicate_policy": "keep_first_exact_raw_record",
+  "conflicting_labels_policy": "keep_in_same_split",
+  "split_strategy": "group_by_cleaned_features_greedy_class_balance",
+  "feature_source": "Albulayhi et al. (2022), Table 2 printed UMF indices, mapped assuming original IoTID20 column order; Flow_ID and Timestamp excluded. Mapping is an implementation assumption, not verified author code.",
+  "features": [
+    "Dst_Port", "Src_Port", "Idle_Max", "Flow_IAT_Max", "Flow_Pkts/s",
+    "Init_Bwd_Win_Byts", "Subflow_Bwd_Byts", "TotLen_Bwd_Pkts",
+    "Subflow_Fwd_Byts", "TotLen_Fwd_Pkts", "Fwd_Seg_Size_Avg",
+    "Fwd_Pkt_Len_Mean", "Idle_Mean", "Fwd_Pkt_Len_Max", "Pkt_Size_Avg",
+    "Flow_IAT_Mean", "Bwd_Pkts/s", "Fwd_Pkt_Len_Std", "Bwd_IAT_Std",
+    "ACK_Flag_Cnt", "Bwd_IAT_Max", "Fwd_Pkt_Len_Min", "Pkt_Len_Var",
+    "Pkt_Len_Std", "Protocol", "Bwd_IAT_Tot"
+  ]
+}
