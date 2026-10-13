@@ -1,0 +1,150 @@
+{
+  "model": "RandomForestClassifier",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "data_config": {
+    "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+    "output_dir": "dataset/processed/iotid20",
+    "split_dir": "dataset/splits/iotid20",
+    "target": "Cat",
+    "classes": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "seed": 42,
+    "split": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "invalid_numeric_policy": "replace_with_zero",
+    "duplicate_policy": "keep_first_exact_raw_record",
+    "conflicting_labels_policy": "keep_in_same_split",
+    "split_strategy": "group_by_cleaned_features_greedy_class_balance",
+    "feature_source": "Albulayhi et al. (2022), Table 2 printed UMF indices, mapped assuming original IoTID20 column order; Flow_ID and Timestamp excluded. Mapping is an implementation assumption, not verified author code.",
+    "features": [
+      "Dst_Port",
+      "Src_Port",
+      "Idle_Max",
+      "Flow_IAT_Max",
+      "Flow_Pkts/s",
+      "Init_Bwd_Win_Byts",
+      "Subflow_Bwd_Byts",
+      "TotLen_Bwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "TotLen_Fwd_Pkts",
+      "Fwd_Seg_Size_Avg",
+      "Fwd_Pkt_Len_Mean",
+      "Idle_Mean",
+      "Fwd_Pkt_Len_Max",
+      "Pkt_Size_Avg",
+      "Flow_IAT_Mean",
+      "Bwd_Pkts/s",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_IAT_Std",
+      "ACK_Flag_Cnt",
+      "Bwd_IAT_Max",
+      "Fwd_Pkt_Len_Min",
+      "Pkt_Len_Var",
+      "Pkt_Len_Std",
+      "Protocol",
+      "Bwd_IAT_Tot"
+    ]
+  },
+  "features": [
+    "Dst_Port",
+    "Src_Port",
+    "Idle_Max",
+    "Flow_IAT_Max",
+    "Flow_Pkts/s",
+    "Init_Bwd_Win_Byts",
+    "Subflow_Bwd_Byts",
+    "TotLen_Bwd_Pkts",
+    "Subflow_Fwd_Byts",
+    "TotLen_Fwd_Pkts",
+    "Fwd_Seg_Size_Avg",
+    "Fwd_Pkt_Len_Mean",
+    "Idle_Mean",
+    "Fwd_Pkt_Len_Max",
+    "Pkt_Size_Avg",
+    "Flow_IAT_Mean",
+    "Bwd_Pkts/s",
+    "Fwd_Pkt_Len_Std",
+    "Bwd_IAT_Std",
+    "ACK_Flag_Cnt",
+    "Bwd_IAT_Max",
+    "Fwd_Pkt_Len_Min",
+    "Pkt_Len_Var",
+    "Pkt_Len_Std",
+    "Protocol",
+    "Bwd_IAT_Tot"
+  ],
+  "target": "Cat",
+  "classes": [
+    "DoS",
+    "MITM ARP Spoofing",
+    "Mirai",
+    "Normal",
+    "Scan"
+  ],
+  "report_class_order": [
+    "Normal",
+    "DoS",
+    "Mirai",
+    "Scan",
+    "MITM ARP Spoofing"
+  ],
+  "normal_class": "Normal",
+  "input_dtype": "float32",
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "training_rows": 369554,
+  "training_class_counts": {
+    "Mirai": 225079,
+    "DoS": 47512,
+    "Scan": 45395,
+    "Normal": 30878,
+    "MITM ARP Spoofing": 20690
+  },
+  "train_seconds": 9.740919666999616,
+  "train_csv_sha256": "33bb3e5c85297c944476d751f3db7377ed2353dec3bbd59fe5caf4ce3b99fb86",
+  "preprocessing": {
+    "invalid_numeric_values": "replace_with_zero upstream",
+    "scaling": "none",
+    "metadata_excluded": [
+      "row_id"
+    ]
+  },
+  "notes": [
+    "Fit uses train only; validation/test are not loaded.",
+    "Probabilities are uncalibrated; attack_score = 1 - P(Normal)."
+  ],
+  "model_file_bytes": 10546422,
+  "model_sha256": "c61c4c2a262628db7f6a6fb477ad82a84abc266827985b34b680753aae960aca"
+}
