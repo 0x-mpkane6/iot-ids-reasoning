@@ -3,3 +3,4 @@ dataset/raw/iotid20/*
 __pycache__/
 *.pyc
 .venv/
+artifacts/
