@@ -1,0 +1,5 @@
+dataset/raw/iotid20/*
+!dataset/raw/iotid20/README.md
+__pycache__/
+*.pyc
+.venv/

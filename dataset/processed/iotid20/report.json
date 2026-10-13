@@ -1,0 +1,147 @@
+{
+  "config": {
+    "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+    "output_dir": "dataset/processed/iotid20",
+    "split_dir": "dataset/splits/iotid20",
+    "target": "Cat",
+    "classes": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "seed": 42,
+    "split": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "invalid_numeric_policy": "replace_with_zero",
+    "duplicate_policy": "keep_first_exact_raw_record",
+    "conflicting_labels_policy": "keep_in_same_split",
+    "split_strategy": "group_by_cleaned_features_greedy_class_balance",
+    "feature_source": "Albulayhi et al. (2022), Table 2 printed UMF indices, mapped assuming original IoTID20 column order; Flow_ID and Timestamp excluded. Mapping is an implementation assumption, not verified author code.",
+    "features": [
+      "Dst_Port",
+      "Src_Port",
+      "Idle_Max",
+      "Flow_IAT_Max",
+      "Flow_Pkts/s",
+      "Init_Bwd_Win_Byts",
+      "Subflow_Bwd_Byts",
+      "TotLen_Bwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "TotLen_Fwd_Pkts",
+      "Fwd_Seg_Size_Avg",
+      "Fwd_Pkt_Len_Mean",
+      "Idle_Mean",
+      "Fwd_Pkt_Len_Max",
+      "Pkt_Size_Avg",
+      "Flow_IAT_Mean",
+      "Bwd_Pkts/s",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_IAT_Std",
+      "ACK_Flag_Cnt",
+      "Bwd_IAT_Max",
+      "Fwd_Pkt_Len_Min",
+      "Pkt_Len_Var",
+      "Pkt_Len_Std",
+      "Protocol",
+      "Bwd_IAT_Tot"
+    ]
+  },
+  "raw_sha256": "2b4df767b8fb0986cfb3f819ec13c4237e27789d4764de111ab0292758cc3749",
+  "raw_rows": 625783,
+  "raw_class_counts": {
+    "Mirai": 415677,
+    "DoS": 59391,
+    "Scan": 75265,
+    "Normal": 40073,
+    "MITM ARP Spoofing": 35377
+  },
+  "retained_class_counts": {
+    "Mirai": 281349,
+    "DoS": 59390,
+    "Scan": 56744,
+    "Normal": 38598,
+    "MITM ARP Spoofing": 25862
+  },
+  "exact_raw_duplicate_rows_removed": 163840,
+  "unique_feature_vectors": 252462,
+  "repeated_feature_vector_rows_kept": 209481,
+  "conflicting_feature_vector_groups_kept": 114,
+  "rows_in_conflicting_groups_kept": 1852,
+  "largest_feature_group_rows": 369,
+  "retained_rows": 461943,
+  "total_rows_excluded": 163840,
+  "invalid_values_replaced_by_zero": {
+    "Flow_Pkts/s": 323
+  },
+  "constant_features_in_retained_data": [],
+  "split_class_counts": {
+    "train": {
+      "Mirai": 225079,
+      "MITM ARP Spoofing": 20690,
+      "Scan": 45395,
+      "Normal": 30878,
+      "DoS": 47512
+    },
+    "validation": {
+      "Scan": 5675,
+      "Mirai": 28135,
+      "MITM ARP Spoofing": 2586,
+      "Normal": 3860,
+      "DoS": 5939
+    },
+    "test": {
+      "Scan": 5674,
+      "Mirai": 28135,
+      "MITM ARP Spoofing": 2586,
+      "Normal": 3860,
+      "DoS": 5939
+    }
+  },
+  "split_rows": {
+    "train": 369554,
+    "validation": 46195,
+    "test": 46194
+  },
+  "actual_split_ratios": {
+    "train": 0.7999991340923014,
+    "validation": 0.1000015153384725,
+    "test": 0.09999935056922607
+  },
+  "actual_split_ratios_by_class": {
+    "train": {
+      "Normal": 0.7999896367687445,
+      "DoS": 0.8,
+      "Mirai": 0.7999992891391119,
+      "Scan": 0.79999647539828,
+      "MITM ARP Spoofing": 0.8000154667079112
+    },
+    "validation": {
+      "Normal": 0.10000518161562776,
+      "DoS": 0.1,
+      "Mirai": 0.10000035543044404,
+      "Scan": 0.10001057380516001,
+      "MITM ARP Spoofing": 0.0999922666460444
+    },
+    "test": {
+      "Normal": 0.10000518161562776,
+      "DoS": 0.1,
+      "Mirai": 0.10000035543044404,
+      "Scan": 0.09999295079656,
+      "MITM ARP Spoofing": 0.0999922666460444
+    }
+  },
+  "notes": [
+    "Seeded greedy group split targeting 80/10/10 per class; exact proportions are not guaranteed.",
+    "Only full original CSV records matching every parsed field are deduplicated, before numeric cleaning.",
+    "All records with identical cleaned 26-feature vectors stay in one split, including conflicting labels.",
+    "This is not session-independent evaluation and does not eliminate near-duplicate leakage.",
+    "No scaler, feature ranking, or resampling is fitted here.",
+    "row_id is metadata and MUST be excluded from model inputs.",
+    "Output rows remain in source order; shuffle training batches if needed."
+  ]
+}
