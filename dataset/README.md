@@ -66,6 +66,18 @@ vì chạy lại bước chia với config khác.
 
 ## Chạy lại
 
+Thống kê độc lập các CSV processed hiện tại (không thay đổi dữ liệu):
+
+```bash
+python3 scripts/statistics_iotid20.py
+```
+
+Kết quả ghi vào `processed/iotid20/statistics.json`: số mẫu và phân bố nhãn từng
+tập, thống kê feature (min/max/mean/std), giá trị thiếu/không hợp lệ, duplicate,
+nhóm float32 trùng giữa các tập và nhãn mâu thuẫn. File này tách biệt với
+`report.json` do bước prepare tạo. Thông tin raw trong statistics chỉ tham chiếu
+báo cáo prepare, không phải một lần audit raw mới. Script chỉ cần Python stdlib.
+
 Từ thư mục gốc repo:
 
 ```bash

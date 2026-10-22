@@ -1,0 +1,1922 @@
+{
+  "generated_at_utc": "2026-10-22T01:24:13.136358+00:00",
+  "feature_count": 79,
+  "features": [
+    "Src_Port",
+    "Dst_Port",
+    "Protocol",
+    "Flow_Duration",
+    "Tot_Fwd_Pkts",
+    "Tot_Bwd_Pkts",
+    "TotLen_Fwd_Pkts",
+    "TotLen_Bwd_Pkts",
+    "Fwd_Pkt_Len_Max",
+    "Fwd_Pkt_Len_Min",
+    "Fwd_Pkt_Len_Mean",
+    "Fwd_Pkt_Len_Std",
+    "Bwd_Pkt_Len_Max",
+    "Bwd_Pkt_Len_Min",
+    "Bwd_Pkt_Len_Mean",
+    "Bwd_Pkt_Len_Std",
+    "Flow_Byts/s",
+    "Flow_Pkts/s",
+    "Flow_IAT_Mean",
+    "Flow_IAT_Std",
+    "Flow_IAT_Max",
+    "Flow_IAT_Min",
+    "Fwd_IAT_Tot",
+    "Fwd_IAT_Mean",
+    "Fwd_IAT_Std",
+    "Fwd_IAT_Max",
+    "Fwd_IAT_Min",
+    "Bwd_IAT_Tot",
+    "Bwd_IAT_Mean",
+    "Bwd_IAT_Std",
+    "Bwd_IAT_Max",
+    "Bwd_IAT_Min",
+    "Fwd_PSH_Flags",
+    "Bwd_PSH_Flags",
+    "Fwd_URG_Flags",
+    "Bwd_URG_Flags",
+    "Fwd_Header_Len",
+    "Bwd_Header_Len",
+    "Fwd_Pkts/s",
+    "Bwd_Pkts/s",
+    "Pkt_Len_Min",
+    "Pkt_Len_Max",
+    "Pkt_Len_Mean",
+    "Pkt_Len_Std",
+    "Pkt_Len_Var",
+    "FIN_Flag_Cnt",
+    "SYN_Flag_Cnt",
+    "RST_Flag_Cnt",
+    "PSH_Flag_Cnt",
+    "ACK_Flag_Cnt",
+    "URG_Flag_Cnt",
+    "CWE_Flag_Count",
+    "ECE_Flag_Cnt",
+    "Down/Up_Ratio",
+    "Pkt_Size_Avg",
+    "Fwd_Seg_Size_Avg",
+    "Bwd_Seg_Size_Avg",
+    "Fwd_Byts/b_Avg",
+    "Fwd_Pkts/b_Avg",
+    "Fwd_Blk_Rate_Avg",
+    "Bwd_Byts/b_Avg",
+    "Bwd_Pkts/b_Avg",
+    "Bwd_Blk_Rate_Avg",
+    "Subflow_Fwd_Pkts",
+    "Subflow_Fwd_Byts",
+    "Subflow_Bwd_Pkts",
+    "Subflow_Bwd_Byts",
+    "Init_Fwd_Win_Byts",
+    "Init_Bwd_Win_Byts",
+    "Fwd_Act_Data_Pkts",
+    "Fwd_Seg_Size_Min",
+    "Active_Mean",
+    "Active_Std",
+    "Active_Max",
+    "Active_Min",
+    "Idle_Mean",
+    "Idle_Std",
+    "Idle_Max",
+    "Idle_Min"
+  ],
+  "target": "Cat",
+  "total_samples": 461943,
+  "unique_row_ids": 461943,
+  "class_counts": {
+    "Mirai": 281349,
+    "DoS": 59390,
+    "Scan": 56744,
+    "Normal": 38598,
+    "MITM ARP Spoofing": 25862
+  },
+  "class_percentages": {
+    "Mirai": 60.90556627116332,
+    "DoS": 12.856564554501313,
+    "Scan": 12.283766611898004,
+    "Normal": 8.355576337340322,
+    "MITM ARP Spoofing": 5.598526225097036
+  },
+  "actual_split_ratios": {
+    "train": 0.7999991340923014,
+    "validation": 0.1000015153384725,
+    "test": 0.09999935056922607
+  },
+  "splits": {
+    "train": {
+      "path": "dataset/processed/iotid20/train.csv",
+      "file_bytes": 161382867,
+      "sha256": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+      "samples": 369554,
+      "class_counts": {
+        "Mirai": 225079,
+        "DoS": 47512,
+        "Scan": 45395,
+        "Normal": 30878,
+        "MITM ARP Spoofing": 20690
+      },
+      "class_percentages": {
+        "Mirai": 60.90557807519334,
+        "DoS": 12.856578470264155,
+        "Scan": 12.283725788382753,
+        "Normal": 8.355477142717978,
+        "MITM ARP Spoofing": 5.59864052344177
+      },
+      "missing_expected_classes": [],
+      "unexpected_classes": [],
+      "missing_values": {},
+      "non_numeric_values": {},
+      "nonfinite_or_float32_overflow_values": {},
+      "invalid_values_total": 0,
+      "duplicate_records_excluding_row_id": 198955,
+      "repeated_float32_feature_vector_rows": 199079,
+      "duplicate_row_ids_within_split": 0,
+      "row_id_occurrences_in_previous_splits": 0,
+      "constant_features": [
+        "Fwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Init_Fwd_Win_Byts",
+        "Fwd_Seg_Size_Min"
+      ],
+      "feature_statistics": {
+        "Src_Port": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 65402.0,
+          "mean": 35141.64996184564,
+          "population_std": 24688.45392609226
+        },
+        "Dst_Port": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 64955.0,
+          "mean": 15941.371631750673,
+          "population_std": 17219.320657177468
+        },
+        "Protocol": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 17.0,
+          "mean": 9.894475502903648,
+          "population_std": 5.368368644830777
+        },
+        "Flow_Duration": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99966.0,
+          "mean": 811.5804916196265,
+          "population_std": 4035.53722324
+        },
+        "Tot_Fwd_Pkts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 186.0,
+          "mean": 1.5303879811881342,
+          "population_std": 3.856341872239176
+        },
+        "Tot_Bwd_Pkts": {
+          "finite_count": 369554,
+          "min": 1.0,
+          "max": 317.0,
+          "mean": 1.4875309156442815,
+          "population_std": 0.9658116146183067
+        },
+        "TotLen_Fwd_Pkts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 109846.0,
+          "mean": 498.5536538638525,
+          "population_std": 1188.221569021293
+        },
+        "TotLen_Bwd_Pkts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 438302.0,
+          "mean": 828.7988034224805,
+          "population_std": 1360.8406485521782
+        },
+        "Fwd_Pkt_Len_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 333.6974325808881,
+          "population_std": 584.1691016560559
+        },
+        "Fwd_Pkt_Len_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 286.70832138198676,
+          "population_std": 544.9917829880973
+        },
+        "Fwd_Pkt_Len_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 313.6885909512651,
+          "population_std": 556.404889155194
+        },
+        "Fwd_Pkt_Len_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1032.3758544921875,
+          "mean": 29.879263801827406,
+          "population_std": 150.78299485333875
+        },
+        "Bwd_Pkt_Len_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 604.8441770349881,
+          "population_std": 685.3280022553232
+        },
+        "Bwd_Pkt_Len_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 506.0531884379449,
+          "population_std": 661.1963915848019
+        },
+        "Bwd_Pkt_Len_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 557.7952645411922,
+          "population_std": 652.3192847513421
+        },
+        "Bwd_Pkt_Len_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1032.3758544921875,
+          "mean": 66.89938892250592,
+          "population_std": 235.26220692371388
+        },
+        "Flow_Byts/s": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 4065999872.0,
+          "mean": 10897252.157986946,
+          "population_std": 21168039.752124086
+        },
+        "Flow_Pkts/s": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 4000000.0,
+          "mean": 77967.59512151587,
+          "population_std": 219334.47548626983
+        },
+        "Flow_IAT_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97593.0,
+          "mean": 620.6734478770795,
+          "population_std": 2193.9617450745227
+        },
+        "Flow_IAT_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 67901.34375,
+          "mean": 83.26454080196203,
+          "population_std": 1355.7095112478764
+        },
+        "Flow_IAT_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97689.0,
+          "mean": 728.5153725842376,
+          "population_std": 3317.210063351717
+        },
+        "Flow_IAT_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97593.0,
+          "mean": 567.4042602704883,
+          "population_std": 1990.8642643474534
+        },
+        "Fwd_IAT_Tot": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99676.0,
+          "mean": 126.12426059520196,
+          "population_std": 2538.7009693657737
+        },
+        "Fwd_IAT_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 98135.0,
+          "mean": 64.28564505694132,
+          "population_std": 1396.5079914896442
+        },
+        "Fwd_IAT_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 70374.09375,
+          "mean": 36.3415730263588,
+          "population_std": 1115.2003059222136
+        },
+        "Fwd_IAT_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99600.0,
+          "mean": 106.25358675592567,
+          "population_std": 2229.64846330254
+        },
+        "Fwd_IAT_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 98135.0,
+          "mean": 40.848999063735704,
+          "population_std": 1148.3364552947355
+        },
+        "Bwd_IAT_Tot": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99957.0,
+          "mean": 684.1578199667896,
+          "population_std": 3634.987080941943
+        },
+        "Bwd_IAT_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99779.0,
+          "mean": 594.9376188614461,
+          "population_std": 2607.850454443085
+        },
+        "Bwd_IAT_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 68998.0625,
+          "mean": 38.15521756969375,
+          "population_std": 942.4984087452165
+        },
+        "Bwd_IAT_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99779.0,
+          "mean": 646.7611607504884,
+          "population_std": 3184.7509925562686
+        },
+        "Bwd_IAT_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 99779.0,
+          "mean": 570.8198937097162,
+          "population_std": 2531.897740660963
+        },
+        "Fwd_PSH_Flags": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_PSH_Flags": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.023154938114592672,
+          "population_std": 0.1503954352881137
+        },
+        "Fwd_URG_Flags": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_URG_Flags": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 4.05894673038314e-05,
+          "population_std": 0.0063708570694197
+        },
+        "Fwd_Header_Len": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 2560.0,
+          "mean": 21.228561996352163,
+          "population_std": 39.5627951785723
+        },
+        "Bwd_Header_Len": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 10144.0,
+          "mean": 33.994209235997296,
+          "population_std": 31.97331328855993
+        },
+        "Fwd_Pkts/s": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 3000000.0,
+          "mean": 49104.437265513654,
+          "population_std": 158283.78885295993
+        },
+        "Bwd_Pkts/s": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1000000.0,
+          "mean": 28863.157860373423,
+          "population_std": 81800.22637972097
+        },
+        "Pkt_Len_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 425.6629640052612,
+          "population_std": 620.6276565835288
+        },
+        "Pkt_Len_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 621.91165567144,
+          "population_std": 689.0019813203199
+        },
+        "Pkt_Len_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 553.8491324631577,
+          "population_std": 633.8342158177409
+        },
+        "Pkt_Len_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 842.931396484375,
+          "mean": 106.58203827410418,
+          "population_std": 249.00467864107486
+        },
+        "Pkt_Len_Var": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 710533.3125,
+          "mean": 73363.05746173007,
+          "population_std": 183887.34784185258
+        },
+        "FIN_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00042483642444675953,
+          "population_std": 0.020607181720439596
+        },
+        "SYN_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12571911006239794,
+          "population_std": 0.33153252544436307
+        },
+        "RST_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0003815409926560149,
+          "population_std": 0.019529347637003716
+        },
+        "PSH_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.023154938114592672,
+          "population_std": 0.1503954352881137
+        },
+        "ACK_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.5029305595393329,
+          "population_std": 0.4999914117470289
+        },
+        "URG_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 4.05894673038314e-05,
+          "population_std": 0.0063708570694197
+        },
+        "CWE_Flag_Count": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00019212347857146738,
+          "population_std": 0.013859529831146794
+        },
+        "ECE_Flag_Cnt": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 5.6825254225364656e-05,
+          "population_std": 0.007538038545659405
+        },
+        "Down/Up_Ratio": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 14.0,
+          "mean": 0.35290106452643144,
+          "population_std": 0.5010368106067219
+        },
+        "Pkt_Size_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 2190.0,
+          "mean": 796.5789127232006,
+          "population_std": 917.1491280195986
+        },
+        "Fwd_Seg_Size_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 313.6885909512651,
+          "population_std": 556.404889155194
+        },
+        "Bwd_Seg_Size_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 557.7952645411922,
+          "population_std": 652.3192847513421
+        },
+        "Fwd_Byts/b_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Pkts/b_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Blk_Rate_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Byts/b_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Pkts/b_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Blk_Rate_Avg": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Subflow_Fwd_Pkts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 186.0,
+          "mean": 1.5303879811881342,
+          "population_std": 3.856341872239176
+        },
+        "Subflow_Fwd_Byts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 109846.0,
+          "mean": 498.5536538638525,
+          "population_std": 1188.221569021293
+        },
+        "Subflow_Bwd_Pkts": {
+          "finite_count": 369554,
+          "min": 1.0,
+          "max": 317.0,
+          "mean": 1.4875309156442815,
+          "population_std": 0.9658116146183067
+        },
+        "Subflow_Bwd_Byts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 438302.0,
+          "mean": 828.7988034224805,
+          "population_std": 1360.8406485521782
+        },
+        "Init_Fwd_Win_Byts": {
+          "finite_count": 369554,
+          "min": -1.0,
+          "max": -1.0,
+          "mean": -1.0,
+          "population_std": 0.0
+        },
+        "Init_Bwd_Win_Byts": {
+          "finite_count": 369554,
+          "min": -1.0,
+          "max": 65535.0,
+          "mean": 6469.230883713824,
+          "population_std": 11588.16539508607
+        },
+        "Fwd_Act_Data_Pkts": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 186.0,
+          "mean": 1.352744118586175,
+          "population_std": 3.8792618028474726
+        },
+        "Fwd_Seg_Size_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Active_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 6659.0,
+          "mean": 5.010108904984256,
+          "population_std": 77.46580351159504
+        },
+        "Active_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 4090.779541015625,
+          "mean": 0.4169389459963278,
+          "population_std": 18.695645652812125
+        },
+        "Active_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 13369.0,
+          "mean": 5.541106306520845,
+          "population_std": 90.16268338893329
+        },
+        "Active_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 6659.0,
+          "mean": 4.648779339419902,
+          "population_std": 74.2151696426273
+        },
+        "Idle_Mean": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97689.0,
+          "mean": 646.786251407189,
+          "population_std": 2447.9705175395925
+        },
+        "Idle_Std": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 67071.90625,
+          "mean": 68.45971697217622,
+          "population_std": 1351.6619522970936
+        },
+        "Idle_Max": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97689.0,
+          "mean": 723.0650946816969,
+          "population_std": 3317.684090017617
+        },
+        "Idle_Min": {
+          "finite_count": 369554,
+          "min": 0.0,
+          "max": 97689.0,
+          "mean": 600.5917186663052,
+          "population_std": 2234.649525090159
+        }
+      }
+    },
+    "validation": {
+      "path": "dataset/processed/iotid20/validation.csv",
+      "file_bytes": 20509523,
+      "sha256": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+      "samples": 46195,
+      "class_counts": {
+        "Scan": 5675,
+        "Mirai": 28135,
+        "DoS": 5939,
+        "Normal": 3860,
+        "MITM ARP Spoofing": 2586
+      },
+      "class_percentages": {
+        "Scan": 12.284879315943284,
+        "Mirai": 60.90485983331529,
+        "DoS": 12.856369736984522,
+        "Normal": 8.355882671284771,
+        "MITM ARP Spoofing": 5.598008442472129
+      },
+      "missing_expected_classes": [],
+      "unexpected_classes": [],
+      "missing_values": {},
+      "non_numeric_values": {},
+      "nonfinite_or_float32_overflow_values": {},
+      "invalid_values_total": 0,
+      "duplicate_records_excluding_row_id": 1008,
+      "repeated_float32_feature_vector_rows": 1008,
+      "duplicate_row_ids_within_split": 0,
+      "row_id_occurrences_in_previous_splits": 0,
+      "constant_features": [
+        "Fwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Init_Fwd_Win_Byts",
+        "Fwd_Seg_Size_Min"
+      ],
+      "feature_statistics": {
+        "Src_Port": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 65500.0,
+          "mean": 39212.75224591406,
+          "population_std": 24000.457778582055
+        },
+        "Dst_Port": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 65371.0,
+          "mean": 13898.718627557098,
+          "population_std": 16763.89210688133
+        },
+        "Protocol": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 17.0,
+          "mean": 10.163654075116321,
+          "population_std": 5.344486969934154
+        },
+        "Flow_Duration": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99984.0,
+          "mean": 818.9214417144738,
+          "population_std": 4201.880591420296
+        },
+        "Tot_Fwd_Pkts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 135.0,
+          "mean": 3.5617491070461935,
+          "population_std": 7.748510271188357
+        },
+        "Tot_Bwd_Pkts": {
+          "finite_count": 46195,
+          "min": 1.0,
+          "max": 560.0,
+          "mean": 1.497781145145595,
+          "population_std": 3.2185014269992887
+        },
+        "TotLen_Fwd_Pkts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 94952.0,
+          "mean": 330.7748024677996,
+          "population_std": 1028.2522043875792
+        },
+        "TotLen_Bwd_Pkts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 773284.0,
+          "mean": 661.0563047948879,
+          "population_std": 4450.582934139525
+        },
+        "Fwd_Pkt_Len_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 157.49977270267314,
+          "population_std": 407.5268683541163
+        },
+        "Fwd_Pkt_Len_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 120.535036259335,
+          "population_std": 350.05994514080953
+        },
+        "Fwd_Pkt_Len_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 142.68525420997142,
+          "population_std": 371.5564819593946
+        },
+        "Fwd_Pkt_Len_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1006.9200439453125,
+          "mean": 22.935282659846813,
+          "population_std": 134.68120216762668
+        },
+        "Bwd_Pkt_Len_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 389.70479489122295,
+          "population_std": 607.1587305726334
+        },
+        "Bwd_Pkt_Len_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 320.30180755492665,
+          "population_std": 559.641607329723
+        },
+        "Bwd_Pkt_Len_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 357.97561243477696,
+          "population_std": 570.5414556422475
+        },
+        "Bwd_Pkt_Len_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1032.3758544921875,
+          "mean": 45.15970416476896,
+          "population_std": 180.33382586541185
+        },
+        "Flow_Byts/s": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 3357499904.0,
+          "mean": 9545457.39079653,
+          "population_std": 20779304.58528733
+        },
+        "Flow_Pkts/s": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 5000000.0,
+          "mean": 119107.8182892015,
+          "population_std": 268871.0178053932
+        },
+        "Flow_IAT_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 599.1718983422242,
+          "population_std": 2134.822043379796
+        },
+        "Flow_IAT_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 65941.2421875,
+          "mean": 87.72066554775256,
+          "population_std": 1366.6926966051942
+        },
+        "Flow_IAT_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 720.7278276869807,
+          "population_std": 3341.3640421917858
+        },
+        "Flow_IAT_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 543.6386188981505,
+          "population_std": 1925.4938946598033
+        },
+        "Fwd_IAT_Tot": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 97354.0,
+          "mean": 151.2282931053142,
+          "population_std": 2754.5608850747485
+        },
+        "Fwd_IAT_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 95367.0,
+          "mean": 67.5511695412892,
+          "population_std": 1394.2159995354314
+        },
+        "Fwd_IAT_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 67127.0625,
+          "mean": 44.22611602613836,
+          "population_std": 1165.8031392018038
+        },
+        "Fwd_IAT_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 95649.0,
+          "mean": 120.69503192986254,
+          "population_std": 2315.365595344313
+        },
+        "Fwd_IAT_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 95367.0,
+          "mean": 38.98553956055861,
+          "population_std": 1100.167267609399
+        },
+        "Bwd_IAT_Tot": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 703.6429050763059,
+          "population_std": 3822.728176069393
+        },
+        "Bwd_IAT_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 592.7088159033678,
+          "population_std": 2569.384054863367
+        },
+        "Bwd_IAT_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 67387.984375,
+          "mean": 44.52396254123776,
+          "population_std": 1006.5539745094035
+        },
+        "Bwd_IAT_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 657.5437384998373,
+          "population_std": 3270.5057458151578
+        },
+        "Bwd_IAT_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 565.1656023379117,
+          "population_std": 2487.893646788415
+        },
+        "Fwd_PSH_Flags": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_PSH_Flags": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.05905401017426159,
+          "population_std": 0.23572576027366884
+        },
+        "Fwd_URG_Flags": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_URG_Flags": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00017317891546704287,
+          "population_std": 0.013158606481321616
+        },
+        "Fwd_Header_Len": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 3832.0,
+          "mean": 38.32248078796411,
+          "population_std": 68.82578325298937
+        },
+        "Bwd_Header_Len": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 17920.0,
+          "mean": 34.17010498971754,
+          "population_std": 103.17604987799795
+        },
+        "Fwd_Pkts/s": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 4000000.0,
+          "mean": 97792.91267362503,
+          "population_std": 247174.23323885078
+        },
+        "Bwd_Pkts/s": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1000000.0,
+          "mean": 21314.905621608126,
+          "population_std": 36293.521035152145
+        },
+        "Pkt_Len_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 263.30092001299005,
+          "population_std": 509.606414535688
+        },
+        "Pkt_Len_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 408.339473969046,
+          "population_std": 617.9943330297381
+        },
+        "Pkt_Len_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 353.80695326640193,
+          "population_std": 554.4577427985605
+        },
+        "Pkt_Len_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 842.931396484375,
+          "mean": 77.14515245239376,
+          "population_std": 203.89511627800292
+        },
+        "Pkt_Len_Var": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 710533.3125,
+          "mean": 47524.592454840604,
+          "population_std": 142262.7290123127
+        },
+        "FIN_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0014936681459032366,
+          "population_std": 0.03861912869774711
+        },
+        "SYN_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.1267669661218734,
+          "population_std": 0.3327117407338225
+        },
+        "RST_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.000671068297434795,
+          "population_std": 0.025896292490914026
+        },
+        "PSH_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.05905401017426159,
+          "population_std": 0.23572576027366884
+        },
+        "ACK_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.49436086156510306,
+          "population_std": 0.49996819910641654
+        },
+        "URG_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00017317891546704287,
+          "population_std": 0.013158606481321616
+        },
+        "CWE_Flag_Count": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00028141573763394457,
+          "population_std": 0.01677308984106846
+        },
+        "ECE_Flag_Cnt": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00021647364433380074,
+          "population_std": 0.014711450761060545
+        },
+        "Down/Up_Ratio": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 0.18566944474510316,
+          "population_std": 0.42194671930296923
+        },
+        "Pkt_Size_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 2190.0,
+          "mean": 502.50528582971606,
+          "population_std": 796.8522839393411
+        },
+        "Fwd_Seg_Size_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 142.68525420997142,
+          "population_std": 371.5564819593946
+        },
+        "Bwd_Seg_Size_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 357.97561243477696,
+          "population_std": 570.5414556422475
+        },
+        "Fwd_Byts/b_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Pkts/b_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Blk_Rate_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Byts/b_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Pkts/b_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Blk_Rate_Avg": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Subflow_Fwd_Pkts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 135.0,
+          "mean": 3.5617491070461935,
+          "population_std": 7.748510271188357
+        },
+        "Subflow_Fwd_Byts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 94952.0,
+          "mean": 330.7748024677996,
+          "population_std": 1028.2522043875792
+        },
+        "Subflow_Bwd_Pkts": {
+          "finite_count": 46195,
+          "min": 1.0,
+          "max": 560.0,
+          "mean": 1.497781145145595,
+          "population_std": 3.2185014269992887
+        },
+        "Subflow_Bwd_Byts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 773284.0,
+          "mean": 661.0563047948879,
+          "population_std": 4450.582934139525
+        },
+        "Init_Fwd_Win_Byts": {
+          "finite_count": 46195,
+          "min": -1.0,
+          "max": -1.0,
+          "mean": -1.0,
+          "population_std": 0.0
+        },
+        "Init_Bwd_Win_Byts": {
+          "finite_count": 46195,
+          "min": -1.0,
+          "max": 65535.0,
+          "mean": 8044.3431973157785,
+          "population_std": 13350.53800573753
+        },
+        "Fwd_Act_Data_Pkts": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 135.0,
+          "mean": 3.3408377530035844,
+          "population_std": 7.799709572412513
+        },
+        "Fwd_Seg_Size_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Active_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 9044.625,
+          "mean": 5.400289427494759,
+          "population_std": 86.5483985249266
+        },
+        "Active_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 8598.658203125,
+          "mean": 0.8957758637911495,
+          "population_std": 51.119110881694574
+        },
+        "Active_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 26785.0,
+          "mean": 7.0339863621604115,
+          "population_std": 180.8613015673054
+        },
+        "Active_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 3455.0,
+          "mean": 4.681502327091703,
+          "population_std": 70.03992103710432
+        },
+        "Idle_Mean": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 623.2670240755112,
+          "population_std": 2388.5227153804663
+        },
+        "Idle_Std": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 65997.8125,
+          "mean": 75.24909157496381,
+          "population_std": 1353.8977821678836
+        },
+        "Idle_Max": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 714.388591838948,
+          "population_std": 3341.8665857421456
+        },
+        "Idle_Min": {
+          "finite_count": 46195,
+          "min": 0.0,
+          "max": 99973.0,
+          "mean": 573.6376231193922,
+          "population_std": 2171.5617121706136
+        }
+      }
+    },
+    "test": {
+      "path": "dataset/processed/iotid20/test.csv",
+      "file_bytes": 20513889,
+      "sha256": "1de56d7eaa4ad5f2da1e649460f25d1576aac2d975a74f69a1cdd4078fe7f82e",
+      "samples": 46194,
+      "class_counts": {
+        "Mirai": 28135,
+        "DoS": 5939,
+        "Scan": 5674,
+        "Normal": 3860,
+        "MITM ARP Spoofing": 2586
+      },
+      "class_percentages": {
+        "Mirai": 60.90617829155302,
+        "DoS": 12.856648049530243,
+        "Scan": 12.282980473654588,
+        "Normal": 8.35606355803784,
+        "MITM ARP Spoofing": 5.598129627224315
+      },
+      "missing_expected_classes": [],
+      "unexpected_classes": [],
+      "missing_values": {},
+      "non_numeric_values": {},
+      "nonfinite_or_float32_overflow_values": {},
+      "invalid_values_total": 0,
+      "duplicate_records_excluding_row_id": 1008,
+      "repeated_float32_feature_vector_rows": 1008,
+      "duplicate_row_ids_within_split": 0,
+      "row_id_occurrences_in_previous_splits": 0,
+      "constant_features": [
+        "Fwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Init_Fwd_Win_Byts",
+        "Fwd_Seg_Size_Min"
+      ],
+      "feature_statistics": {
+        "Src_Port": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 65500.0,
+          "mean": 39155.45419318508,
+          "population_std": 24062.407872806478
+        },
+        "Dst_Port": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 64563.0,
+          "mean": 13931.34272849276,
+          "population_std": 16769.6558610554
+        },
+        "Protocol": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 17.0,
+          "mean": 10.162943239381695,
+          "population_std": 5.345961784783315
+        },
+        "Flow_Duration": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 99984.0,
+          "mean": 802.6412737584972,
+          "population_std": 4061.4951215941833
+        },
+        "Tot_Fwd_Pkts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 184.0,
+          "mean": 3.5949257479326726,
+          "population_std": 7.764376365349702
+        },
+        "Tot_Bwd_Pkts": {
+          "finite_count": 46194,
+          "min": 1.0,
+          "max": 32.0,
+          "mean": 1.4705589470494018,
+          "population_std": 0.773618739556448
+        },
+        "TotLen_Fwd_Pkts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 103366.0,
+          "mean": 334.97499675282455,
+          "population_std": 1112.8482287741583
+        },
+        "TotLen_Bwd_Pkts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 29139.0,
+          "mean": 634.6321600207909,
+          "population_std": 1161.6906488420298
+        },
+        "Fwd_Pkt_Len_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 159.31566870156388,
+          "population_std": 409.44603974741784
+        },
+        "Fwd_Pkt_Len_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 123.48863488764778,
+          "population_std": 354.5984323751559
+        },
+        "Fwd_Pkt_Len_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 144.98757715444424,
+          "population_std": 374.94249961783254
+        },
+        "Fwd_Pkt_Len_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1023.1835327148438,
+          "mean": 22.265656842827266,
+          "population_std": 133.2195820391373
+        },
+        "Bwd_Pkt_Len_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 394.65833225094013,
+          "population_std": 609.3227057377915
+        },
+        "Bwd_Pkt_Len_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 324.24230419534734,
+          "population_std": 561.6854591166607
+        },
+        "Bwd_Pkt_Len_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 362.78487071986996,
+          "population_std": 572.6967809859133
+        },
+        "Bwd_Pkt_Len_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1032.3758544921875,
+          "mean": 45.70930130858646,
+          "population_std": 180.99406355519798
+        },
+        "Flow_Byts/s": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 170255808.0,
+          "mean": 9607799.154744146,
+          "population_std": 12345049.79146871
+        },
+        "Flow_Pkts/s": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 4000000.0,
+          "mean": 121150.47038356277,
+          "population_std": 272298.0666181631
+        },
+        "Flow_IAT_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 94768.0,
+          "mean": 598.1222289602731,
+          "population_std": 2187.8047168168177
+        },
+        "Flow_IAT_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 62767.0390625,
+          "mean": 83.48294036518487,
+          "population_std": 1277.147859299635
+        },
+        "Flow_IAT_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 96071.0,
+          "mean": 714.9747586266614,
+          "population_std": 3332.5254252100804
+        },
+        "Flow_IAT_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 94768.0,
+          "mean": 545.5781919729769,
+          "population_std": 2017.451313288843
+        },
+        "Fwd_IAT_Tot": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 98890.0,
+          "mean": 146.6839632852761,
+          "population_std": 2711.624893099623
+        },
+        "Fwd_IAT_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 96760.0,
+          "mean": 70.74922590390722,
+          "population_std": 1530.5221466001208
+        },
+        "Fwd_IAT_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 66818.765625,
+          "mean": 37.64605387880121,
+          "population_std": 1071.0597566267015
+        },
+        "Fwd_IAT_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 96760.0,
+          "mean": 120.47192276053167,
+          "population_std": 2365.303316586192
+        },
+        "Fwd_IAT_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 96760.0,
+          "mean": 46.955925011906494,
+          "population_std": 1338.257593366474
+        },
+        "Bwd_IAT_Tot": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 98617.0,
+          "mean": 675.8711520976763,
+          "population_std": 3573.011628960404
+        },
+        "Bwd_IAT_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 98394.0,
+          "mean": 582.4777039414907,
+          "population_std": 2506.58979451895
+        },
+        "Bwd_IAT_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 63962.7578125,
+          "mean": 36.87367947794421,
+          "population_std": 857.565062351901
+        },
+        "Bwd_IAT_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 98394.0,
+          "mean": 638.7393600900507,
+          "population_std": 3124.742771772642
+        },
+        "Bwd_IAT_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 98394.0,
+          "mean": 560.0308698099266,
+          "population_std": 2452.738596059443
+        },
+        "Fwd_PSH_Flags": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_PSH_Flags": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.06139325453522122,
+          "population_std": 0.2400502506409743
+        },
+        "Fwd_URG_Flags": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_URG_Flags": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00012988699831146928,
+          "population_std": 0.011396057549834434
+        },
+        "Fwd_Header_Len": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 2432.0,
+          "mean": 38.47815733645069,
+          "population_std": 65.9434760110372
+        },
+        "Bwd_Header_Len": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 672.0,
+          "mean": 33.32112395549221,
+          "population_std": 27.96806609848874
+        },
+        "Fwd_Pkts/s": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 3000000.0,
+          "mean": 99685.8553049412,
+          "population_std": 250708.51098672906
+        },
+        "Bwd_Pkts/s": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1000000.0,
+          "mean": 21464.615104098644,
+          "population_std": 37757.611564495
+        },
+        "Pkt_Len_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 266.0648569078253,
+          "population_std": 511.20573118781596
+        },
+        "Pkt_Len_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 413.0918950513041,
+          "population_std": 619.8678445553678
+        },
+        "Pkt_Len_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 358.1181812983469,
+          "population_std": 556.3157229096428
+        },
+        "Pkt_Len_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 842.931396484375,
+          "mean": 78.23843674222056,
+          "population_std": 204.89198999283025
+        },
+        "Pkt_Len_Var": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 710533.3125,
+          "mean": 48101.98001076549,
+          "population_std": 143013.53037156427
+        },
+        "FIN_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0016235874788933656,
+          "population_std": 0.04026104125071468
+        },
+        "SYN_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12644499285621433,
+          "population_std": 0.3323502018019645
+        },
+        "RST_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0007576741568169043,
+          "population_std": 0.027515451780572256
+        },
+        "PSH_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.06139325453522122,
+          "population_std": 0.2400502506409743
+        },
+        "ACK_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4943932112395562,
+          "population_std": 0.4999685629315073
+        },
+        "URG_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00012988699831146928,
+          "population_std": 0.011396057549834434
+        },
+        "CWE_Flag_Count": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00019483049746720456,
+          "population_std": 0.013956809755257817
+        },
+        "ECE_Flag_Cnt": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00017318266441529323,
+          "population_std": 0.01315874888353895
+        },
+        "Down/Up_Ratio": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 0.19024115686019788,
+          "population_std": 0.4241426313879267
+        },
+        "Pkt_Size_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 2190.0,
+          "mean": 509.2689392839582,
+          "population_std": 800.5236904586092
+        },
+        "Fwd_Seg_Size_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1464.0,
+          "mean": 144.98757715444424,
+          "population_std": 374.94249961783254
+        },
+        "Bwd_Seg_Size_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1460.0,
+          "mean": 362.78487071986996,
+          "population_std": 572.6967809859133
+        },
+        "Fwd_Byts/b_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Pkts/b_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Fwd_Blk_Rate_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Byts/b_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Pkts/b_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Bwd_Blk_Rate_Avg": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Subflow_Fwd_Pkts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 184.0,
+          "mean": 3.5949257479326726,
+          "population_std": 7.764376365349702
+        },
+        "Subflow_Fwd_Byts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 103366.0,
+          "mean": 334.97499675282455,
+          "population_std": 1112.8482287741583
+        },
+        "Subflow_Bwd_Pkts": {
+          "finite_count": 46194,
+          "min": 1.0,
+          "max": 32.0,
+          "mean": 1.4705589470494018,
+          "population_std": 0.773618739556448
+        },
+        "Subflow_Bwd_Byts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 29139.0,
+          "mean": 634.6321600207909,
+          "population_std": 1161.6906488420298
+        },
+        "Init_Fwd_Win_Byts": {
+          "finite_count": 46194,
+          "min": -1.0,
+          "max": -1.0,
+          "mean": -1.0,
+          "population_std": 0.0
+        },
+        "Init_Bwd_Win_Byts": {
+          "finite_count": 46194,
+          "min": -1.0,
+          "max": 65535.0,
+          "mean": 7892.461228731019,
+          "population_std": 13217.7036336365
+        },
+        "Fwd_Act_Data_Pkts": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 184.0,
+          "mean": 3.3769970125990394,
+          "population_std": 7.835298567766886
+        },
+        "Fwd_Seg_Size_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "population_std": 0.0
+        },
+        "Active_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 6656.0,
+          "mean": 5.510592657149361,
+          "population_std": 84.80794673082411
+        },
+        "Active_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 1962.658447265625,
+          "mean": 0.5558865084071943,
+          "population_std": 20.18737156155455
+        },
+        "Active_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 6656.0,
+          "mean": 6.189959735030503,
+          "population_std": 96.49056709616872
+        },
+        "Active_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 6656.0,
+          "mean": 5.025587738667364,
+          "population_std": 81.57053281635821
+        },
+        "Idle_Mean": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 94768.0,
+          "mean": 624.2413025486316,
+          "population_std": 2465.392097153381
+        },
+        "Idle_Std": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 66694.3125,
+          "mean": 69.06838689113911,
+          "population_std": 1246.772349984149
+        },
+        "Idle_Max": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 96071.0,
+          "mean": 708.1688098021414,
+          "population_std": 3332.78401152436
+        },
+        "Idle_Min": {
+          "finite_count": 46194,
+          "min": 0.0,
+          "max": 94768.0,
+          "mean": 578.5072736719108,
+          "population_std": 2291.955165492214
+        }
+      }
+    }
+  },
+  "float32_vector_audit": {
+    "unique_vectors": 260848,
+    "cross_split_groups": 0,
+    "rows_in_cross_split_groups": 0,
+    "conflicting_label_groups": 114,
+    "rows_in_conflicting_label_groups": 1783
+  },
+  "preparation_reference_not_reaudited": {
+    "raw_rows": 625783,
+    "retained_rows": 461943,
+    "exact_raw_duplicate_rows_removed": 163840,
+    "raw_sha256": "2b4df767b8fb0986cfb3f819ec13c4237e27789d4764de111ab0292758cc3749"
+  },
+  "matches_preparation_sample_count": true,
+  "notes": [
+    "Computed from current processed CSVs; dataset is never modified.",
+    "Raw sample counts/deduplication, if present, are copied from preparation report, not independently rescanned.",
+    "Vector equality/conflicts are evaluated after float32 conversion, excluding row_id and target.",
+    "Repeated feature vectors are not necessarily duplicate original flow records.",
+    "Population standard deviation uses finite float32 values; invalid values are reported, not imputed.",
+    "No near-duplicate or independent capture-session audit is performed."
+  ]
+}
