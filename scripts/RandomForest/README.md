@@ -25,8 +25,8 @@ train, checksum). Model cũ trong `artifacts/rf_baseline/` không bị sửa và
 được evaluate mới sử dụng mặc định. Chạy lại ghi đè đầu ra tương ứng.
 
 Bundle joblib chứa `model`, `features`, `target`, `classes`, `metadata`.
-Dùng cùng môi trường thư viện khi nạp model. Đầu vào inference phải là 26
-feature được trích xuất đúng định nghĩa và đơn vị lúc train, không có row_id
+Dùng cùng môi trường thư viện khi nạp model. Đầu vào inference phải theo danh sách
+feature trong bundle (config hiện tại là full79), đúng định nghĩa và đơn vị lúc train, không có row_id
 hay nhãn; xử lý giá trị thiếu/vô hạn bằng 0 như bước chuẩn bị dữ liệu.
 
 ```python

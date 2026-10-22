@@ -10,8 +10,15 @@ không tự động được đưa vào quá trình xử lý.
 ## `processed/`: dữ liệu dùng để huấn luyện và đánh giá
 
 `processed/iotid20/` chứa `train.csv`, `validation.csv`, `test.csv` và `report.json`.
-Mỗi CSV có `row_id`, 26 feature theo thứ tự trong `configs/iotid20.json`, và nhãn
-`Cat`. Chỉ 26 feature được đưa vào model; `row_id` là metadata, `Cat` là target.
+Mỗi CSV có `row_id`, **79 feature** theo thứ tự trong `configs/iotid20.json`, và nhãn
+`Cat`. Chỉ 79 feature được đưa vào model; `row_id` là metadata, `Cat` là target.
+
+Đây là toàn bộ feature lưu lượng của CSV gốc, không dùng ranking UMF. Loại 7 cột
+khỏi đầu vào: `Flow_ID`, `Src_IP`, `Dst_IP`, `Timestamp`, `Label`, `Cat`, `Sub_Cat`.
+Ba cột nhãn sẽ làm lộ đáp án; định danh và thời điểm tuyệt đối có thể khiến model
+học đặc điểm testbed/lịch tấn công. Giữ port, protocol, duration, IAT và idle vì
+chúng mô tả traffic. Giữ cả cột hằng để không âm thầm chọn lọc feature; các cột
+này được liệt kê trong báo cáo. Đây không phải bảo đảm loại hết mọi dạng leakage.
 
 Nhãn gồm `Normal`, `DoS`, `Mirai`, `Scan`, `MITM ARP Spoofing`. Nhãn vẫn giữ dạng
 chuỗi; bước train sẽ lưu mapping nhãn cùng model. IP, Flow_ID, Timestamp và các
@@ -20,17 +27,24 @@ cột nhãn khác không nằm trong đầu vào model; có thể truy ngược 
 Quy trình xử lý:
 
 1. Chỉ bỏ bản ghi có tất cả giá trị cột CSV gốc giống nhau, giữ lần đầu xuất hiện.
-2. Thay giá trị thiếu, không phải số hoặc vô hạn trong 26 feature bằng 0.
-3. Gom các bản ghi có cùng vector 26 feature sau làm sạch thành một nhóm.
+2. Thay giá trị thiếu, không phải số, vô hạn hoặc vượt miền float32 trong feature bằng 0.
+3. Chuyển giá trị sang float32 trước khi gom nhóm và xuất CSV. Gom các bản ghi có
+   cùng vector 79 feature sau chuyển đổi thành một nhóm, khớp dtype model nhận.
 4. Giữ toàn bộ nhóm trong một tập duy nhất. Nếu một nhóm có nhiều nhãn khác nhau,
    vẫn giữ mọi nhãn; không mặc định xem đó là nhãn sai.
 5. Phân bổ nhóm lớn trước, cố gắng cân đối số mẫu từng lớp theo 80% train,
    10% validation, 10% test; dùng seed 42 để tái lập kết quả.
 
-Tỷ lệ thực tế có thể lệch do không tách nhóm. Giống 26 feature không có nghĩa là
+Tỷ lệ thực tế có thể lệch do không tách nhóm. Giống 79 feature không có nghĩa là
 cùng flow, nên các flow khác nhau vẫn được giữ lại. Cách chia này ngăn vector
 giống hệt nhau xuất hiện ở nhiều tập, nhưng chưa đảm bảo độc lập theo session
 capture và chưa loại được sự tương đồng giữa các vector gần giống nhau.
+
+Split đã được tạo lại cho bộ full79; không phải split UMF26 cũ. Các model và
+metric đã lưu trước đây vẫn là kết quả của lần train cũ, không tự cập nhật.
+Cần train/evaluate lại để báo cáo cho dataset mới. Khi so sánh bộ 26 và bộ 79,
+dùng chung split mới và kiểm tra lại trùng vector theo bộ 26 vì phép bỏ cột có
+thể làm các vector khác nhau trở thành giống nhau.
 
 `report.json` ghi số mẫu trước/sau xử lý, số dòng trùng hoàn toàn bị bỏ, số nhóm
 và số dòng có nhãn mâu thuẫn được giữ, kích thước nhóm lớn nhất, số giá trị thay

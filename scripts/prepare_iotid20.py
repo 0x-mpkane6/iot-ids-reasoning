@@ -12,6 +12,7 @@ import json
 import math
 from pathlib import Path
 import random
+import struct
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ def main():
         raise ValueError("Ratios must be positive and feature names unique")
     if set(features) & {"Flow_ID", "Src_IP", "Dst_IP", "Timestamp", "Label", "Cat", "Sub_Cat"}:
         raise ValueError("Identifiers or labels must not be input features")
-    expected = {"invalid_numeric_policy": "replace_with_zero", "duplicate_policy": "keep_first_exact_raw_record", "conflicting_labels_policy": "keep_in_same_split", "split_strategy": "group_by_cleaned_features_greedy_class_balance"}
+    expected = {"invalid_numeric_policy": "replace_with_zero", "duplicate_policy": "keep_first_exact_raw_record", "conflicting_labels_policy": "keep_in_same_split", "split_strategy": "group_by_cleaned_float32_features_greedy_class_balance", "numeric_dtype": "float32"}
     for key, value in expected.items():
         if config[key] != value:
             raise ValueError(f"Unsupported {key}: {config[key]}")
@@ -50,7 +51,11 @@ def main():
                 value = float(row[name])
                 if not math.isfinite(value):
                     raise ValueError("Non-finite")
-            except (ValueError, TypeError):
+                # Canonicalize BEFORE grouping, matching the model's input dtype.
+                value = struct.unpack("<f", struct.pack("<f", value))[0]
+                if not math.isfinite(value):
+                    raise ValueError("Float32 overflow")
+            except (ValueError, TypeError, OverflowError):
                 if count_invalid:
                     invalid[name] += 1
                 value = 0.0
@@ -64,6 +69,11 @@ def main():
         missing = set(features + [target]) - set(reader.fieldnames or [])
         if missing:
             raise ValueError(f"Missing columns: {sorted(missing)}")
+        if len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError("Duplicate column names in raw CSV")
+        candidates = [name for name in reader.fieldnames if name not in config["excluded_columns"]]
+        if candidates != features:
+            raise ValueError("Configured full feature list does not match raw CSV column order")
         for row_id, row in enumerate(reader):
             label = row[target]
             if label not in config["classes"]:
@@ -121,9 +131,9 @@ def main():
     with ExitStack() as stack:
         writers, index_writers = {}, {}
         for split in ratios:
-            writers[split] = csv.writer(stack.enter_context((output_dir / f"{split}.csv").open("w", newline="")))
+            writers[split] = csv.writer(stack.enter_context((output_dir / f"{split}.csv").open("w", newline="")), lineterminator="\n")
             writers[split].writerow(["row_id", *features, target])
-            index_writers[split] = csv.writer(stack.enter_context((split_dir / f"{split}_indices.csv").open("w", newline="")))
+            index_writers[split] = csv.writer(stack.enter_context((split_dir / f"{split}_indices.csv").open("w", newline="")), lineterminator="\n")
             index_writers[split].writerow(["row_id", target])
         reader = csv.DictReader(stack.enter_context(source.open(newline="")))
         for row_id, row in enumerate(reader):
@@ -137,6 +147,10 @@ def main():
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             source_hash.update(chunk)
     report = {
+        "dataset_version": "iotid20-full79-float32-grouped-v1",
+        "feature_count": len(features),
+        "excluded_columns": config["excluded_columns"],
+        "numeric_dtype": config["numeric_dtype"],
         "config": config, "raw_sha256": source_hash.hexdigest(),
         "raw_rows": total, "raw_class_counts": dict(raw_counts),
         "retained_class_counts": dict(retained_counts),
@@ -156,7 +170,9 @@ def main():
         "notes": [
             "Seeded greedy group split targeting 80/10/10 per class; exact proportions are not guaranteed.",
             "Only full original CSV records matching every parsed field are deduplicated, before numeric cleaning.",
-            "All records with identical cleaned 26-feature vectors stay in one split, including conflicting labels.",
+            f"All records with identical cleaned float32 {len(features)}-feature vectors stay in one split, including conflicting labels.",
+            "Grouping and exported feature values use float32; no feature ranking or constant-column removal.",
+            "This regenerated split replaces the old UMF26 split; old model metrics are not directly comparable.",
             "This is not session-independent evaluation and does not eliminate near-duplicate leakage.",
             "No scaler, feature ranking, or resampling is fitted here.",
             "row_id is metadata and MUST be excluded from model inputs.",
