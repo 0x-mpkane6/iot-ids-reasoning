@@ -1,0 +1,25 @@
+{
+  "constraints": {
+    "tau_alert": 0.70,
+    "gamma_min": 0.60,
+    "t_max_s": 1.5,
+    "e_budget_j": 100.0,
+    "prompt_max_bytes": 1200
+  },
+  "baseline": {
+    "cpu": 100.0,
+    "memory_mb": 2048.0,
+    "latency_ms": 50.0,
+    "energy_j": 300.0,
+    "anomaly": 1.0
+  },
+  "energy": {
+    "p_idle_w": 2.7,
+    "p_max_w": 6.4,
+    "delta_tau_s": 0.010
+  },
+  "llm": {
+    "base_url": "https://home.ai-box.vn/v1",
+    "model": "qwen3.8-max"
+  }
+}
