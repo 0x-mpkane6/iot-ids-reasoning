@@ -1,0 +1,6 @@
+{
+  "n_neighbors": 5,
+  "weights": "distance",
+  "algorithm": "brute",
+  "n_jobs": 4
+}
