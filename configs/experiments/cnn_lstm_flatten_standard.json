@@ -1,0 +1,25 @@
+{
+  "architecture": "CNN_LSTM",
+  "channels": [
+    16,
+    32
+  ],
+  "kernel_size": 3,
+  "hidden_size": 32,
+  "num_layers": 1,
+  "dense_units": 32,
+  "dropout": 0.2,
+  "epochs": 20,
+  "batch_size": 1024,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 6,
+  "min_delta": 0.0001,
+  "class_weight": null,
+  "random_state": 42,
+  "num_threads": 2,
+  "input_representation": "feature_axis_per_flow",
+  "preprocessing": null,
+  "lr_scheduler_patience": 3,
+  "sequence_pooling": "flatten"
+}

@@ -1,0 +1,22 @@
+{
+  "architecture": "CNN",
+  "channels": [
+    16,
+    32
+  ],
+  "kernel_size": 3,
+  "dense_units": 64,
+  "dropout": 0.2,
+  "epochs": 40,
+  "batch_size": 1024,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 8,
+  "min_delta": 0.0001,
+  "class_weight": null,
+  "random_state": 42,
+  "num_threads": 2,
+  "input_representation": "feature_axis_per_flow",
+  "preprocessing": "signed_log1p_standard",
+  "lr_scheduler_patience": 3
+}

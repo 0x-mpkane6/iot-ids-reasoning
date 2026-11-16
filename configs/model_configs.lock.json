@@ -1,0 +1,352 @@
+{
+  "format_version": 1,
+  "created_utc": "2026-11-16T12:31:52.142133+00:00",
+  "purpose": "Fixed six-model training recipes for independently retraining and evaluating IoTID20 and CICIDS2017. This is a config lock, separate from dataset-specific artifact checksums.",
+  "reference_dataset": "IoTID20",
+  "reference_protocol": {
+    "split": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "seed": 42,
+    "target": "Cat",
+    "classes": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "features": [
+      "Src_Port",
+      "Dst_Port",
+      "Protocol",
+      "Flow_Duration",
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "TotLen_Fwd_Pkts",
+      "TotLen_Bwd_Pkts",
+      "Fwd_Pkt_Len_Max",
+      "Fwd_Pkt_Len_Min",
+      "Fwd_Pkt_Len_Mean",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_Pkt_Len_Max",
+      "Bwd_Pkt_Len_Min",
+      "Bwd_Pkt_Len_Mean",
+      "Bwd_Pkt_Len_Std",
+      "Flow_Byts/s",
+      "Flow_Pkts/s",
+      "Flow_IAT_Mean",
+      "Flow_IAT_Std",
+      "Flow_IAT_Max",
+      "Flow_IAT_Min",
+      "Fwd_IAT_Tot",
+      "Fwd_IAT_Mean",
+      "Fwd_IAT_Std",
+      "Fwd_IAT_Max",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Tot",
+      "Bwd_IAT_Mean",
+      "Bwd_IAT_Std",
+      "Bwd_IAT_Max",
+      "Bwd_IAT_Min",
+      "Fwd_PSH_Flags",
+      "Bwd_PSH_Flags",
+      "Fwd_URG_Flags",
+      "Bwd_URG_Flags",
+      "Fwd_Header_Len",
+      "Bwd_Header_Len",
+      "Fwd_Pkts/s",
+      "Bwd_Pkts/s",
+      "Pkt_Len_Min",
+      "Pkt_Len_Max",
+      "Pkt_Len_Mean",
+      "Pkt_Len_Std",
+      "Pkt_Len_Var",
+      "FIN_Flag_Cnt",
+      "SYN_Flag_Cnt",
+      "RST_Flag_Cnt",
+      "PSH_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "URG_Flag_Cnt",
+      "CWE_Flag_Count",
+      "ECE_Flag_Cnt",
+      "Down/Up_Ratio",
+      "Pkt_Size_Avg",
+      "Fwd_Seg_Size_Avg",
+      "Bwd_Seg_Size_Avg",
+      "Fwd_Byts/b_Avg",
+      "Fwd_Pkts/b_Avg",
+      "Fwd_Blk_Rate_Avg",
+      "Bwd_Byts/b_Avg",
+      "Bwd_Pkts/b_Avg",
+      "Bwd_Blk_Rate_Avg",
+      "Subflow_Fwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "Subflow_Bwd_Pkts",
+      "Subflow_Bwd_Byts",
+      "Init_Fwd_Win_Byts",
+      "Init_Bwd_Win_Byts",
+      "Fwd_Act_Data_Pkts",
+      "Fwd_Seg_Size_Min",
+      "Active_Mean",
+      "Active_Std",
+      "Active_Max",
+      "Active_Min",
+      "Idle_Mean",
+      "Idle_Std",
+      "Idle_Max",
+      "Idle_Min"
+    ],
+    "numeric_dtype": "float32",
+    "split_strategy": "group_by_cleaned_float32_features_greedy_class_balance",
+    "invalid_numeric_policy": "replace_with_zero",
+    "duplicate_policy": "keep_first_exact_raw_record"
+  },
+  "cross_dataset_rules": {
+    "fixed": [
+      "model hyperparameters",
+      "preprocessing algorithm per model",
+      "optimizer and scheduler implementation",
+      "seed",
+      "maximum epoch budget, batch size, early stopping and checkpoint selection rule",
+      "software versions"
+    ],
+    "refit_on_each_dataset_train_only": [
+      "model weights",
+      "StandardScaler mean and scale",
+      "balanced class weights for DecisionTree"
+    ],
+    "dataset_specific": [
+      "raw paths and label mapping",
+      "feature names, units, order and availability",
+      "input width and output class count",
+      "split membership and appropriate leakage controls",
+      "output directories"
+    ],
+    "comparison": "Independently train and evaluate each dataset; do not describe it as train-on-IoTID20/test-on-CICIDS2017 transfer. Different labels/features prevent a pure dataset-only causal comparison.",
+    "harmonized_track": "For a more controlled cross-dataset comparison, define features with matching semantics/units/order and a common label task (for example Normal/Attack). Train both datasets anew under that shared schema, keeping original multiclass results separate.",
+    "test_policy": "Fit learned preprocessing on train only; use validation for checkpoint selection; do not tune with test.",
+    "shape_adaptation": "Neural input/output sizes derive from dataset schema. With flatten readout, changing feature count changes dense-layer parameter count; record it.",
+    "frozen_config_not_frozen_weights": true
+  },
+  "models": {
+    "RandomForest": {
+      "frozen": true,
+      "config_file": "configs/rf.json",
+      "sha256": "8ca8788ab612843079b1ba15fad97020e81342b47d5116e654afe00fc9c20d99",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": null,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0"
+      },
+      "preprocessing": {
+        "invalid_numeric_values": "replace_with_zero upstream",
+        "scaling": "none",
+        "metadata_excluded": [
+          "row_id"
+        ]
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/RandomForest/train.py": "d27b038ff9d197c63abe35216e2dd46c7e1628823b40b741dba33a0259ccbe13"
+      }
+    },
+    "DecisionTree": {
+      "frozen": true,
+      "config_file": "configs/dt.json",
+      "sha256": "095b241093dd18ba9aabba9c57b5db587e23f65a7579765730267ed32cb9500b",
+      "parameters": {
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0"
+      },
+      "preprocessing": {
+        "scaling": "none"
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/ids_models/train.py": "270133831393b027a0c6ed2f1ad4e37425043473da651af11fe29bfda67a569c"
+      }
+    },
+    "KNN": {
+      "frozen": true,
+      "config_file": "configs/knn.json",
+      "sha256": "6bdbc68e110e42370943f9ae2ba3c847b7f94a401e478f316a26caf02bcb93c1",
+      "parameters": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "algorithm": "brute",
+        "n_jobs": 4
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0"
+      },
+      "preprocessing": {
+        "scaling": "StandardScaler fit on train only"
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/ids_models/train.py": "270133831393b027a0c6ed2f1ad4e37425043473da651af11fe29bfda67a569c"
+      }
+    },
+    "CNN": {
+      "frozen": true,
+      "config_file": "configs/cnn.json",
+      "sha256": "611d2f6c3a0007220564a6a11bd8b4e7ad57b2d1f7e6c8de46ef27cd317cbe3a",
+      "parameters": {
+        "architecture": "CNN",
+        "channels": [
+          16,
+          32
+        ],
+        "kernel_size": 3,
+        "dense_units": 64,
+        "dropout": 0.2,
+        "epochs": 40,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 8,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": "signed_log1p_standard",
+        "lr_scheduler_patience": 3
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0",
+        "torch": "2.14.1+cpu"
+      },
+      "preprocessing": {
+        "transform": "signed_log1p_standard",
+        "scaling": "StandardScaler fit on train only",
+        "input_representation": "feature_axis_per_flow"
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/ids_models/train.py": "270133831393b027a0c6ed2f1ad4e37425043473da651af11fe29bfda67a569c",
+        "scripts/ids_models/neural.py": "008d1c439305e0303715985ad9f1a069caf98ba2fc9430b6c3bcff517078ba26",
+        "scripts/ids_models/runtime.py": "e2a7f5438ab84c61a24016ed12fb576408bcc4e587252e0af06d2face1fc6fc6"
+      }
+    },
+    "LSTM": {
+      "frozen": true,
+      "config_file": "configs/lstm.json",
+      "sha256": "22d4bc019f224db33eb68cce69e43eb940749fe494e81caf3572563d0aed0cbe",
+      "parameters": {
+        "architecture": "LSTM",
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dense_units": 32,
+        "dropout": 0.2,
+        "epochs": 20,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 6,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": null,
+        "lr_scheduler_patience": 3,
+        "sequence_pooling": "flatten"
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0",
+        "torch": "2.14.1+cpu"
+      },
+      "preprocessing": {
+        "transform": null,
+        "scaling": "StandardScaler fit on train only",
+        "input_representation": "feature_axis_per_flow"
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/ids_models/train.py": "270133831393b027a0c6ed2f1ad4e37425043473da651af11fe29bfda67a569c",
+        "scripts/ids_models/neural.py": "008d1c439305e0303715985ad9f1a069caf98ba2fc9430b6c3bcff517078ba26",
+        "scripts/ids_models/runtime.py": "e2a7f5438ab84c61a24016ed12fb576408bcc4e587252e0af06d2face1fc6fc6"
+      }
+    },
+    "CNN_LSTM": {
+      "frozen": true,
+      "config_file": "configs/cnn_lstm.json",
+      "sha256": "65b63edfc7accd58d703ed1477222252daccfa8b676c572c9ae044ae8430edf1",
+      "parameters": {
+        "architecture": "CNN_LSTM",
+        "channels": [
+          16,
+          32
+        ],
+        "kernel_size": 3,
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dense_units": 32,
+        "dropout": 0.2,
+        "epochs": 20,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 6,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": null,
+        "lr_scheduler_patience": 3,
+        "sequence_pooling": "flatten"
+      },
+      "library_versions": {
+        "sklearn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "joblib": "1.6.0",
+        "torch": "2.14.1+cpu"
+      },
+      "preprocessing": {
+        "transform": null,
+        "scaling": "StandardScaler fit on train only",
+        "input_representation": "feature_axis_per_flow"
+      },
+      "implementation_sha256": {
+        "scripts/RandomForest/common.py": "e1e65caee2fa37f301cbee3fe2db63376e8a9a1a169e82fb5ede2f2cb98c3e0d",
+        "scripts/ids_models/train.py": "270133831393b027a0c6ed2f1ad4e37425043473da651af11fe29bfda67a569c",
+        "scripts/ids_models/neural.py": "008d1c439305e0303715985ad9f1a069caf98ba2fc9430b6c3bcff517078ba26",
+        "scripts/ids_models/runtime.py": "e2a7f5438ab84c61a24016ed12fb576408bcc4e587252e0af06d2face1fc6fc6"
+      }
+    }
+  }
+}
