@@ -13,8 +13,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-config", type=str, default=str(ROOT / "configs/iotid20.json"))
     parser.add_argument("--model-config", type=str, default=str(ROOT / "configs/rf.json"))
-    parser.add_argument("--output-dir", type=str, default=str(ROOT / "artifacts/RandomForest"))
+    parser.add_argument("--output-dir", type=str, default=str(ROOT / "models/RandomForest"))
+    parser.add_argument("--overwrite-frozen", action="store_true")
     args = parser.parse_args()
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.ids_models.frozen import protect_output
+    protect_output("RandomForest", args.output_dir, "train", args.overwrite_frozen)
     from pathlib import Path
     data_config, parameters = read_json(args.data_config), read_json(args.model_config)
     features, target = data_config["features"], data_config["target"]

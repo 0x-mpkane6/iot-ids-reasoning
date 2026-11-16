@@ -19,10 +19,12 @@ python3 -m venv .venv
 ```
 
 Môi trường đã dùng trước đây: Python 3.14. Cấu hình feature/target vẫn là
-`configs/iotid20.json`. Train lưu `artifacts/RandomForest/RandomForest.joblib` và
+`configs/iotid20.json`. Train lưu `models/RandomForest/RandomForest.joblib` và
 `training.json` (cấu hình thực tế, feature, lớp, phiên bản thư viện, thời gian
 train, checksum). Model cũ trong `artifacts/rf_baseline/` không bị sửa và không
-được evaluate mới sử dụng mặc định. Chạy lại ghi đè đầu ra tương ứng.
+được evaluate mới sử dụng mặc định. Baseline chính đã khóa: train/evaluate cần `--output-dir` khác để thử nghiệm,
+hoặc `--overwrite-frozen` khi chủ động thay baseline. Bản trước lần train lại
+được lưu tại `models/RandomForest/previous_v1/`.
 
 Bundle joblib chứa `model`, `features`, `target`, `classes`, `metadata`.
 Dùng cùng môi trường thư viện khi nạp model. Đầu vào inference phải theo danh sách
@@ -32,7 +34,7 @@ hay nhãn; xử lý giá trị thiếu/vô hạn bằng 0 như bước chuẩn b
 ```python
 import joblib
 
-bundle = joblib.load("artifacts/RandomForest/RandomForest.joblib")
+bundle = joblib.load("models/RandomForest/RandomForest.joblib")
 x = flows[bundle["features"]].astype("float32")  # flows: DataFrame sau làm sạch
 model = bundle["model"]
 probabilities = model.predict_proba(x)

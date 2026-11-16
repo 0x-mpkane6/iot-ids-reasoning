@@ -1,0 +1,409 @@
+{
+  "model": "DecisionTree",
+  "split": "test",
+  "rows": 46194,
+  "summary": {
+    "accuracy": 0.9734597566783565,
+    "macro_f1": 0.9552809451315978,
+    "weighted_f1": 0.9746415722490183,
+    "normal_false_positive_rate_argmax": 0.010362694300518135,
+    "normal_false_positive_rate_threshold": 0.010362694300518135,
+    "attack_recall_threshold": 0.9980866443048141,
+    "binary_roc_auc": 0.9953214181768424,
+    "binary_average_precision": 0.9991538206952174,
+    "predict_proba_batch_seconds": 0.02314829500005544,
+    "batch_amortized_ms_per_row": 0.000501110425597598
+  },
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9789851358277806,
+      "recall": 0.9896373056994818,
+      "f1-score": 0.9842824014429271,
+      "support": 3860.0
+    },
+    "DoS": {
+      "precision": 0.9996630160067397,
+      "recall": 0.998989728910591,
+      "f1-score": 0.999326259053394,
+      "support": 5939.0
+    },
+    "Mirai": {
+      "precision": 0.9943801773528446,
+      "recall": 0.9685089745868136,
+      "f1-score": 0.9812740826101048,
+      "support": 28135.0
+    },
+    "Scan": {
+      "precision": 0.9783115253629683,
+      "recall": 0.9619316179062389,
+      "f1-score": 0.9700524304629876,
+      "support": 5674.0
+    },
+    "MITM ARP Spoofing": {
+      "precision": 0.7431111111111111,
+      "recall": 0.9698375870069605,
+      "f1-score": 0.8414695520885758,
+      "support": 2586.0
+    },
+    "accuracy": 0.9734597566783565,
+    "macro avg": {
+      "precision": 0.9388901931322888,
+      "recall": 0.977781042822017,
+      "f1-score": 0.9552809451315978,
+      "support": 46194.0
+    },
+    "weighted avg": {
+      "precision": 0.9777328764433555,
+      "recall": 0.9734597566783565,
+      "f1-score": 0.9746415722490183,
+      "support": 46194.0
+    }
+  },
+  "curve_metrics": {
+    "Attack_binary": {
+      "roc_auc": 0.9953214181768424,
+      "average_precision": 0.9991538206952174
+    },
+    "DoS": {
+      "roc_auc": 0.9994931997018752,
+      "average_precision": 0.9991195591680382
+    },
+    "MITM ARP Spoofing": {
+      "roc_auc": 0.983676879498614,
+      "average_precision": 0.919146741681737
+    },
+    "Mirai": {
+      "roc_auc": 0.9935192471278191,
+      "average_precision": 0.9930024255417187
+    },
+    "Normal": {
+      "roc_auc": 0.9953214181768422,
+      "average_precision": 0.9845426641888683
+    },
+    "Scan": {
+      "roc_auc": 0.986930154293097,
+      "average_precision": 0.9700683426104496
+    }
+  },
+  "confusion_matrix_labels": [
+    "Normal",
+    "DoS",
+    "Mirai",
+    "Scan",
+    "MITM ARP Spoofing"
+  ],
+  "confusion_matrix_rows_actual_columns_predicted": [
+    [
+      3820,
+      0,
+      22,
+      4,
+      14
+    ],
+    [
+      2,
+      5933,
+      4,
+      0,
+      0
+    ],
+    [
+      57,
+      2,
+      27249,
+      89,
+      738
+    ],
+    [
+      13,
+      0,
+      88,
+      5458,
+      115
+    ],
+    [
+      10,
+      0,
+      40,
+      28,
+      2508
+    ]
+  ],
+  "binary_labels": [
+    "Normal",
+    "Attack"
+  ],
+  "binary_confusion_matrix": [
+    [
+      3820,
+      40
+    ],
+    [
+      81,
+      42253
+    ]
+  ],
+  "attack_threshold": 0.5,
+  "model_sha256": "382af4958ed7452e3f9ae80b5d2da841d067b0585f6446ae22a75536e41d1503",
+  "evaluation_csv_sha256": "1de56d7eaa4ad5f2da1e649460f25d1576aac2d975a74f69a1cdd4078fe7f82e",
+  "training_metadata": {
+    "model": "DecisionTree",
+    "parameters": {
+      "criterion": "gini",
+      "max_depth": 20,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "data_config": {
+      "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+      "output_dir": "dataset/processed/iotid20",
+      "split_dir": "dataset/splits/iotid20",
+      "target": "Cat",
+      "classes": [
+        "Normal",
+        "DoS",
+        "Mirai",
+        "Scan",
+        "MITM ARP Spoofing"
+      ],
+      "seed": 42,
+      "split": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      },
+      "invalid_numeric_policy": "replace_with_zero",
+      "duplicate_policy": "keep_first_exact_raw_record",
+      "conflicting_labels_policy": "keep_in_same_split",
+      "split_strategy": "group_by_cleaned_float32_features_greedy_class_balance",
+      "feature_source": "All original traffic features except identifiers, absolute timestamp, and ground-truth label columns; no UMF ranking.",
+      "features": [
+        "Src_Port",
+        "Dst_Port",
+        "Protocol",
+        "Flow_Duration",
+        "Tot_Fwd_Pkts",
+        "Tot_Bwd_Pkts",
+        "TotLen_Fwd_Pkts",
+        "TotLen_Bwd_Pkts",
+        "Fwd_Pkt_Len_Max",
+        "Fwd_Pkt_Len_Min",
+        "Fwd_Pkt_Len_Mean",
+        "Fwd_Pkt_Len_Std",
+        "Bwd_Pkt_Len_Max",
+        "Bwd_Pkt_Len_Min",
+        "Bwd_Pkt_Len_Mean",
+        "Bwd_Pkt_Len_Std",
+        "Flow_Byts/s",
+        "Flow_Pkts/s",
+        "Flow_IAT_Mean",
+        "Flow_IAT_Std",
+        "Flow_IAT_Max",
+        "Flow_IAT_Min",
+        "Fwd_IAT_Tot",
+        "Fwd_IAT_Mean",
+        "Fwd_IAT_Std",
+        "Fwd_IAT_Max",
+        "Fwd_IAT_Min",
+        "Bwd_IAT_Tot",
+        "Bwd_IAT_Mean",
+        "Bwd_IAT_Std",
+        "Bwd_IAT_Max",
+        "Bwd_IAT_Min",
+        "Fwd_PSH_Flags",
+        "Bwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Bwd_URG_Flags",
+        "Fwd_Header_Len",
+        "Bwd_Header_Len",
+        "Fwd_Pkts/s",
+        "Bwd_Pkts/s",
+        "Pkt_Len_Min",
+        "Pkt_Len_Max",
+        "Pkt_Len_Mean",
+        "Pkt_Len_Std",
+        "Pkt_Len_Var",
+        "FIN_Flag_Cnt",
+        "SYN_Flag_Cnt",
+        "RST_Flag_Cnt",
+        "PSH_Flag_Cnt",
+        "ACK_Flag_Cnt",
+        "URG_Flag_Cnt",
+        "CWE_Flag_Count",
+        "ECE_Flag_Cnt",
+        "Down/Up_Ratio",
+        "Pkt_Size_Avg",
+        "Fwd_Seg_Size_Avg",
+        "Bwd_Seg_Size_Avg",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Subflow_Fwd_Pkts",
+        "Subflow_Fwd_Byts",
+        "Subflow_Bwd_Pkts",
+        "Subflow_Bwd_Byts",
+        "Init_Fwd_Win_Byts",
+        "Init_Bwd_Win_Byts",
+        "Fwd_Act_Data_Pkts",
+        "Fwd_Seg_Size_Min",
+        "Active_Mean",
+        "Active_Std",
+        "Active_Max",
+        "Active_Min",
+        "Idle_Mean",
+        "Idle_Std",
+        "Idle_Max",
+        "Idle_Min"
+      ],
+      "excluded_columns": {
+        "Flow_ID": "Flow identifier; can encode endpoint identity",
+        "Src_IP": "Source identity specific to testbed",
+        "Dst_IP": "Destination identity specific to testbed",
+        "Timestamp": "Absolute capture time; possible attack schedule shortcut",
+        "Label": "Alternative ground-truth label",
+        "Cat": "Supervised target, not an input",
+        "Sub_Cat": "Alternative ground-truth label"
+      },
+      "numeric_dtype": "float32"
+    },
+    "features": [
+      "Src_Port",
+      "Dst_Port",
+      "Protocol",
+      "Flow_Duration",
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "TotLen_Fwd_Pkts",
+      "TotLen_Bwd_Pkts",
+      "Fwd_Pkt_Len_Max",
+      "Fwd_Pkt_Len_Min",
+      "Fwd_Pkt_Len_Mean",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_Pkt_Len_Max",
+      "Bwd_Pkt_Len_Min",
+      "Bwd_Pkt_Len_Mean",
+      "Bwd_Pkt_Len_Std",
+      "Flow_Byts/s",
+      "Flow_Pkts/s",
+      "Flow_IAT_Mean",
+      "Flow_IAT_Std",
+      "Flow_IAT_Max",
+      "Flow_IAT_Min",
+      "Fwd_IAT_Tot",
+      "Fwd_IAT_Mean",
+      "Fwd_IAT_Std",
+      "Fwd_IAT_Max",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Tot",
+      "Bwd_IAT_Mean",
+      "Bwd_IAT_Std",
+      "Bwd_IAT_Max",
+      "Bwd_IAT_Min",
+      "Fwd_PSH_Flags",
+      "Bwd_PSH_Flags",
+      "Fwd_URG_Flags",
+      "Bwd_URG_Flags",
+      "Fwd_Header_Len",
+      "Bwd_Header_Len",
+      "Fwd_Pkts/s",
+      "Bwd_Pkts/s",
+      "Pkt_Len_Min",
+      "Pkt_Len_Max",
+      "Pkt_Len_Mean",
+      "Pkt_Len_Std",
+      "Pkt_Len_Var",
+      "FIN_Flag_Cnt",
+      "SYN_Flag_Cnt",
+      "RST_Flag_Cnt",
+      "PSH_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "URG_Flag_Cnt",
+      "CWE_Flag_Count",
+      "ECE_Flag_Cnt",
+      "Down/Up_Ratio",
+      "Pkt_Size_Avg",
+      "Fwd_Seg_Size_Avg",
+      "Bwd_Seg_Size_Avg",
+      "Fwd_Byts/b_Avg",
+      "Fwd_Pkts/b_Avg",
+      "Fwd_Blk_Rate_Avg",
+      "Bwd_Byts/b_Avg",
+      "Bwd_Pkts/b_Avg",
+      "Bwd_Blk_Rate_Avg",
+      "Subflow_Fwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "Subflow_Bwd_Pkts",
+      "Subflow_Bwd_Byts",
+      "Init_Fwd_Win_Byts",
+      "Init_Bwd_Win_Byts",
+      "Fwd_Act_Data_Pkts",
+      "Fwd_Seg_Size_Min",
+      "Active_Mean",
+      "Active_Std",
+      "Active_Max",
+      "Active_Min",
+      "Idle_Mean",
+      "Idle_Std",
+      "Idle_Max",
+      "Idle_Min"
+    ],
+    "target": "Cat",
+    "report_class_order": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "normal_class": "Normal",
+    "input_dtype": "float32",
+    "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "joblib": "1.6.0"
+    },
+    "training_rows": 369554,
+    "training_class_counts": {
+      "Mirai": 225079,
+      "DoS": 47512,
+      "Scan": 45395,
+      "Normal": 30878,
+      "MITM ARP Spoofing": 20690
+    },
+    "train_csv_sha256": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+    "notes": [
+      "Uses the existing fixed split; probabilities are not calibrated.",
+      "Identifiers, row_id, and target labels are excluded from model input."
+    ],
+    "train_seconds": 5.09329233099993,
+    "classes": [
+      "DoS",
+      "MITM ARP Spoofing",
+      "Mirai",
+      "Normal",
+      "Scan"
+    ],
+    "preprocessing": {
+      "scaling": "none"
+    }
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "notes": [
+    "Evaluation only: model is loaded and never fitted.",
+    "ROC/PR per class use one-vs-rest; ROC CSV starts with an infinite threshold.",
+    "PR CSV last endpoint has no threshold. Average precision is not trapezoidal PR-AUC.",
+    "Feature importance is impurity-based, not a causal explanation.",
+    "Model probabilities are uncalibrated. Choose thresholds using validation, not test.",
+    "Batch timing is not single-flow latency or gateway realtime performance."
+  ]
+}

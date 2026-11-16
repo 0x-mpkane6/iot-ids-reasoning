@@ -1,0 +1,6 @@
+actual_class,Normal,DoS,Mirai,Scan,MITM ARP Spoofing
+Normal,3725,2,89,9,35
+DoS,5,5928,6,0,0
+Mirai,51,3,27022,329,730
+Scan,19,0,847,4531,278
+MITM ARP Spoofing,21,2,569,47,1947
