@@ -15,11 +15,16 @@ from common import ROOT, load_data, sha256, versions, write_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, default=ROOT / "artifacts/RandomForest/RandomForest.joblib")
+    parser.add_argument("--model", type=Path, default=ROOT / "models/RandomForest/RandomForest.joblib")
     parser.add_argument("--split", choices=["validation", "test"], default="test")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "evaluation/RandomForest")
     parser.add_argument("--attack-threshold", type=float, default=0.5)
+    parser.add_argument("--overwrite-frozen", action="store_true")
     args = parser.parse_args()
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.ids_models.frozen import protect_output
+    protect_output("RandomForest", args.output_dir, "evaluate", args.overwrite_frozen)
     if not 0 <= args.attack_threshold <= 1:
         parser.error("attack threshold must be between 0 and 1")
     bundle = joblib.load(args.model)
