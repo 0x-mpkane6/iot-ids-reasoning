@@ -1,0 +1,6 @@
+{
+  "status": "interrupted_validation_only",
+  "reason": "Validation-only exploratory run stopped to prioritize the StandardScaler/full-position candidate; no test evaluation.",
+  "checkpoint_saved": false,
+  "observed_best_validation_macro_f1_rounded": 0.6952
+}

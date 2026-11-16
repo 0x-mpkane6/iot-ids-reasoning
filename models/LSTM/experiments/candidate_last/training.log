@@ -1,0 +1,17 @@
+Training LSTM: 369,554 rows, 79 features
+LSTM epoch 1/40: loss=0.8344, val_macro_f1=0.5447
+LSTM epoch 2/40: loss=0.5257, val_macro_f1=0.5922
+LSTM epoch 3/40: loss=0.4578, val_macro_f1=0.6035
+LSTM epoch 4/40: loss=0.4275, val_macro_f1=0.6269
+LSTM epoch 5/40: loss=0.4142, val_macro_f1=0.6242
+LSTM epoch 6/40: loss=0.4039, val_macro_f1=0.6203
+LSTM epoch 7/40: loss=0.4002, val_macro_f1=0.6134
+LSTM epoch 8/40: loss=0.3968, val_macro_f1=0.6208
+LSTM epoch 9/40: loss=0.3886, val_macro_f1=0.6276
+LSTM epoch 10/40: loss=0.3863, val_macro_f1=0.6223
+LSTM epoch 11/40: loss=0.3854, val_macro_f1=0.6313
+LSTM epoch 12/40: loss=0.3833, val_macro_f1=0.6301
+LSTM epoch 13/40: loss=0.3813, val_macro_f1=0.6376
+LSTM epoch 14/40: loss=0.3796, val_macro_f1=0.6249
+LSTM epoch 15/40: loss=0.3779, val_macro_f1=0.6376
+LSTM epoch 16/40: loss=0.3759, val_macro_f1=0.6201

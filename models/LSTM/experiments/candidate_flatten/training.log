@@ -1,0 +1,7 @@
+Training LSTM: 369,554 rows, 79 features
+LSTM epoch 1/25: loss=0.5469, val_macro_f1=0.6140
+LSTM epoch 2/25: loss=0.3804, val_macro_f1=0.6624
+LSTM epoch 3/25: loss=0.3548, val_macro_f1=0.6687
+LSTM epoch 4/25: loss=0.3433, val_macro_f1=0.6835
+LSTM epoch 5/25: loss=0.3364, val_macro_f1=0.6864
+LSTM epoch 6/25: loss=0.3321, val_macro_f1=0.6952

@@ -1,0 +1,7 @@
+Training CNN_LSTM: 369,554 rows, 79 features
+CNN_LSTM epoch 1/25: loss=0.5398, val_macro_f1=0.6128
+CNN_LSTM epoch 2/25: loss=0.3720, val_macro_f1=0.6628
+CNN_LSTM epoch 3/25: loss=0.3520, val_macro_f1=0.6790
+CNN_LSTM epoch 4/25: loss=0.3406, val_macro_f1=0.7014
+CNN_LSTM epoch 5/25: loss=0.3341, val_macro_f1=0.6952
+CNN_LSTM epoch 6/25: loss=0.3298, val_macro_f1=0.6979

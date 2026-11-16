@@ -1,0 +1,336 @@
+{
+  "format_version": 1,
+  "purpose": "Accepted six-model IDS baselines; fixed data/config/model/evaluation checksums and overwrite protection.",
+  "data_files": {
+    "configs/iotid20.json": "ee7652c5789c484f2f3012f7337136a958eedaa62905ee065f350dcfcec586c5",
+    "dataset/processed/iotid20/train.csv": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+    "dataset/processed/iotid20/validation.csv": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+    "dataset/processed/iotid20/test.csv": "1de56d7eaa4ad5f2da1e649460f25d1576aac2d975a74f69a1cdd4078fe7f82e"
+  },
+  "models": {
+    "DecisionTree": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "files": {
+        "configs/dt.json": "095b241093dd18ba9aabba9c57b5db587e23f65a7579765730267ed32cb9500b",
+        "evaluation/DecisionTree/test/binary_confusion_matrix.csv": "767a2988c2ed9e05bd5dde8cd9d728ac2eaafea4d8882eeec0220950d70f74c1",
+        "evaluation/DecisionTree/test/confusion_matrix.csv": "dd76bfff7e12c0e86edf9607d7b898770f01d91ef12a93f841561dc0a957e2a5",
+        "evaluation/DecisionTree/test/confusion_matrix_normalized.csv": "8d5662c36e42981a928eeebc007cfb69a7b071447cb233cf5034199d454519d2",
+        "evaluation/DecisionTree/test/feature_importance.csv": "6be3acfd6e373c53a6f8b53e398437305fc7068cc9b41d9b301daa5fa31f3ead",
+        "evaluation/DecisionTree/test/metrics.json": "1dd3b478c073891e4d74b3b7f75845cd4970c6001a16b5af6b49e99a932cf68f",
+        "evaluation/DecisionTree/test/per_class_metrics.csv": "ba916d679afba7df043cdc4b2ba16e54a4fea58540052bf7192094367167b58f",
+        "evaluation/DecisionTree/test/precision_recall_curves.csv": "2c6279375520fdfaac6c9a4edbf496ca950c5800071512ea5248ce113b7f8929",
+        "evaluation/DecisionTree/test/predictions.csv": "5f05ac2521a7d0b5bea27b6dd2ce82d8f83e7b7c81bb91b76af003de0056e794",
+        "evaluation/DecisionTree/test/roc_curves.csv": "144cfd50bfa242758a00ee338e7ced873f05f234f5536263f3a3124dbc1b6b55",
+        "evaluation/DecisionTree/test/summary.csv": "a67d931fabc0f308617befd1eed56fbe4c55970211f0a63449a85a8e1fee9d64",
+        "evaluation/DecisionTree/validation/binary_confusion_matrix.csv": "b529dc76819d848ea6dd9969c1a08b4054ba463f4770ff5e0c3e80a34e510783",
+        "evaluation/DecisionTree/validation/confusion_matrix.csv": "12409479d711432e58d3341fd9a0398a63b72be38619edef12bfa1d690334879",
+        "evaluation/DecisionTree/validation/confusion_matrix_normalized.csv": "2447bc5ba14183a9302f127486668d0be87d03b9a4aba643bee9d7b69e9b7061",
+        "evaluation/DecisionTree/validation/feature_importance.csv": "6be3acfd6e373c53a6f8b53e398437305fc7068cc9b41d9b301daa5fa31f3ead",
+        "evaluation/DecisionTree/validation/metrics.json": "c8d0ef0f7b0b05881d64db6e9f4f6366d6a7b964ba22624e2f3a2ad23a912286",
+        "evaluation/DecisionTree/validation/per_class_metrics.csv": "30827463569a93d5d5fa1605200b4876e9e98fdd10912e95e6f383bdf5933792",
+        "evaluation/DecisionTree/validation/precision_recall_curves.csv": "c09bb1e62233157bdc06460d77b96a6f73714bb477068bc237b5d4c2cd35364c",
+        "evaluation/DecisionTree/validation/predictions.csv": "291a23e143be496b71ae249c7f81e46fe1617f82dbc513be7ecb3a268b09e2cd",
+        "evaluation/DecisionTree/validation/roc_curves.csv": "29f529798205bc6f1c1e8098a40b787e7f03027ee40c26208af975d222fef05c",
+        "evaluation/DecisionTree/validation/summary.csv": "9f209bac18d29f7d95f8c1e2ec151114b51889837f5cf4fa0856deecc0acb304",
+        "models/DecisionTree/DecisionTree.joblib": "382af4958ed7452e3f9ae80b5d2da841d067b0585f6446ae22a75536e41d1503",
+        "models/DecisionTree/training.json": "550674f10611bfb1efb916b381edeb06a33cf9550da60c1c17e88aba89e0f6a8"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9720099577876393,
+          "macro_f1": 0.9525236719962372
+        },
+        "test": {
+          "accuracy": 0.9734597566783565,
+          "macro_f1": 0.9552809451315978
+        }
+      }
+    },
+    "KNN": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "algorithm": "brute",
+        "n_jobs": 4
+      },
+      "files": {
+        "configs/knn.json": "6bdbc68e110e42370943f9ae2ba3c847b7f94a401e478f316a26caf02bcb93c1",
+        "evaluation/KNN/test/binary_confusion_matrix.csv": "d4be9fb7084ae3d55ada33d29527e435a0b56006ffe884bf277c1e2d9ef85be9",
+        "evaluation/KNN/test/confusion_matrix.csv": "46d05210ea5c894b73b99838be9543bf5ec47b07391a4dc6ff55dd789a218a85",
+        "evaluation/KNN/test/confusion_matrix_normalized.csv": "48462b9fc4f123776c108cd1d4223f0b18c0e9d4648a11b3e8bb84586d8815e4",
+        "evaluation/KNN/test/metrics.json": "82de682a85cc608e0dc2d3bfa20e2f3afbf9a1016f3526adb9c9f10027257a0b",
+        "evaluation/KNN/test/per_class_metrics.csv": "3700ce31f01390726396b5bf8cd0ab073df6df1393232226d0903d8fd50070a8",
+        "evaluation/KNN/test/precision_recall_curves.csv": "c3fc073141178086b2cdfb0a755c0deab383bc4e675664415d4d455094dd1554",
+        "evaluation/KNN/test/predictions.csv": "959dfa9124e1f6624eebbf4d2709f6c8bc216d860ce994d34240cf709a6ec01f",
+        "evaluation/KNN/test/roc_curves.csv": "40fa739061675c055791405cb73b5e25696395044e50b5bc2090b2b1b1ca7e3b",
+        "evaluation/KNN/test/summary.csv": "709b68d537c00c16164bcefaae07007b339b2d72698b65ef781cb6da652ba2dc",
+        "evaluation/KNN/validation/binary_confusion_matrix.csv": "eab23474bfb975571c05a89b1649063e92dbfd0973ec193cd76afdffd843bb36",
+        "evaluation/KNN/validation/confusion_matrix.csv": "a8cf9972ba520b887e69cd3c2156e676204b3dad457060a58c1e73e8f76fbd24",
+        "evaluation/KNN/validation/confusion_matrix_normalized.csv": "7a97afa53729f99c284a14e30a240e2117b299aa4ccd3263a268e99db94a1692",
+        "evaluation/KNN/validation/metrics.json": "bd69800be235ed212cbb4c7398a198ce9d71044618cdd80b128fa5527a036116",
+        "evaluation/KNN/validation/per_class_metrics.csv": "fa049cc483947d131c44a6598a9959b4fae1c50f00ba1158b2092c0c7302d4a4",
+        "evaluation/KNN/validation/precision_recall_curves.csv": "fe4b2138905a328259c4b410e6289a35e7a10d5982958c2c908d6025a957dbec",
+        "evaluation/KNN/validation/predictions.csv": "908697becaf8523fc0434b7fa7085fc3b505245692dd3c63befdb439b2ccb8ae",
+        "evaluation/KNN/validation/roc_curves.csv": "d392ecf7b858ca42999e7736026f0d72f92701a052ae0d5ffab068a17e27046b",
+        "evaluation/KNN/validation/summary.csv": "234ffe3f3532e7e1a55890b858d6e1e80f3a84a977927e65bddaf23829a217e0",
+        "models/KNN/KNN.joblib": "bb62e12ca4a47d4ccd4a9adcf51087f8d7255efa4664bbea6ed47417764d5dc9",
+        "models/KNN/training.json": "bddbff84453e6dfaf1454eb781b5351e67e30892f58b405b678129b99c79a68d"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9341487173936573,
+          "macro_f1": 0.8952174586374066
+        },
+        "test": {
+          "accuracy": 0.9334978568645279,
+          "macro_f1": 0.8939067271818857
+        }
+      }
+    },
+    "RandomForest": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": null,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "files": {
+        "configs/rf.json": "8ca8788ab612843079b1ba15fad97020e81342b47d5116e654afe00fc9c20d99",
+        "evaluation/RandomForest/test/binary_confusion_matrix.csv": "08f843f659020c5c6bcf1085cc3bec40bd6e58c2b3a37abe2be6d95a1845c2c9",
+        "evaluation/RandomForest/test/confusion_matrix.csv": "c2e4d7a515a4ea9739ff813d6920af3716ca0bd92d23586a6be16a1e49393782",
+        "evaluation/RandomForest/test/confusion_matrix_normalized.csv": "6e930bd7ef095632629543c99337a20f154eceb575d6fa9d2fb5c8d70492c354",
+        "evaluation/RandomForest/test/feature_importance.csv": "a125932c3d319c41c20fded275c0f730502b5d08ddde2a5093235ee0a42f863f",
+        "evaluation/RandomForest/test/metrics.json": "19d0d747e49fd79da38e3e1a1ed1f5a56f7a8abcf059d135ba6604e3f32e68e9",
+        "evaluation/RandomForest/test/per_class_metrics.csv": "0f2792698424bd22f04604ec943200e858e94df1f5104f9dcddb4ee7a539bdbf",
+        "evaluation/RandomForest/test/precision_recall_curves.csv": "b9a69a90b295a6f29c347175c609b0ca3435efcbd282011bf4c7eebde59e7a3b",
+        "evaluation/RandomForest/test/predictions.csv": "6928ca42acb026d25d8a986a14b80480f9dd4760cbdb98d2d08188af1ea33349",
+        "evaluation/RandomForest/test/roc_curves.csv": "fb277477db22a3787479cb8c3c94e94886e3c77860b823b06c47289f1efb43e8",
+        "evaluation/RandomForest/test/summary.csv": "432d6adef888b36d60ddfd58a6668379bc10a323d2fb67a8b3f3429b99b5ded0",
+        "evaluation/RandomForest/validation/binary_confusion_matrix.csv": "bec01e60bb8b7f16eedfb249bd39da34ed3a11b8e51348f4d067ab9860253aeb",
+        "evaluation/RandomForest/validation/confusion_matrix.csv": "ca967831f2157017c030ea89c391523dc5bb8d002c63e673875eeadd05617d7c",
+        "evaluation/RandomForest/validation/confusion_matrix_normalized.csv": "63c8867dfd659e0d01df99ae845164a44d30b54a2a22195781eb52621faf1c85",
+        "evaluation/RandomForest/validation/feature_importance.csv": "a125932c3d319c41c20fded275c0f730502b5d08ddde2a5093235ee0a42f863f",
+        "evaluation/RandomForest/validation/metrics.json": "90c7a155448cb7d19a14c86cb0a36b97efba7bcbac2409da8cd7951f4c1d2cdc",
+        "evaluation/RandomForest/validation/per_class_metrics.csv": "059114d206b9e2606b7b04b656eeed4267b9647a4832a1f7268bab6827af1da1",
+        "evaluation/RandomForest/validation/precision_recall_curves.csv": "2d01f935c09ffa0d0e36fb68c3731863e107b2fb93b9f1f7bd8a27bf3223c4f4",
+        "evaluation/RandomForest/validation/predictions.csv": "89526e159ae7e5fb61817d8a502e8c58d995484b9326fc2b02accdc1548c93e9",
+        "evaluation/RandomForest/validation/roc_curves.csv": "b6e9cca0d57a91702438de87e0b8261bc5e48adb2b876d48058999e07587fe15",
+        "evaluation/RandomForest/validation/summary.csv": "2d95486a509be387ae2c53eb43f83bbf6923c00e076a4d2f7fd1542a9e43eb24",
+        "models/RandomForest/RandomForest.joblib": "e7f31493831db123e8ae9e4c1f09b6ebc687c1bad5e81d7d5e01e47e7144d269",
+        "models/RandomForest/training.json": "d9dec0c956e72aa018022a1790ebf6c7494afa396564fef7f25e8b9ecd193276"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9844355449723996,
+          "macro_f1": 0.9739974380178014
+        },
+        "test": {
+          "accuracy": 0.9855175996882712,
+          "macro_f1": 0.9756761735062958
+        }
+      }
+    },
+    "CNN": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "architecture": "CNN",
+        "channels": [
+          16,
+          32
+        ],
+        "kernel_size": 3,
+        "dense_units": 64,
+        "dropout": 0.2,
+        "epochs": 40,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 8,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": "signed_log1p_standard",
+        "lr_scheduler_patience": 3
+      },
+      "files": {
+        "configs/cnn.json": "611d2f6c3a0007220564a6a11bd8b4e7ad57b2d1f7e6c8de46ef27cd317cbe3a",
+        "evaluation/CNN/test/binary_confusion_matrix.csv": "12e470db565debae87e516477b7512a2d5fd755cb513540fb921f021fa8171b1",
+        "evaluation/CNN/test/confusion_matrix.csv": "fc7a498b3eeb6f6448f840d5e12c536c57fca5acfa13925a3bfadcc4837ee853",
+        "evaluation/CNN/test/confusion_matrix_normalized.csv": "69a564b918c7dbe8e9f1f22055f1775edd1ecb709afc65b9c972e7b395393fda",
+        "evaluation/CNN/test/metrics.json": "e5815a03ca070a4f2238e2475d0d75af1795e09d758de1192d6f24f5384eefc1",
+        "evaluation/CNN/test/per_class_metrics.csv": "8236d8ff9eca3e44b7cdfa1364c8d9eea9ec0d72e3d2573c5a224d163f5de5c2",
+        "evaluation/CNN/test/precision_recall_curves.csv": "2746d7359b06842be93c45f78ecf2290b7ab008d9fcebbeda2b273f7e2d9af6e",
+        "evaluation/CNN/test/predictions.csv": "f2b7da4a796b51fab89a12bd9818451b4922a9b5f46c971da84460946ce45c4b",
+        "evaluation/CNN/test/roc_curves.csv": "36e4e5961104d6cb18735057219b13c44b1feff4a8ff2e8c4e1f25c26ffd31a0",
+        "evaluation/CNN/test/summary.csv": "e3c0881072070a175cf89b462559d8ccc3e30ac36f1a38cbc4fdaee2bcaf377f",
+        "evaluation/CNN/test/training_history.csv": "70b4ca96a216ae162c2f7dc6bfca0432619a272d569703fff2acd951a2653291",
+        "evaluation/CNN/validation/binary_confusion_matrix.csv": "1f8909667842f1a65d14a738c676234f981f71672d9b3ddf8c3a44aae0036add",
+        "evaluation/CNN/validation/confusion_matrix.csv": "fdff4b6daa7bb26c5b5d219d3b321d8674c92ada49bdc9f10ab6de0267782b4e",
+        "evaluation/CNN/validation/confusion_matrix_normalized.csv": "2b34c7e113e3116804077e0ebe53f7e7a51cf087cf52c70ec15c18e16483b0ad",
+        "evaluation/CNN/validation/metrics.json": "0ffe5244f2f5863b560a352df89f0ffa494199f92db80f2f9a6898d7b6d61400",
+        "evaluation/CNN/validation/per_class_metrics.csv": "f2de47c55ad9bed1dda7a43acb84ded9fc1951d3e9b2667545f29dd399eb508c",
+        "evaluation/CNN/validation/precision_recall_curves.csv": "4ce3db68899312d397a0976c269f5c866528a0a313232535f5f703de739e0c0f",
+        "evaluation/CNN/validation/predictions.csv": "c5515916f79da6d18be03d5d10bfad67813bf68552db0da7d356990e37a2932d",
+        "evaluation/CNN/validation/roc_curves.csv": "351d6b49e3c7e159ac5f342d10a8bb01c0f265d9971ad8e2bf715bb7fbdb288f",
+        "evaluation/CNN/validation/summary.csv": "851a73309deb11b03029ba686371d1324e7258f0ab237af4100ead0cba2d9a31",
+        "evaluation/CNN/validation/training_history.csv": "70b4ca96a216ae162c2f7dc6bfca0432619a272d569703fff2acd951a2653291",
+        "models/CNN/CNN.pt": "96526f84af46414f9b60fe40d73a4de4cafda40f11bada7ae342a1c7076b57b4",
+        "models/CNN/history.csv": "70b4ca96a216ae162c2f7dc6bfca0432619a272d569703fff2acd951a2653291",
+        "models/CNN/training.json": "f426c604ba8029255355b3fcc1c4a32773132cccfae23e49e4e1cef3c4af7320"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9172637731356207,
+          "macro_f1": 0.8603354673459517
+        },
+        "test": {
+          "accuracy": 0.9158981685933238,
+          "macro_f1": 0.8580623077348883
+        }
+      }
+    },
+    "LSTM": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "architecture": "LSTM",
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dense_units": 32,
+        "dropout": 0.2,
+        "epochs": 20,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 6,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": null,
+        "lr_scheduler_patience": 3,
+        "sequence_pooling": "flatten"
+      },
+      "files": {
+        "configs/lstm.json": "22d4bc019f224db33eb68cce69e43eb940749fe494e81caf3572563d0aed0cbe",
+        "evaluation/LSTM/test/binary_confusion_matrix.csv": "f60e79e27b5b11813b91f6e6aad0efccb6637f28d3248d3d4c32ca3ef345f982",
+        "evaluation/LSTM/test/confusion_matrix.csv": "8610c7095b0fc93c5a1c208788f81f46875dfc304e730982658ddc9a7e3ff464",
+        "evaluation/LSTM/test/confusion_matrix_normalized.csv": "bb0650e6534804eb53945d683f6bb8c2928e27ac93608a720bbb0b3fa6c97211",
+        "evaluation/LSTM/test/metrics.json": "a63a740a49c332e46c00aa25249d828c856b475af52021cfd7fff40ab2a83c3b",
+        "evaluation/LSTM/test/per_class_metrics.csv": "b9629bbe1cf061941923409481e57da5b700196e24e86754acaf10f823dfa46d",
+        "evaluation/LSTM/test/precision_recall_curves.csv": "aa08fefe02ab3f32eed24bcb879cbc5a0e4bc0b3834c4940272e439f3b1b4efc",
+        "evaluation/LSTM/test/predictions.csv": "e19c953496a236b0dc118c7de34503cba54b93b8d8db5fae270b28d7e684e510",
+        "evaluation/LSTM/test/roc_curves.csv": "8b2afac08f7ea3c0db928533c0c3777b8ed7b81c4ef50f2b9b877e20c8b8bd28",
+        "evaluation/LSTM/test/summary.csv": "beba665f51301fe34cf4dcb5207aa41ae983968f1d013c11f65f3c163ce09a7c",
+        "evaluation/LSTM/test/training_history.csv": "d88dd40179d23f441a761720d0d814be7cca02392be74a7c9929dcb0c83c39ce",
+        "evaluation/LSTM/validation/binary_confusion_matrix.csv": "2f18364f1e5215b8ebcfd64e7c0f70d1f96779fabb8243555944cb8ade9df1cc",
+        "evaluation/LSTM/validation/confusion_matrix.csv": "da49a494a51acb9a3285747f0b07d73f1e03e241eb8df49f8041760550d17ad1",
+        "evaluation/LSTM/validation/confusion_matrix_normalized.csv": "abe4da25fe4a16859078d62891af394a6f0060d9119f53d93137fe410af0f956",
+        "evaluation/LSTM/validation/metrics.json": "abe536e54c70477ce3ec5af76bd06ff5c3caab439def42685923580ac0c665f1",
+        "evaluation/LSTM/validation/per_class_metrics.csv": "d3a4e41946d512be0ecdf879e69a55dcd1c17f413ad467a49fc0a69d7d118007",
+        "evaluation/LSTM/validation/precision_recall_curves.csv": "3058f77aeb979e310b305099ead42cb880d623b19c43f0518ec947cff1a1a55a",
+        "evaluation/LSTM/validation/predictions.csv": "d47e6653714fa479ff6963d1529939f70e88718f33032f6308994689100f0b76",
+        "evaluation/LSTM/validation/roc_curves.csv": "df6287aafb649666925ce06e2b5569c1945c232cb405f2ede87bb809b4c9d5c0",
+        "evaluation/LSTM/validation/summary.csv": "e9f99d68d42ff8e527657d756c07f13c0792a33c1af76aac9ccf9562881eb8a4",
+        "evaluation/LSTM/validation/training_history.csv": "d88dd40179d23f441a761720d0d814be7cca02392be74a7c9929dcb0c83c39ce",
+        "models/LSTM/LSTM.pt": "9cf963c9da89bd33a56989fc395c9ae235a84f5da3d239882e0a91be65a6c149",
+        "models/LSTM/history.csv": "d88dd40179d23f441a761720d0d814be7cca02392be74a7c9929dcb0c83c39ce",
+        "models/LSTM/training.json": "71deceec6602fcda287cba161e3d7ed8d3efebf09e3c4ce0aa39a22f4d6b3037"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9081718800736011,
+          "macro_f1": 0.8309362699996061
+        },
+        "test": {
+          "accuracy": 0.9075204572022341,
+          "macro_f1": 0.8289448942238871
+        }
+      }
+    },
+    "CNN_LSTM": {
+      "frozen": true,
+      "feature_count": 79,
+      "parameters": {
+        "architecture": "CNN_LSTM",
+        "channels": [
+          16,
+          32
+        ],
+        "kernel_size": 3,
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dense_units": 32,
+        "dropout": 0.2,
+        "epochs": 20,
+        "batch_size": 1024,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "patience": 6,
+        "min_delta": 0.0001,
+        "class_weight": null,
+        "random_state": 42,
+        "num_threads": 2,
+        "input_representation": "feature_axis_per_flow",
+        "preprocessing": null,
+        "lr_scheduler_patience": 3,
+        "sequence_pooling": "flatten"
+      },
+      "files": {
+        "configs/cnn_lstm.json": "65b63edfc7accd58d703ed1477222252daccfa8b676c572c9ae044ae8430edf1",
+        "evaluation/CNN_LSTM/test/binary_confusion_matrix.csv": "37dd4c0b1030814017c764eb5cd722e86fec4125491855acdafede3bf3fb426f",
+        "evaluation/CNN_LSTM/test/confusion_matrix.csv": "42d87db5691f720d79295add88764220c1de453bd3b4cd2758f1fe62198ac126",
+        "evaluation/CNN_LSTM/test/confusion_matrix_normalized.csv": "689ebac9af6c99e06b81abc6d9f3c75c7eb66c2c2da96ce3a69e936034e77055",
+        "evaluation/CNN_LSTM/test/metrics.json": "bff18f9ffc08c714eb87d965cd6aae0f84e1c2b0e23799ce2bbdab383bc6542f",
+        "evaluation/CNN_LSTM/test/per_class_metrics.csv": "1a300668b2ce702da3dc40abe32cf26cacd54c5f9561bc5ba80fac7424220932",
+        "evaluation/CNN_LSTM/test/precision_recall_curves.csv": "6af1c1cbcf0b2ff3daa8ae42d0537fc2c4a38e5581cc9baad080af4c8526fb3a",
+        "evaluation/CNN_LSTM/test/predictions.csv": "02e1b0cffa71c933c29e3474984039b6deabbc2285796dff09631266e4d5897a",
+        "evaluation/CNN_LSTM/test/roc_curves.csv": "ece8e748ade96762122e611874afbe85d6723a4ff74ed90514fa9e2b81ce4f30",
+        "evaluation/CNN_LSTM/test/summary.csv": "ef4da0091f11b7044286118afbfe11d57d13f5fccd8032f6af46a357b3ffc5ce",
+        "evaluation/CNN_LSTM/test/training_history.csv": "e42ff4164730c7dbe698cab08b0416766d0f5124ed13dc4cac0949ddb67a5069",
+        "evaluation/CNN_LSTM/validation/binary_confusion_matrix.csv": "805ef9df00ed82935e749fd7575b616c7246fb9fdc496aeb2e992582a68d7e2d",
+        "evaluation/CNN_LSTM/validation/confusion_matrix.csv": "706c1705c3d97c096e114797b976eec55e96fd62c11765bc77847708aa39f8aa",
+        "evaluation/CNN_LSTM/validation/confusion_matrix_normalized.csv": "0d8f7c03419d4f98d42a0f1b3d4792fa4af7e83ed20191d218cdc7770ad6f96b",
+        "evaluation/CNN_LSTM/validation/metrics.json": "8dadcc412713a8a0cadba1c315a1bdb1f309ac6dd38d20c918c325a8ef5e1583",
+        "evaluation/CNN_LSTM/validation/per_class_metrics.csv": "fee86c299018ba7b842f315f102d20cb46c8c7eb2f8f807bc87fedfcf4a3ff17",
+        "evaluation/CNN_LSTM/validation/precision_recall_curves.csv": "085cd414573c0ebd419922425d1405aee42c68e0b49b599e872bedbf61f99236",
+        "evaluation/CNN_LSTM/validation/predictions.csv": "9958ed5f86496f06dbf5b44b20387f14047a1f165b61648f5ed0451fb465eb36",
+        "evaluation/CNN_LSTM/validation/roc_curves.csv": "c301f4d85493122108c56da63e6feb386dda35800ba2d5fc38cf506164bc89a4",
+        "evaluation/CNN_LSTM/validation/summary.csv": "49bea15243d0ca43deb892014f50a9b7066e0db9a91516e74b4dc9cacefb829d",
+        "evaluation/CNN_LSTM/validation/training_history.csv": "e42ff4164730c7dbe698cab08b0416766d0f5124ed13dc4cac0949ddb67a5069",
+        "models/CNN_LSTM/CNN_LSTM.pt": "a725b076e41eb5ff5e1016a47310ba994995f5b52082351017d81fe97948d1bd",
+        "models/CNN_LSTM/history.csv": "e42ff4164730c7dbe698cab08b0416766d0f5124ed13dc4cac0949ddb67a5069",
+        "models/CNN_LSTM/training.json": "03260bca425b62c4d23083e27246e4a99c1da1dc5e414f848f590caaf0056979"
+      },
+      "metrics": {
+        "validation": {
+          "accuracy": 0.9109643900855071,
+          "macro_f1": 0.8300397647137878
+        },
+        "test": {
+          "accuracy": 0.9103130276659306,
+          "macro_f1": 0.8288780345200746
+        }
+      }
+    }
+  }
+}

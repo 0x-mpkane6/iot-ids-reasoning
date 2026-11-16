@@ -1,0 +1,1054 @@
+{
+  "protocol": "Current full79 train/validation only; test is not read. Existing artifacts are not overwritten.",
+  "train_csv_sha256": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+  "validation_csv_sha256": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+  "existing": {
+    "RandomForest": {
+      "train": {
+        "accuracy": 0.9539688381129686,
+        "macro_f1": 0.9339063230345191,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9974980504289056,
+            "recall": 0.994202992421789,
+            "f1-score": 0.9958477957634542,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.9995369590840208,
+            "f1-score": 0.9997684259278752,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9996556473829201,
+            "recall": 0.928633946303298,
+            "f1-score": 0.962836880739439,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.9242568518671855,
+            "recall": 0.9835664720784227,
+            "f1-score": 0.9529897655357886,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.6104390416617491,
+            "recall": 0.9999516674722088,
+            "f1-score": 0.7580887472060386,
+            "support": 20690.0
+          },
+          "accuracy": 0.9539688381129686,
+          "macro avg": {
+            "precision": 0.9063699182681522,
+            "recall": 0.9811784074719478,
+            "f1-score": 0.9339063230345191,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9684670219262584,
+            "recall": 0.9539688381129686,
+            "f1-score": 0.9576705286816309,
+            "support": 369554.0
+          }
+        },
+        "predict_seconds": 3.4499841009997
+      },
+      "validation": {
+        "accuracy": 0.8858101526139193,
+        "macro_f1": 0.8586693147378484,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9797507788161994,
+            "recall": 0.977720207253886,
+            "f1-score": 0.9787344398340249,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9998313943685719,
+            "recall": 0.9984845933658865,
+            "f1-score": 0.9991575400168492,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9878712871287129,
+            "recall": 0.8511107161897992,
+            "f1-score": 0.9144057279236277,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9161688186548468,
+            "recall": 0.8377092511013216,
+            "f1-score": 0.8751840942562592,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.36030359444364884,
+            "recall": 0.9729311678267595,
+            "f1-score": 0.5258647716584806,
+            "support": 2586.0
+          },
+          "accuracy": 0.8858101526139193,
+          "macro avg": {
+            "precision": 0.848785174682396,
+            "recall": 0.9275911871475305,
+            "f1-score": 0.8586693147378484,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.9447905284521995,
+            "recall": 0.8858101526139193,
+            "f1-score": 0.9041080800403458,
+            "support": 46195.0
+          }
+        },
+        "predict_seconds": 0.42407232100003966
+      }
+    },
+    "CNN": {
+      "train": {
+        "accuracy": 0.9250880791440493,
+        "macro_f1": 0.9002684410993401,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9481904284011792,
+            "recall": 0.979143726925319,
+            "f1-score": 0.9634185201707985,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 0.9998524047483501,
+            "recall": 0.9980636470786328,
+            "f1-score": 0.9989572251656327,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9972917603557687,
+            "recall": 0.8867464312530268,
+            "f1-score": 0.938775990160133,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.8787794231957428,
+            "recall": 0.9712743694239454,
+            "f1-score": 0.9227147162230035,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.5142220441684611,
+            "recall": 0.9926051232479459,
+            "f1-score": 0.6774757537771326,
+            "support": 20690.0
+          },
+          "accuracy": 0.9250880791440493,
+          "macro avg": {
+            "precision": 0.8676672121739003,
+            "recall": 0.965566659585774,
+            "f1-score": 0.9002684410993401,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9519152536341305,
+            "recall": 0.9250880791440493,
+            "f1-score": 0.9319700550548717,
+            "support": 369554.0
+          }
+        },
+        "predict_seconds": 4.192136735000076
+      },
+      "validation": {
+        "accuracy": 0.8476025543890031,
+        "macro_f1": 0.8287633207427627,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9872442200372044,
+            "recall": 0.9624352331606217,
+            "f1-score": 0.9746818837727929,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9993255774742876,
+            "recall": 0.997979457821182,
+            "f1-score": 0.9986520640269587,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9882234037878455,
+            "recall": 0.7993246845566021,
+            "f1-score": 0.8837931305509706,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.8906714200831848,
+            "recall": 0.7924229074889868,
+            "f1-score": 0.8386795971652369,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.29062679700977573,
+            "recall": 0.977184841453983,
+            "f1-score": 0.4480099281978548,
+            "support": 2586.0
+          },
+          "accuracy": 0.8476025543890031,
+          "macro avg": {
+            "precision": 0.8312182836784595,
+            "recall": 0.9058694248962752,
+            "f1-score": 0.8287633207427627,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.9385332604302151,
+            "recall": 0.8476025543890031,
+            "f1-score": 0.8762170537050117,
+            "support": 46195.0
+          }
+        },
+        "predict_seconds": 0.7277359259996956
+      }
+    },
+    "LSTM": {
+      "train": {
+        "accuracy": 0.8304063817466459,
+        "macro_f1": 0.7793148328372592,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.6992136804336209,
+            "recall": 0.8898568560139906,
+            "f1-score": 0.7830993943712148,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 0.9986257347033701,
+            "recall": 0.9941277992928103,
+            "f1-score": 0.9963716907499209,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.981510263441278,
+            "recall": 0.7856041656485057,
+            "f1-score": 0.872697929339417,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.6335771728311188,
+            "recall": 0.8833792267870911,
+            "f1-score": 0.7379103488885618,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.38585746102449886,
+            "recall": 0.7368777187046882,
+            "f1-score": 0.5064948008371815,
+            "support": 20690.0
+          },
+          "accuracy": 0.8304063817466459,
+          "macro avg": {
+            "precision": 0.7397568624867774,
+            "recall": 0.8579691532894171,
+            "f1-score": 0.7793148328372592,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.8840358950140462,
+            "recall": 0.8304063817466459,
+            "f1-score": 0.8440524248829909,
+            "support": 369554.0
+          }
+        },
+        "predict_seconds": 6.213134929999796
+      },
+      "validation": {
+        "accuracy": 0.7353609698019267,
+        "macro_f1": 0.6757710757408877,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.6101184878690992,
+            "recall": 0.8404145077720208,
+            "f1-score": 0.7069848534379427,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9976331360946745,
+            "recall": 0.993601616433743,
+            "f1-score": 0.9956132950902649,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9582670714664353,
+            "recall": 0.7067709258930158,
+            "f1-score": 0.8135253446794584,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.5097488691311808,
+            "recall": 0.5758590308370044,
+            "f1-score": 0.5407909978487506,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.21433149596205614,
+            "recall": 0.6465583913379737,
+            "f1-score": 0.3219408876480216,
+            "support": 2586.0
+          },
+          "accuracy": 0.7353609698019267,
+          "macro avg": {
+            "precision": 0.6580198121046893,
+            "recall": 0.7526408944547516,
+            "f1-score": 0.6757710757408877,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.8374917349285957,
+            "recall": 0.7353609698019267,
+            "f1-score": 0.7670088216174379,
+            "support": 46195.0
+          }
+        },
+        "predict_seconds": 0.801757175000148
+      }
+    },
+    "CNN_LSTM": {
+      "train": {
+        "accuracy": 0.9052262998100413,
+        "macro_f1": 0.8806217416961475,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9235553092577199,
+            "recall": 0.9715007448668955,
+            "f1-score": 0.9469215107561673,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 0.9990076432583084,
+            "recall": 0.9958536790705506,
+            "f1-score": 0.9974281678858276,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9945659445273504,
+            "recall": 0.8586940585305604,
+            "f1-score": 0.9216492731438762,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.7816358024691358,
+            "recall": 0.9595550170723648,
+            "f1-score": 0.8615052955311848,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.514059465866391,
+            "recall": 0.9852102464958917,
+            "f1-score": 0.675604461163681,
+            "support": 20690.0
+          },
+          "accuracy": 0.9052262998100413,
+          "macro avg": {
+            "precision": 0.8425648330757811,
+            "recall": 0.9541627492072526,
+            "f1-score": 0.8806217416961475,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9361461324079353,
+            "recall": 0.9052262998100413,
+            "f1-score": 0.9123403764099037,
+            "support": 369554.0
+          }
+        },
+        "predict_seconds": 6.837358086999757
+      },
+      "validation": {
+        "accuracy": 0.8143954973481978,
+        "macro_f1": 0.7918279818013101,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9119402985074627,
+            "recall": 0.949740932642487,
+            "f1-score": 0.9304568527918782,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9979736575481256,
+            "recall": 0.9951170230678565,
+            "f1-score": 0.9965432931456032,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9741944231029963,
+            "recall": 0.7661631419939577,
+            "f1-score": 0.8577454140304803,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.8005994005994006,
+            "recall": 0.706079295154185,
+            "f1-score": 0.750374531835206,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.27211928516610023,
+            "recall": 0.9597834493426141,
+            "f1-score": 0.4240198172033826,
+            "support": 2586.0
+          },
+          "accuracy": 0.8143954973481978,
+          "macro avg": {
+            "precision": 0.7913654129848171,
+            "recall": 0.87537676844022,
+            "f1-score": 0.7918279818013101,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.9114215232873918,
+            "recall": 0.8143954973481978,
+            "f1-score": 0.8441950862424221,
+            "support": 46195.0
+          }
+        },
+        "predict_seconds": 0.9290745129997049
+      }
+    }
+  },
+  "rf_ablations": [
+    {
+      "name": "weight_only",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "train_seconds": 12.139211810999768,
+      "train": {
+        "accuracy": 0.9807362388176017,
+        "macro_f1": 0.9713744990556006,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9996690166484625,
+            "recall": 0.978139775892221,
+            "f1-score": 0.9887872190666382,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.9993054386260313,
+            "f1-score": 0.9996525986672422,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9860013255814988,
+            "recall": 0.984809777900204,
+            "f1-score": 0.9854051915374117,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.9369082512704806,
+            "recall": 0.9787641810772112,
+            "f1-score": 0.9573789566678877,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9505908720456397,
+            "recall": 0.9019816336394394,
+            "f1-score": 0.9256485293388225,
+            "support": 20690.0
+          },
+          "accuracy": 0.9807362388176017,
+          "macro avg": {
+            "precision": 0.9746338931092164,
+            "recall": 0.9686001614270214,
+            "f1-score": 0.9713744990556006,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.980930114315302,
+            "recall": 0.9807362388176017,
+            "f1-score": 0.9807312786067144,
+            "support": 369554.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.934300248944691,
+        "macro_f1": 0.8884612543903057,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9927672113581569,
+            "recall": 0.9601036269430052,
+            "f1-score": 0.976162254708284,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.9984845933658865,
+            "f1-score": 0.9992417221332884,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9326366668935938,
+            "recall": 0.9738404122978497,
+            "f1-score": 0.9527932815189609,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9468152196762666,
+            "recall": 0.7936563876651982,
+            "f1-score": 0.8634969325153374,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.6762619941593658,
+            "recall": 0.6268368136117556,
+            "f1-score": 0.6506120810756573,
+            "support": 2586.0
+          },
+          "accuracy": 0.934300248944691,
+          "macro avg": {
+            "precision": 0.9096962184174766,
+            "recall": 0.870584366776739,
+            "f1-score": 0.8884612543903057,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.93371152608405,
+            "recall": 0.934300248944691,
+            "f1-score": 0.9328314709415679,
+            "support": 46195.0
+          }
+        }
+      }
+    },
+    {
+      "name": "unlimited_depth_unweighted",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "train_seconds": 12.764306242000202,
+      "train": {
+        "accuracy": 0.9935706283790732,
+        "macro_f1": 0.9887605054859284,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9996397222586139,
+            "recall": 0.9884383703607746,
+            "f1-score": 0.9940074906367041,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.9993685805691194,
+            "f1-score": 0.9996841905804578,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9940177828158486,
+            "recall": 0.997360926607991,
+            "f1-score": 0.9956865484625705,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.9946787193302756,
+            "recall": 0.9841392223813196,
+            "f1-score": 0.9893809033429669,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9627224627224628,
+            "recall": 0.9673755437409377,
+            "f1-score": 0.9650433944069431,
+            "support": 20690.0
+          },
+          "accuracy": 0.9935706283790732,
+          "macro avg": {
+            "precision": 0.9902117374254402,
+            "recall": 0.9873365287320283,
+            "f1-score": 0.9887605054859284,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.993585706283887,
+            "recall": 0.9935706283790732,
+            "f1-score": 0.9935700469692641,
+            "support": 369554.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.9343218963091243,
+        "macro_f1": 0.8928466107296466,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9925512104283054,
+            "recall": 0.966580310880829,
+            "f1-score": 0.9793936212101325,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.9984845933658865,
+            "f1-score": 0.9992417221332884,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.938811369509044,
+            "recall": 0.9685089745868136,
+            "f1-score": 0.9534289713086074,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9572389841545474,
+            "recall": 0.7770925110132159,
+            "f1-score": 0.8578097646372301,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.6405706332637439,
+            "recall": 0.7119102861562259,
+            "f1-score": 0.6743589743589744,
+            "support": 2586.0
+          },
+          "accuracy": 0.9343218963091243,
+          "macro avg": {
+            "precision": 0.9058344394711281,
+            "recall": 0.8845153352005941,
+            "f1-score": 0.8928466107296466,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.9367367127630114,
+            "recall": 0.9343218963091243,
+            "f1-score": 0.9341193374910048,
+            "support": 46195.0
+          }
+        }
+      }
+    },
+    {
+      "name": "unlimited_depth_leaf1_unweighted",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "train_seconds": 12.830093461999695,
+      "train": {
+        "accuracy": 0.9994371593867202,
+        "macro_f1": 0.9987440345535117,
+        "classification_report": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.9998380724140165,
+            "f1-score": 0.9999190296513417,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9999555535801591,
+            "recall": 0.9995601544346652,
+            "f1-score": 0.9997578149128244,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.999118437871909,
+            "recall": 0.9986562396739729,
+            "f1-score": 0.9988872853066576,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9924056717135304,
+            "recall": 0.9979217013049783,
+            "f1-score": 0.9951560428967345,
+            "support": 20690.0
+          },
+          "accuracy": 0.9994371593867202,
+          "macro avg": {
+            "precision": 0.9982959326331198,
+            "recall": 0.9991952335655266,
+            "f1-score": 0.9987440345535117,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9994394618356637,
+            "recall": 0.9994371593867202,
+            "f1-score": 0.9994378517466105,
+            "support": 369554.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.9313778547461846,
+        "macro_f1": 0.8875803000896731,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9768470343392299,
+            "recall": 0.9727979274611399,
+            "f1-score": 0.9748182762201454,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9994943536153716,
+            "recall": 0.9984845933658865,
+            "f1-score": 0.998989218328841,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9425231368728689,
+            "recall": 0.9628576506131153,
+            "f1-score": 0.9525818872303392,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9438491213030433,
+            "recall": 0.7760352422907489,
+            "f1-score": 0.85175514940528,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.6132890365448505,
+            "recall": 0.7138437741686001,
+            "f1-score": 0.6597569692637598,
+            "support": 2586.0
+          },
+          "accuracy": 0.9313778547461846,
+          "macro avg": {
+            "precision": 0.8952005365350729,
+            "recall": 0.8848038375798982,
+            "f1-score": 0.8875803000896731,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.9344479745965805,
+            "recall": 0.9313778547461846,
+            "f1-score": 0.9316274251863055,
+            "support": 46195.0
+          }
+        }
+      }
+    },
+    {
+      "name": "half_features_unweighted",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "train_seconds": 50.33436661199994,
+      "train": {
+        "accuracy": 0.998506307603219,
+        "macro_f1": 0.997140878760414,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9998375146236839,
+            "recall": 0.9964052075911652,
+            "f1-score": 0.9981184103811841,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 0.9999789433787455,
+            "recall": 0.9995369590840208,
+            "f1-score": 0.99975790238203,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9989120491664965,
+            "recall": 0.9994224250152168,
+            "f1-score": 0.9991671719157045,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.9989176772027478,
+            "recall": 0.9962330653155634,
+            "f1-score": 0.9975735650946309,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9878985785631963,
+            "recall": 0.994296761720638,
+            "f1-score": 0.9910873440285205,
+            "support": 20690.0
+          },
+          "accuracy": 0.998506307603219,
+          "macro avg": {
+            "precision": 0.997108952586974,
+            "recall": 0.9971788837453207,
+            "f1-score": 0.997140878760414,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9985106290171346,
+            "recall": 0.998506307603219,
+            "f1-score": 0.998507375800995,
+            "support": 369554.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.9779196882779522,
+        "macro_f1": 0.9626512445658681,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9973828840617639,
+            "recall": 0.9873056994818653,
+            "f1-score": 0.9923187085014972,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9996628455832771,
+            "recall": 0.9984845933658865,
+            "f1-score": 0.999073372083228,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.977331560903939,
+            "recall": 0.992998045139506,
+            "f1-score": 0.9851025193490947,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9931074095347502,
+            "recall": 0.9140088105726872,
+            "f1-score": 0.9519177830794642,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.8769464489175846,
+            "recall": 0.8928847641144625,
+            "f1-score": 0.8848438398160567,
+            "support": 2586.0
+          },
+          "accuracy": 0.9779196882779522,
+          "macro avg": {
+            "precision": 0.968886229800263,
+            "recall": 0.9571363825348815,
+            "f1-score": 0.9626512445658681,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.978196495387821,
+            "recall": 0.9779196882779522,
+            "f1-score": 0.9778124459843085,
+            "support": 46195.0
+          }
+        }
+      }
+    },
+    {
+      "name": "all_features_unweighted",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": null,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4
+      },
+      "train_seconds": 109.86139411100021,
+      "train": {
+        "accuracy": 0.9987227847621728,
+        "macro_f1": 0.9975638307347937,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9998376201610808,
+            "recall": 0.9970529179350994,
+            "f1-score": 0.9984433273877088,
+            "support": 30878.0
+          },
+          "DoS": {
+            "precision": 0.9999578903042425,
+            "recall": 0.999600101027109,
+            "f1-score": 0.9997789636553096,
+            "support": 47512.0
+          },
+          "Mirai": {
+            "precision": 0.9991427632338702,
+            "recall": 0.9994224250152168,
+            "f1-score": 0.9992825745578283,
+            "support": 225079.0
+          },
+          "Scan": {
+            "precision": 0.9988964177720882,
+            "recall": 0.9969600176230863,
+            "f1-score": 0.9979272783400587,
+            "support": 45395.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9893361514074359,
+            "recall": 0.9954567423876268,
+            "f1-score": 0.9923870097330635,
+            "support": 20690.0
+          },
+          "accuracy": 0.9987227847621728,
+          "macro avg": {
+            "precision": 0.9974341685757435,
+            "recall": 0.9976984407976277,
+            "f1-score": 0.9975638307347937,
+            "support": 369554.0
+          },
+          "weighted avg": {
+            "precision": 0.9987263219523239,
+            "recall": 0.9987227847621728,
+            "f1-score": 0.998723731348583,
+            "support": 369554.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.9844355449723996,
+        "macro_f1": 0.9739974380178014,
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9940104166666667,
+            "recall": 0.988860103626943,
+            "f1-score": 0.9914285714285714,
+            "support": 3860.0
+          },
+          "DoS": {
+            "precision": 0.9994944388270981,
+            "recall": 0.998652971880788,
+            "f1-score": 0.999073528173166,
+            "support": 5939.0
+          },
+          "Mirai": {
+            "precision": 0.9843403596438751,
+            "recall": 0.9942065043540075,
+            "f1-score": 0.9892488329325223,
+            "support": 28135.0
+          },
+          "Scan": {
+            "precision": 0.9909677419354839,
+            "recall": 0.9473127753303965,
+            "f1-score": 0.9686486486486486,
+            "support": 5675.0
+          },
+          "MITM ARP Spoofing": {
+            "precision": 0.9228383094222566,
+            "recall": 0.9203402938901779,
+            "f1-score": 0.9215876089060987,
+            "support": 2586.0
+          },
+          "accuracy": 0.9844355449723996,
+          "macro avg": {
+            "precision": 0.978330253299076,
+            "recall": 0.9698745298164626,
+            "f1-score": 0.9739974380178014,
+            "support": 46195.0
+          },
+          "weighted avg": {
+            "precision": 0.984467918665607,
+            "recall": 0.9844355449723996,
+            "f1-score": 0.9843756796580471,
+            "support": 46195.0
+          }
+        }
+      }
+    }
+  ],
+  "train_tail_examples": {
+    "Flow_Duration": {
+      "median": 143.0,
+      "p99": 9640.469999999972,
+      "maximum": 99966.0
+    },
+    "Flow_Byts/s": {
+      "median": 7384615.5,
+      "p99": 40231884.0,
+      "maximum": 4065999872.0
+    },
+    "Flow_Pkts/s": {
+      "median": 17094.017578125,
+      "p99": 1000000.0,
+      "maximum": 4000000.0
+    },
+    "Flow_IAT_Mean": {
+      "median": 97.5,
+      "p99": 8601.5,
+      "maximum": 97593.0
+    },
+    "Fwd_IAT_Tot": {
+      "median": 0.0,
+      "p99": 336.0,
+      "maximum": 99676.0
+    }
+  },
+  "input_gradient_diagnostics": {
+    "CNN": {
+      "train_rows": 320,
+      "first10_mean_absolute_gradient": 9.543811798095703,
+      "last10_mean_absolute_gradient": 1.2215381860733032,
+      "first_to_last_ratio": 7.812945929078789,
+      "note": "True-class logit input gradients on balanced train sample; exploratory, not causal importance or proof of vanishing gradients."
+    },
+    "LSTM": {
+      "train_rows": 320,
+      "first10_mean_absolute_gradient": 2.5446133613586426,
+      "last10_mean_absolute_gradient": 1.1047859191894531,
+      "first_to_last_ratio": 2.3032637519724597,
+      "note": "True-class logit input gradients on balanced train sample; exploratory, not causal importance or proof of vanishing gradients."
+    },
+    "CNN_LSTM": {
+      "train_rows": 320,
+      "first10_mean_absolute_gradient": 4.455087184906006,
+      "last10_mean_absolute_gradient": 4.309943675994873,
+      "first_to_last_ratio": 1.0336764282372273,
+      "note": "True-class logit input gradients on balanced train sample; exploratory, not causal importance or proof of vanishing gradients."
+    }
+  },
+  "sources": [
+    {
+      "title": "ThinkFast arXiv v1, Tables I/II and sections II/IV/V",
+      "url": "https://arxiv.org/html/2511.18230v1"
+    },
+    {
+      "title": "scikit-learn RandomForestClassifier",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html"
+    },
+    {
+      "title": "scikit-learn StandardScaler",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"
+    },
+    {
+      "title": "PyTorch LSTM input/output semantics",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html"
+    },
+    {
+      "title": "scikit-learn model selection and leakage",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "title": "Halbouni et al. CNN-LSTM (2022), author paper abstract; not ThinkFast training recipe",
+      "url": "https://ieeexplore.ieee.org/document/9889698/"
+    }
+  ],
+  "limitations": [
+    "Validation-only ablations on a previously established split; no new test evaluation.",
+    "Test results were already inspected during earlier development; do not claim the test is pristine or use it for selecting further hyperparameters.",
+    "No neural model was retrained in this audit; preprocessing, batch size, architecture and capacity changes remain untested hypotheses.",
+    "No author training recipe/repository was verified; external papers do not establish ThinkFast hyperparameters."
+  ]
+}
