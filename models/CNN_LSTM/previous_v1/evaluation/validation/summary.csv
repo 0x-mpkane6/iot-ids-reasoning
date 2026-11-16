@@ -1,0 +1,2 @@
+split,rows,accuracy,macro_f1,weighted_f1,normal_false_positive_rate_argmax,normal_false_positive_rate_threshold,attack_recall_threshold,binary_roc_auc,binary_average_precision,predict_proba_batch_seconds,batch_amortized_ms_per_row
+validation,46195,0.8143954973481978,0.7918279818013101,0.8441950862424221,0.050259067357512954,0.054404145077720206,0.9927955592299516,0.9959539443288206,0.9995998832253211,0.632530695000014,0.013692622469964586

@@ -1,0 +1,751 @@
+{
+  "model": "CNN",
+  "split": "validation",
+  "rows": 46195,
+  "summary": {
+    "accuracy": 0.9172637731356207,
+    "macro_f1": 0.8603354673459517,
+    "weighted_f1": 0.914908068999681,
+    "normal_false_positive_rate_argmax": 0.039378238341968914,
+    "normal_false_positive_rate_threshold": 0.04041450777202073,
+    "attack_recall_threshold": 0.9992913664816346,
+    "binary_roc_auc": 0.9982239734758107,
+    "binary_average_precision": 0.9998183236513996,
+    "predict_proba_batch_seconds": 17.350546775999646,
+    "batch_amortized_ms_per_row": 0.37559360917847484
+  },
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9914438502673797,
+      "recall": 0.960621761658031,
+      "f1-score": 0.9757894736842105,
+      "support": 3860.0
+    },
+    "DoS": {
+      "precision": 0.9998314227916386,
+      "recall": 0.998652971880788,
+      "f1-score": 0.9992418498862775,
+      "support": 5939.0
+    },
+    "Mirai": {
+      "precision": 0.918600293025316,
+      "recall": 0.9582370712635507,
+      "f1-score": 0.9380001391691601,
+      "support": 28135.0
+    },
+    "Scan": {
+      "precision": 0.8938177438779606,
+      "recall": 0.7846696035242291,
+      "f1-score": 0.8356948484564136,
+      "support": 5675.0
+    },
+    "MITM ARP Spoofing": {
+      "precision": 0.6026459854014599,
+      "recall": 0.5108275328692962,
+      "f1-score": 0.5529510255336961,
+      "support": 2586.0
+    },
+    "accuracy": 0.9172637731356207,
+    "macro avg": {
+      "precision": 0.881267859072751,
+      "recall": 0.842601788239179,
+      "f1-score": 0.8603354673459517,
+      "support": 46195.0
+    },
+    "weighted avg": {
+      "precision": 0.9143987345170363,
+      "recall": 0.9172637731356207,
+      "f1-score": 0.914908068999681,
+      "support": 46195.0
+    }
+  },
+  "curve_metrics": {
+    "Attack_binary": {
+      "roc_auc": 0.9982239734758107,
+      "average_precision": 0.9998183236513996
+    },
+    "Normal": {
+      "roc_auc": 0.9982246527359189,
+      "average_precision": 0.9917468559846657
+    },
+    "DoS": {
+      "roc_auc": 0.9999980843263159,
+      "average_precision": 0.9999873633666029
+    },
+    "Mirai": {
+      "roc_auc": 0.9817781997925284,
+      "average_precision": 0.9885553842232757
+    },
+    "Scan": {
+      "roc_auc": 0.9794719701153723,
+      "average_precision": 0.900495601526011
+    },
+    "MITM ARP Spoofing": {
+      "roc_auc": 0.966362065934402,
+      "average_precision": 0.6477471985349579
+    }
+  },
+  "confusion_matrix_labels": [
+    "Normal",
+    "DoS",
+    "Mirai",
+    "Scan",
+    "MITM ARP Spoofing"
+  ],
+  "confusion_matrix_rows_actual_columns_predicted": [
+    [
+      3708,
+      1,
+      134,
+      9,
+      8
+    ],
+    [
+      2,
+      5931,
+      6,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      26960,
+      519,
+      654
+    ],
+    [
+      2,
+      0,
+      1011,
+      4453,
+      209
+    ],
+    [
+      26,
+      0,
+      1238,
+      1,
+      1321
+    ]
+  ],
+  "binary_labels": [
+    "Normal",
+    "Attack"
+  ],
+  "binary_confusion_matrix": [
+    [
+      3704,
+      156
+    ],
+    [
+      30,
+      42305
+    ]
+  ],
+  "attack_threshold": 0.5,
+  "model_sha256": "96526f84af46414f9b60fe40d73a4de4cafda40f11bada7ae342a1c7076b57b4",
+  "evaluation_csv_sha256": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+  "training_metadata": {
+    "model": "CNN",
+    "parameters": {
+      "architecture": "CNN",
+      "channels": [
+        16,
+        32
+      ],
+      "kernel_size": 3,
+      "dense_units": 64,
+      "dropout": 0.2,
+      "epochs": 40,
+      "batch_size": 1024,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 8,
+      "min_delta": 0.0001,
+      "class_weight": null,
+      "random_state": 42,
+      "num_threads": 2,
+      "input_representation": "feature_axis_per_flow",
+      "preprocessing": "signed_log1p_standard",
+      "lr_scheduler_patience": 3
+    },
+    "data_config": {
+      "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+      "output_dir": "dataset/processed/iotid20",
+      "split_dir": "dataset/splits/iotid20",
+      "target": "Cat",
+      "classes": [
+        "Normal",
+        "DoS",
+        "Mirai",
+        "Scan",
+        "MITM ARP Spoofing"
+      ],
+      "seed": 42,
+      "split": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      },
+      "invalid_numeric_policy": "replace_with_zero",
+      "duplicate_policy": "keep_first_exact_raw_record",
+      "conflicting_labels_policy": "keep_in_same_split",
+      "split_strategy": "group_by_cleaned_float32_features_greedy_class_balance",
+      "feature_source": "All original traffic features except identifiers, absolute timestamp, and ground-truth label columns; no UMF ranking.",
+      "features": [
+        "Src_Port",
+        "Dst_Port",
+        "Protocol",
+        "Flow_Duration",
+        "Tot_Fwd_Pkts",
+        "Tot_Bwd_Pkts",
+        "TotLen_Fwd_Pkts",
+        "TotLen_Bwd_Pkts",
+        "Fwd_Pkt_Len_Max",
+        "Fwd_Pkt_Len_Min",
+        "Fwd_Pkt_Len_Mean",
+        "Fwd_Pkt_Len_Std",
+        "Bwd_Pkt_Len_Max",
+        "Bwd_Pkt_Len_Min",
+        "Bwd_Pkt_Len_Mean",
+        "Bwd_Pkt_Len_Std",
+        "Flow_Byts/s",
+        "Flow_Pkts/s",
+        "Flow_IAT_Mean",
+        "Flow_IAT_Std",
+        "Flow_IAT_Max",
+        "Flow_IAT_Min",
+        "Fwd_IAT_Tot",
+        "Fwd_IAT_Mean",
+        "Fwd_IAT_Std",
+        "Fwd_IAT_Max",
+        "Fwd_IAT_Min",
+        "Bwd_IAT_Tot",
+        "Bwd_IAT_Mean",
+        "Bwd_IAT_Std",
+        "Bwd_IAT_Max",
+        "Bwd_IAT_Min",
+        "Fwd_PSH_Flags",
+        "Bwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Bwd_URG_Flags",
+        "Fwd_Header_Len",
+        "Bwd_Header_Len",
+        "Fwd_Pkts/s",
+        "Bwd_Pkts/s",
+        "Pkt_Len_Min",
+        "Pkt_Len_Max",
+        "Pkt_Len_Mean",
+        "Pkt_Len_Std",
+        "Pkt_Len_Var",
+        "FIN_Flag_Cnt",
+        "SYN_Flag_Cnt",
+        "RST_Flag_Cnt",
+        "PSH_Flag_Cnt",
+        "ACK_Flag_Cnt",
+        "URG_Flag_Cnt",
+        "CWE_Flag_Count",
+        "ECE_Flag_Cnt",
+        "Down/Up_Ratio",
+        "Pkt_Size_Avg",
+        "Fwd_Seg_Size_Avg",
+        "Bwd_Seg_Size_Avg",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Subflow_Fwd_Pkts",
+        "Subflow_Fwd_Byts",
+        "Subflow_Bwd_Pkts",
+        "Subflow_Bwd_Byts",
+        "Init_Fwd_Win_Byts",
+        "Init_Bwd_Win_Byts",
+        "Fwd_Act_Data_Pkts",
+        "Fwd_Seg_Size_Min",
+        "Active_Mean",
+        "Active_Std",
+        "Active_Max",
+        "Active_Min",
+        "Idle_Mean",
+        "Idle_Std",
+        "Idle_Max",
+        "Idle_Min"
+      ],
+      "excluded_columns": {
+        "Flow_ID": "Flow identifier; can encode endpoint identity",
+        "Src_IP": "Source identity specific to testbed",
+        "Dst_IP": "Destination identity specific to testbed",
+        "Timestamp": "Absolute capture time; possible attack schedule shortcut",
+        "Label": "Alternative ground-truth label",
+        "Cat": "Supervised target, not an input",
+        "Sub_Cat": "Alternative ground-truth label"
+      },
+      "numeric_dtype": "float32"
+    },
+    "features": [
+      "Src_Port",
+      "Dst_Port",
+      "Protocol",
+      "Flow_Duration",
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "TotLen_Fwd_Pkts",
+      "TotLen_Bwd_Pkts",
+      "Fwd_Pkt_Len_Max",
+      "Fwd_Pkt_Len_Min",
+      "Fwd_Pkt_Len_Mean",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_Pkt_Len_Max",
+      "Bwd_Pkt_Len_Min",
+      "Bwd_Pkt_Len_Mean",
+      "Bwd_Pkt_Len_Std",
+      "Flow_Byts/s",
+      "Flow_Pkts/s",
+      "Flow_IAT_Mean",
+      "Flow_IAT_Std",
+      "Flow_IAT_Max",
+      "Flow_IAT_Min",
+      "Fwd_IAT_Tot",
+      "Fwd_IAT_Mean",
+      "Fwd_IAT_Std",
+      "Fwd_IAT_Max",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Tot",
+      "Bwd_IAT_Mean",
+      "Bwd_IAT_Std",
+      "Bwd_IAT_Max",
+      "Bwd_IAT_Min",
+      "Fwd_PSH_Flags",
+      "Bwd_PSH_Flags",
+      "Fwd_URG_Flags",
+      "Bwd_URG_Flags",
+      "Fwd_Header_Len",
+      "Bwd_Header_Len",
+      "Fwd_Pkts/s",
+      "Bwd_Pkts/s",
+      "Pkt_Len_Min",
+      "Pkt_Len_Max",
+      "Pkt_Len_Mean",
+      "Pkt_Len_Std",
+      "Pkt_Len_Var",
+      "FIN_Flag_Cnt",
+      "SYN_Flag_Cnt",
+      "RST_Flag_Cnt",
+      "PSH_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "URG_Flag_Cnt",
+      "CWE_Flag_Count",
+      "ECE_Flag_Cnt",
+      "Down/Up_Ratio",
+      "Pkt_Size_Avg",
+      "Fwd_Seg_Size_Avg",
+      "Bwd_Seg_Size_Avg",
+      "Fwd_Byts/b_Avg",
+      "Fwd_Pkts/b_Avg",
+      "Fwd_Blk_Rate_Avg",
+      "Bwd_Byts/b_Avg",
+      "Bwd_Pkts/b_Avg",
+      "Bwd_Blk_Rate_Avg",
+      "Subflow_Fwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "Subflow_Bwd_Pkts",
+      "Subflow_Bwd_Byts",
+      "Init_Fwd_Win_Byts",
+      "Init_Bwd_Win_Byts",
+      "Fwd_Act_Data_Pkts",
+      "Fwd_Seg_Size_Min",
+      "Active_Mean",
+      "Active_Std",
+      "Active_Max",
+      "Active_Min",
+      "Idle_Mean",
+      "Idle_Std",
+      "Idle_Max",
+      "Idle_Min"
+    ],
+    "target": "Cat",
+    "report_class_order": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "normal_class": "Normal",
+    "input_dtype": "float32",
+    "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cpu"
+    },
+    "training_rows": 369554,
+    "training_class_counts": {
+      "Mirai": 225079,
+      "DoS": 47512,
+      "Scan": 45395,
+      "Normal": 30878,
+      "MITM ARP Spoofing": 20690
+    },
+    "train_csv_sha256": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+    "notes": [
+      "Uses the existing fixed split; probabilities are not calibrated.",
+      "Identifiers, row_id, and target labels are excluded from model input.",
+      "Validation selects checkpoint and early stopping; test is never loaded during training.",
+      "Each flow supplies an ordered feature sequence; positions are feature columns, not time steps between flows.",
+      "Architecture and input representation are implementation choices; not an exact reconstruction of undocumented paper details.",
+      "Loss averages weighted batch means; it is a training diagnostic, not globally weighted dataset loss."
+    ],
+    "train_seconds": 1283.862181951,
+    "parameter_count": 81893,
+    "epochs_completed": 40,
+    "best_epoch": 39,
+    "best_validation_macro_f1": 0.8603354673459517,
+    "history": [
+      {
+        "epoch": 1,
+        "train_weighted_batch_loss": 0.4569940579955129,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8189847386080744,
+        "validation_macro_f1": 0.6423704360457387,
+        "epoch_seconds": 23.891787363000276
+      },
+      {
+        "epoch": 2,
+        "train_weighted_batch_loss": 0.361979546835132,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8372118194609807,
+        "validation_macro_f1": 0.6714660686033623,
+        "epoch_seconds": 20.82625705800001
+      },
+      {
+        "epoch": 3,
+        "train_weighted_batch_loss": 0.3425070321321458,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8418876501785908,
+        "validation_macro_f1": 0.6807605016420697,
+        "epoch_seconds": 23.617997967000065
+      },
+      {
+        "epoch": 4,
+        "train_weighted_batch_loss": 0.33398333133533753,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8485766857885052,
+        "validation_macro_f1": 0.688536455303169,
+        "epoch_seconds": 30.172384041999976
+      },
+      {
+        "epoch": 5,
+        "train_weighted_batch_loss": 0.3287717980097409,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8541617058123173,
+        "validation_macro_f1": 0.7011398790698711,
+        "epoch_seconds": 34.790781012000025
+      },
+      {
+        "epoch": 6,
+        "train_weighted_batch_loss": 0.3246108049386762,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8537287585236497,
+        "validation_macro_f1": 0.6986656174770902,
+        "epoch_seconds": 26.718321162999928
+      },
+      {
+        "epoch": 7,
+        "train_weighted_batch_loss": 0.3217409269487934,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8530793375906484,
+        "validation_macro_f1": 0.697507647103142,
+        "epoch_seconds": 31.615638079999826
+      },
+      {
+        "epoch": 8,
+        "train_weighted_batch_loss": 0.31822119491074,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8548977162030523,
+        "validation_macro_f1": 0.7009618316434787,
+        "epoch_seconds": 23.966474708999613
+      },
+      {
+        "epoch": 9,
+        "train_weighted_batch_loss": 0.30961662265935036,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8791644117328715,
+        "validation_macro_f1": 0.7202983906005526,
+        "epoch_seconds": 20.02482939699985
+      },
+      {
+        "epoch": 10,
+        "train_weighted_batch_loss": 0.28898708206445206,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8887974889057257,
+        "validation_macro_f1": 0.7540040036924196,
+        "epoch_seconds": 19.96167173899994
+      },
+      {
+        "epoch": 11,
+        "train_weighted_batch_loss": 0.2716448703436612,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8881480679727243,
+        "validation_macro_f1": 0.7424642950626066,
+        "epoch_seconds": 21.426322751000043
+      },
+      {
+        "epoch": 12,
+        "train_weighted_batch_loss": 0.25935191846612815,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8924342461305336,
+        "validation_macro_f1": 0.7630663512716171,
+        "epoch_seconds": 23.0918383610001
+      },
+      {
+        "epoch": 13,
+        "train_weighted_batch_loss": 0.24927540901943654,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8923909514016668,
+        "validation_macro_f1": 0.7722448381486046,
+        "epoch_seconds": 25.05329747299993
+      },
+      {
+        "epoch": 14,
+        "train_weighted_batch_loss": 0.23747241030893132,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.893083667063535,
+        "validation_macro_f1": 0.7799083853266002,
+        "epoch_seconds": 25.756820400999914
+      },
+      {
+        "epoch": 15,
+        "train_weighted_batch_loss": 0.22778333375880613,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8944258036584046,
+        "validation_macro_f1": 0.78500345566866,
+        "epoch_seconds": 25.33423527399964
+      },
+      {
+        "epoch": 16,
+        "train_weighted_batch_loss": 0.2178933624364116,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8933434354367356,
+        "validation_macro_f1": 0.7879844076926729,
+        "epoch_seconds": 44.00832124100043
+      },
+      {
+        "epoch": 17,
+        "train_weighted_batch_loss": 0.2081171056572115,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8965472453728759,
+        "validation_macro_f1": 0.7906132125291098,
+        "epoch_seconds": 35.56474243899993
+      },
+      {
+        "epoch": 18,
+        "train_weighted_batch_loss": 0.19929260021245654,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8959627665331746,
+        "validation_macro_f1": 0.7992794567161146,
+        "epoch_seconds": 29.977120843000193
+      },
+      {
+        "epoch": 19,
+        "train_weighted_batch_loss": 0.19116928791862012,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8959194718043079,
+        "validation_macro_f1": 0.7988621198708621,
+        "epoch_seconds": 48.62809068100023
+      },
+      {
+        "epoch": 20,
+        "train_weighted_batch_loss": 0.1852815617417714,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8962225349063752,
+        "validation_macro_f1": 0.7827493610290384,
+        "epoch_seconds": 38.99588979800046
+      },
+      {
+        "epoch": 21,
+        "train_weighted_batch_loss": 0.17722746342251386,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9017209654724537,
+        "validation_macro_f1": 0.8358523278055259,
+        "epoch_seconds": 31.962897589000022
+      },
+      {
+        "epoch": 22,
+        "train_weighted_batch_loss": 0.17285430150990883,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9058989068080961,
+        "validation_macro_f1": 0.8370226175697972,
+        "epoch_seconds": 32.60143702999994
+      },
+      {
+        "epoch": 23,
+        "train_weighted_batch_loss": 0.1684398290434576,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9067215066565646,
+        "validation_macro_f1": 0.8386853692981233,
+        "epoch_seconds": 119.89564709299975
+      },
+      {
+        "epoch": 24,
+        "train_weighted_batch_loss": 0.16401669144729786,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8971533715770105,
+        "validation_macro_f1": 0.8331960619401804,
+        "epoch_seconds": 28.961893173000135
+      },
+      {
+        "epoch": 25,
+        "train_weighted_batch_loss": 0.16132048221393147,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.903387812533824,
+        "validation_macro_f1": 0.8391612224358755,
+        "epoch_seconds": 33.25738202800039
+      },
+      {
+        "epoch": 26,
+        "train_weighted_batch_loss": 0.15881412349766685,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9029115705162897,
+        "validation_macro_f1": 0.838802171965991,
+        "epoch_seconds": 45.201060673999564
+      },
+      {
+        "epoch": 27,
+        "train_weighted_batch_loss": 0.156006345137839,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9056174910704622,
+        "validation_macro_f1": 0.8409760807318021,
+        "epoch_seconds": 33.53359649600043
+      },
+      {
+        "epoch": 28,
+        "train_weighted_batch_loss": 0.1538492398931995,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9091893062019699,
+        "validation_macro_f1": 0.8407641330195043,
+        "epoch_seconds": 28.08795256800022
+      },
+      {
+        "epoch": 29,
+        "train_weighted_batch_loss": 0.15212918244255055,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9013313129126529,
+        "validation_macro_f1": 0.8357326817845909,
+        "epoch_seconds": 30.192998868999894
+      },
+      {
+        "epoch": 30,
+        "train_weighted_batch_loss": 0.1494286605591705,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9066565645632644,
+        "validation_macro_f1": 0.8440323030852831,
+        "epoch_seconds": 45.523808459000065
+      },
+      {
+        "epoch": 31,
+        "train_weighted_batch_loss": 0.14749147943278215,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9104881480679727,
+        "validation_macro_f1": 0.8481391402412116,
+        "epoch_seconds": 38.44243864999953
+      },
+      {
+        "epoch": 32,
+        "train_weighted_batch_loss": 0.14572242884337555,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9067648013854314,
+        "validation_macro_f1": 0.8468993497114086,
+        "epoch_seconds": 23.23963558200012
+      },
+      {
+        "epoch": 33,
+        "train_weighted_batch_loss": 0.1425883260703038,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9037341703647581,
+        "validation_macro_f1": 0.8474758548243336,
+        "epoch_seconds": 23.799265186999946
+      },
+      {
+        "epoch": 34,
+        "train_weighted_batch_loss": 0.14212646623935937,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9029548652451564,
+        "validation_macro_f1": 0.8475211840217083,
+        "epoch_seconds": 26.109701501000018
+      },
+      {
+        "epoch": 35,
+        "train_weighted_batch_loss": 0.14141876963160738,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.914319731572681,
+        "validation_macro_f1": 0.8473301403487262,
+        "epoch_seconds": 25.302450105999924
+      },
+      {
+        "epoch": 36,
+        "train_weighted_batch_loss": 0.13587064266051932,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9126961792401775,
+        "validation_macro_f1": 0.849682112470424,
+        "epoch_seconds": 28.584735870999793
+      },
+      {
+        "epoch": 37,
+        "train_weighted_batch_loss": 0.1339825833726897,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9171555363134538,
+        "validation_macro_f1": 0.8574208157348169,
+        "epoch_seconds": 27.08385115799956
+      },
+      {
+        "epoch": 38,
+        "train_weighted_batch_loss": 0.1329901415388953,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9105747375257063,
+        "validation_macro_f1": 0.8542058300888679,
+        "epoch_seconds": 27.624930931000563
+      },
+      {
+        "epoch": 39,
+        "train_weighted_batch_loss": 0.13272423150922916,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9172637731356207,
+        "validation_macro_f1": 0.8603354673459517,
+        "epoch_seconds": 33.48434501799966
+      },
+      {
+        "epoch": 40,
+        "train_weighted_batch_loss": 0.13173227495650633,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9118086372984089,
+        "validation_macro_f1": 0.8561617718455385,
+        "epoch_seconds": 27.534505609000007
+      }
+    ],
+    "validation_csv_sha256": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+    "preprocessing": {
+      "transform": "signed_log1p_standard",
+      "scaling": "StandardScaler fit on train only",
+      "input_representation": "feature_axis_per_flow"
+    }
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "notes": [
+    "Evaluation only: model is loaded and never fitted.",
+    "ROC/PR per class use one-vs-rest; ROC CSV starts with an infinite threshold.",
+    "PR CSV last endpoint has no threshold. Average precision is not trapezoidal PR-AUC.",
+    "Feature importance is impurity-based, not a causal explanation.",
+    "Model probabilities are uncalibrated. Choose thresholds using validation, not test.",
+    "Batch timing is not single-flow latency or gateway realtime performance."
+  ]
+}

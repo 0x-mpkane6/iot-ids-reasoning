@@ -18,8 +18,9 @@ def main():
     args = parser.parse_args()
     import sys
     sys.path.insert(0, str(ROOT))
-    from scripts.ids_models.frozen import protect_output
+    from scripts.ids_models.frozen import protect_output, verify_model_config
     protect_output("RandomForest", args.output_dir, "train", args.overwrite_frozen)
+    verify_model_config("RandomForest", args.model_config)
     from pathlib import Path
     data_config, parameters = read_json(args.data_config), read_json(args.model_config)
     features, target = data_config["features"], data_config["target"]

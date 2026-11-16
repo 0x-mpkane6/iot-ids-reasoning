@@ -1,0 +1,589 @@
+{
+  "model": "LSTM",
+  "split": "test",
+  "rows": 46194,
+  "summary": {
+    "accuracy": 0.9075204572022341,
+    "macro_f1": 0.8289448942238871,
+    "weighted_f1": 0.9005119119839091,
+    "normal_false_positive_rate_argmax": 0.06709844559585493,
+    "normal_false_positive_rate_threshold": 0.06839378238341969,
+    "attack_recall_threshold": 0.9989370246137856,
+    "binary_roc_auc": 0.9966211366015779,
+    "binary_average_precision": 0.9996442563292036,
+    "predict_proba_batch_seconds": 6.925762202000442,
+    "batch_amortized_ms_per_row": 0.14992774390614455
+  },
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9871162280701754,
+      "recall": 0.9329015544041451,
+      "f1-score": 0.95924347362813,
+      "support": 3860.0
+    },
+    "DoS": {
+      "precision": 1.0,
+      "recall": 0.9956221586125611,
+      "f1-score": 0.9978062774215323,
+      "support": 5939.0
+    },
+    "Mirai": {
+      "precision": 0.8936135389047105,
+      "recall": 0.9702861204904922,
+      "f1-score": 0.9303728443868857,
+      "support": 28135.0
+    },
+    "Scan": {
+      "precision": 0.9212306349552695,
+      "recall": 0.7440958759252732,
+      "f1-score": 0.823242663546846,
+      "support": 5674.0
+    },
+    "MITM ARP Spoofing": {
+      "precision": 0.5909393737508328,
+      "recall": 0.34300077339520496,
+      "f1-score": 0.4340592121360411,
+      "support": 2586.0
+    },
+    "accuracy": 0.9075204572022341,
+    "macro avg": {
+      "precision": 0.8785799551361976,
+      "recall": 0.7971812965655353,
+      "f1-score": 0.8289448942238871,
+      "support": 46194.0
+    },
+    "weighted avg": {
+      "precision": 0.9015525263170707,
+      "recall": 0.9075204572022341,
+      "f1-score": 0.9005119119839091,
+      "support": 46194.0
+    }
+  },
+  "curve_metrics": {
+    "Attack_binary": {
+      "roc_auc": 0.9966211366015779,
+      "average_precision": 0.9996442563292036
+    },
+    "Normal": {
+      "roc_auc": 0.9966786455894416,
+      "average_precision": 0.9832335911666104
+    },
+    "DoS": {
+      "roc_auc": 0.9994562321372324,
+      "average_precision": 0.9985725303766311
+    },
+    "Mirai": {
+      "roc_auc": 0.9772595439864669,
+      "average_precision": 0.9856657802421989
+    },
+    "Scan": {
+      "roc_auc": 0.975228121397511,
+      "average_precision": 0.8830122643268229
+    },
+    "MITM ARP Spoofing": {
+      "roc_auc": 0.953294692304058,
+      "average_precision": 0.5563193143036774
+    }
+  },
+  "confusion_matrix_labels": [
+    "Normal",
+    "DoS",
+    "Mirai",
+    "Scan",
+    "MITM ARP Spoofing"
+  ],
+  "confusion_matrix_rows_actual_columns_predicted": [
+    [
+      3601,
+      0,
+      247,
+      1,
+      11
+    ],
+    [
+      4,
+      5913,
+      19,
+      0,
+      3
+    ],
+    [
+      3,
+      0,
+      27299,
+      352,
+      481
+    ],
+    [
+      17,
+      0,
+      1316,
+      4222,
+      119
+    ],
+    [
+      23,
+      0,
+      1668,
+      8,
+      887
+    ]
+  ],
+  "binary_labels": [
+    "Normal",
+    "Attack"
+  ],
+  "binary_confusion_matrix": [
+    [
+      3596,
+      264
+    ],
+    [
+      45,
+      42289
+    ]
+  ],
+  "attack_threshold": 0.5,
+  "model_sha256": "9cf963c9da89bd33a56989fc395c9ae235a84f5da3d239882e0a91be65a6c149",
+  "evaluation_csv_sha256": "1de56d7eaa4ad5f2da1e649460f25d1576aac2d975a74f69a1cdd4078fe7f82e",
+  "training_metadata": {
+    "model": "LSTM",
+    "parameters": {
+      "architecture": "LSTM",
+      "hidden_size": 32,
+      "num_layers": 1,
+      "dense_units": 32,
+      "dropout": 0.2,
+      "epochs": 20,
+      "batch_size": 1024,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 6,
+      "min_delta": 0.0001,
+      "class_weight": null,
+      "random_state": 42,
+      "num_threads": 2,
+      "input_representation": "feature_axis_per_flow",
+      "preprocessing": null,
+      "lr_scheduler_patience": 3,
+      "sequence_pooling": "flatten"
+    },
+    "data_config": {
+      "raw_path": "dataset/raw/iotid20/IoT Network Intrusion Dataset.csv",
+      "output_dir": "dataset/processed/iotid20",
+      "split_dir": "dataset/splits/iotid20",
+      "target": "Cat",
+      "classes": [
+        "Normal",
+        "DoS",
+        "Mirai",
+        "Scan",
+        "MITM ARP Spoofing"
+      ],
+      "seed": 42,
+      "split": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      },
+      "invalid_numeric_policy": "replace_with_zero",
+      "duplicate_policy": "keep_first_exact_raw_record",
+      "conflicting_labels_policy": "keep_in_same_split",
+      "split_strategy": "group_by_cleaned_float32_features_greedy_class_balance",
+      "feature_source": "All original traffic features except identifiers, absolute timestamp, and ground-truth label columns; no UMF ranking.",
+      "features": [
+        "Src_Port",
+        "Dst_Port",
+        "Protocol",
+        "Flow_Duration",
+        "Tot_Fwd_Pkts",
+        "Tot_Bwd_Pkts",
+        "TotLen_Fwd_Pkts",
+        "TotLen_Bwd_Pkts",
+        "Fwd_Pkt_Len_Max",
+        "Fwd_Pkt_Len_Min",
+        "Fwd_Pkt_Len_Mean",
+        "Fwd_Pkt_Len_Std",
+        "Bwd_Pkt_Len_Max",
+        "Bwd_Pkt_Len_Min",
+        "Bwd_Pkt_Len_Mean",
+        "Bwd_Pkt_Len_Std",
+        "Flow_Byts/s",
+        "Flow_Pkts/s",
+        "Flow_IAT_Mean",
+        "Flow_IAT_Std",
+        "Flow_IAT_Max",
+        "Flow_IAT_Min",
+        "Fwd_IAT_Tot",
+        "Fwd_IAT_Mean",
+        "Fwd_IAT_Std",
+        "Fwd_IAT_Max",
+        "Fwd_IAT_Min",
+        "Bwd_IAT_Tot",
+        "Bwd_IAT_Mean",
+        "Bwd_IAT_Std",
+        "Bwd_IAT_Max",
+        "Bwd_IAT_Min",
+        "Fwd_PSH_Flags",
+        "Bwd_PSH_Flags",
+        "Fwd_URG_Flags",
+        "Bwd_URG_Flags",
+        "Fwd_Header_Len",
+        "Bwd_Header_Len",
+        "Fwd_Pkts/s",
+        "Bwd_Pkts/s",
+        "Pkt_Len_Min",
+        "Pkt_Len_Max",
+        "Pkt_Len_Mean",
+        "Pkt_Len_Std",
+        "Pkt_Len_Var",
+        "FIN_Flag_Cnt",
+        "SYN_Flag_Cnt",
+        "RST_Flag_Cnt",
+        "PSH_Flag_Cnt",
+        "ACK_Flag_Cnt",
+        "URG_Flag_Cnt",
+        "CWE_Flag_Count",
+        "ECE_Flag_Cnt",
+        "Down/Up_Ratio",
+        "Pkt_Size_Avg",
+        "Fwd_Seg_Size_Avg",
+        "Bwd_Seg_Size_Avg",
+        "Fwd_Byts/b_Avg",
+        "Fwd_Pkts/b_Avg",
+        "Fwd_Blk_Rate_Avg",
+        "Bwd_Byts/b_Avg",
+        "Bwd_Pkts/b_Avg",
+        "Bwd_Blk_Rate_Avg",
+        "Subflow_Fwd_Pkts",
+        "Subflow_Fwd_Byts",
+        "Subflow_Bwd_Pkts",
+        "Subflow_Bwd_Byts",
+        "Init_Fwd_Win_Byts",
+        "Init_Bwd_Win_Byts",
+        "Fwd_Act_Data_Pkts",
+        "Fwd_Seg_Size_Min",
+        "Active_Mean",
+        "Active_Std",
+        "Active_Max",
+        "Active_Min",
+        "Idle_Mean",
+        "Idle_Std",
+        "Idle_Max",
+        "Idle_Min"
+      ],
+      "excluded_columns": {
+        "Flow_ID": "Flow identifier; can encode endpoint identity",
+        "Src_IP": "Source identity specific to testbed",
+        "Dst_IP": "Destination identity specific to testbed",
+        "Timestamp": "Absolute capture time; possible attack schedule shortcut",
+        "Label": "Alternative ground-truth label",
+        "Cat": "Supervised target, not an input",
+        "Sub_Cat": "Alternative ground-truth label"
+      },
+      "numeric_dtype": "float32"
+    },
+    "features": [
+      "Src_Port",
+      "Dst_Port",
+      "Protocol",
+      "Flow_Duration",
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "TotLen_Fwd_Pkts",
+      "TotLen_Bwd_Pkts",
+      "Fwd_Pkt_Len_Max",
+      "Fwd_Pkt_Len_Min",
+      "Fwd_Pkt_Len_Mean",
+      "Fwd_Pkt_Len_Std",
+      "Bwd_Pkt_Len_Max",
+      "Bwd_Pkt_Len_Min",
+      "Bwd_Pkt_Len_Mean",
+      "Bwd_Pkt_Len_Std",
+      "Flow_Byts/s",
+      "Flow_Pkts/s",
+      "Flow_IAT_Mean",
+      "Flow_IAT_Std",
+      "Flow_IAT_Max",
+      "Flow_IAT_Min",
+      "Fwd_IAT_Tot",
+      "Fwd_IAT_Mean",
+      "Fwd_IAT_Std",
+      "Fwd_IAT_Max",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Tot",
+      "Bwd_IAT_Mean",
+      "Bwd_IAT_Std",
+      "Bwd_IAT_Max",
+      "Bwd_IAT_Min",
+      "Fwd_PSH_Flags",
+      "Bwd_PSH_Flags",
+      "Fwd_URG_Flags",
+      "Bwd_URG_Flags",
+      "Fwd_Header_Len",
+      "Bwd_Header_Len",
+      "Fwd_Pkts/s",
+      "Bwd_Pkts/s",
+      "Pkt_Len_Min",
+      "Pkt_Len_Max",
+      "Pkt_Len_Mean",
+      "Pkt_Len_Std",
+      "Pkt_Len_Var",
+      "FIN_Flag_Cnt",
+      "SYN_Flag_Cnt",
+      "RST_Flag_Cnt",
+      "PSH_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "URG_Flag_Cnt",
+      "CWE_Flag_Count",
+      "ECE_Flag_Cnt",
+      "Down/Up_Ratio",
+      "Pkt_Size_Avg",
+      "Fwd_Seg_Size_Avg",
+      "Bwd_Seg_Size_Avg",
+      "Fwd_Byts/b_Avg",
+      "Fwd_Pkts/b_Avg",
+      "Fwd_Blk_Rate_Avg",
+      "Bwd_Byts/b_Avg",
+      "Bwd_Pkts/b_Avg",
+      "Bwd_Blk_Rate_Avg",
+      "Subflow_Fwd_Pkts",
+      "Subflow_Fwd_Byts",
+      "Subflow_Bwd_Pkts",
+      "Subflow_Bwd_Byts",
+      "Init_Fwd_Win_Byts",
+      "Init_Bwd_Win_Byts",
+      "Fwd_Act_Data_Pkts",
+      "Fwd_Seg_Size_Min",
+      "Active_Mean",
+      "Active_Std",
+      "Active_Max",
+      "Active_Min",
+      "Idle_Mean",
+      "Idle_Std",
+      "Idle_Max",
+      "Idle_Min"
+    ],
+    "target": "Cat",
+    "report_class_order": [
+      "Normal",
+      "DoS",
+      "Mirai",
+      "Scan",
+      "MITM ARP Spoofing"
+    ],
+    "normal_class": "Normal",
+    "input_dtype": "float32",
+    "versions": {
+      "sklearn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cpu"
+    },
+    "training_rows": 369554,
+    "training_class_counts": {
+      "Mirai": 225079,
+      "DoS": 47512,
+      "Scan": 45395,
+      "Normal": 30878,
+      "MITM ARP Spoofing": 20690
+    },
+    "train_csv_sha256": "5adcc8f35c1fdd877df01ac5315204ac70b7381feab346571fa9c559fcec773f",
+    "notes": [
+      "Uses the existing fixed split; probabilities are not calibrated.",
+      "Identifiers, row_id, and target labels are excluded from model input.",
+      "Validation selects checkpoint and early stopping; test is never loaded during training.",
+      "Each flow supplies an ordered feature sequence; positions are feature columns, not time steps between flows.",
+      "Architecture and input representation are implementation choices; not an exact reconstruction of undocumented paper details.",
+      "Loss averages weighted batch means; it is a training diagnostic, not globally weighted dataset loss."
+    ],
+    "train_seconds": 1367.509770138,
+    "parameter_count": 85573,
+    "epochs_completed": 20,
+    "best_epoch": 18,
+    "best_validation_macro_f1": 0.8309362699996061,
+    "history": [
+      {
+        "epoch": 1,
+        "train_weighted_batch_loss": 0.603584968282194,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.7970559584370603,
+        "validation_macro_f1": 0.5936132896234118,
+        "epoch_seconds": 64.75230315499994
+      },
+      {
+        "epoch": 2,
+        "train_weighted_batch_loss": 0.41370982467711115,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8182054334884727,
+        "validation_macro_f1": 0.6376356558861067,
+        "epoch_seconds": 62.300152452000475
+      },
+      {
+        "epoch": 3,
+        "train_weighted_batch_loss": 0.37715851793015537,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8398095031929863,
+        "validation_macro_f1": 0.667006879713842,
+        "epoch_seconds": 62.734778844000175
+      },
+      {
+        "epoch": 4,
+        "train_weighted_batch_loss": 0.3275196499888639,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8730815023270917,
+        "validation_macro_f1": 0.7092296968412718,
+        "epoch_seconds": 62.759270852000554
+      },
+      {
+        "epoch": 5,
+        "train_weighted_batch_loss": 0.2660917845902039,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.878796406537504,
+        "validation_macro_f1": 0.7274579255024357,
+        "epoch_seconds": 101.50144446700051
+      },
+      {
+        "epoch": 6,
+        "train_weighted_batch_loss": 0.230569466213197,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8851823790453512,
+        "validation_macro_f1": 0.7326788020647191,
+        "epoch_seconds": 71.16924192599981
+      },
+      {
+        "epoch": 7,
+        "train_weighted_batch_loss": 0.2022897986778647,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8996428184868492,
+        "validation_macro_f1": 0.8001405604224863,
+        "epoch_seconds": 70.75071006899998
+      },
+      {
+        "epoch": 8,
+        "train_weighted_batch_loss": 0.17836857096158407,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8954648771512068,
+        "validation_macro_f1": 0.8037700056687032,
+        "epoch_seconds": 50.26080000100046
+      },
+      {
+        "epoch": 9,
+        "train_weighted_batch_loss": 0.16555888037547273,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8670418876501786,
+        "validation_macro_f1": 0.7573065796949833,
+        "epoch_seconds": 52.70158917400022
+      },
+      {
+        "epoch": 10,
+        "train_weighted_batch_loss": 0.15561969423857028,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.8752678861348631,
+        "validation_macro_f1": 0.7785909853511812,
+        "epoch_seconds": 58.457827232000454
+      },
+      {
+        "epoch": 11,
+        "train_weighted_batch_loss": 0.15645336992718295,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9005303604286178,
+        "validation_macro_f1": 0.8081247511424852,
+        "epoch_seconds": 56.68103041999984
+      },
+      {
+        "epoch": 12,
+        "train_weighted_batch_loss": 0.14672030655830662,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9081285853447343,
+        "validation_macro_f1": 0.8269048888723314,
+        "epoch_seconds": 96.90253480000047
+      },
+      {
+        "epoch": 13,
+        "train_weighted_batch_loss": 0.14630441646255332,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.908453295811235,
+        "validation_macro_f1": 0.8201025774833139,
+        "epoch_seconds": 89.58056893799949
+      },
+      {
+        "epoch": 14,
+        "train_weighted_batch_loss": 0.14227790849587033,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9076090485983331,
+        "validation_macro_f1": 0.8199661247692388,
+        "epoch_seconds": 64.83241370700034
+      },
+      {
+        "epoch": 15,
+        "train_weighted_batch_loss": 0.14092309353562907,
+        "learning_rate": 0.001,
+        "validation_accuracy": 0.9099253165927048,
+        "validation_macro_f1": 0.8225593673105717,
+        "epoch_seconds": 67.20386095100002
+      },
+      {
+        "epoch": 16,
+        "train_weighted_batch_loss": 0.14393548216308197,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9084100010823682,
+        "validation_macro_f1": 0.8200116808447973,
+        "epoch_seconds": 66.27492788299969
+      },
+      {
+        "epoch": 17,
+        "train_weighted_batch_loss": 0.12856443840546528,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9112891005520078,
+        "validation_macro_f1": 0.8307017033319939,
+        "epoch_seconds": 69.32616427700032
+      },
+      {
+        "epoch": 18,
+        "train_weighted_batch_loss": 0.1254569672917152,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9081718800736011,
+        "validation_macro_f1": 0.8309362699996061,
+        "epoch_seconds": 66.06037564500002
+      },
+      {
+        "epoch": 19,
+        "train_weighted_batch_loss": 0.12433391498363042,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.9098603744994047,
+        "validation_macro_f1": 0.8221873132441736,
+        "epoch_seconds": 66.48109282600035
+      },
+      {
+        "epoch": 20,
+        "train_weighted_batch_loss": 0.12252907450439336,
+        "learning_rate": 0.0005,
+        "validation_accuracy": 0.908453295811235,
+        "validation_macro_f1": 0.8200354662768513,
+        "epoch_seconds": 66.77029414400022
+      }
+    ],
+    "validation_csv_sha256": "6818e3117956ad0ef48719a1d295d10f153ba4e5030bd24650c6ca939272523c",
+    "preprocessing": {
+      "transform": null,
+      "scaling": "StandardScaler fit on train only",
+      "input_representation": "feature_axis_per_flow"
+    }
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "notes": [
+    "Evaluation only: model is loaded and never fitted.",
+    "ROC/PR per class use one-vs-rest; ROC CSV starts with an infinite threshold.",
+    "PR CSV last endpoint has no threshold. Average precision is not trapezoidal PR-AUC.",
+    "Feature importance is impurity-based, not a causal explanation.",
+    "Model probabilities are uncalibrated. Choose thresholds using validation, not test.",
+    "Batch timing is not single-flow latency or gateway realtime performance."
+  ]
+}
