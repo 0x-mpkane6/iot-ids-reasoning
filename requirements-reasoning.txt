@@ -1,0 +1,6 @@
+# LLM reasoning layer (Tier 2). The IDS training deps in requirements.txt already
+# cover numpy/joblib/scikit-learn. These are the extras the reasoning layer needs.
+numpy
+psutil
+# Only required for --live (real OpenAI-compatible endpoint); offline runs use MockLLM.
+openai
