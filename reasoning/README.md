@@ -42,6 +42,8 @@ THINKFAST_LLM_MODEL=gemini-flash-high python scripts/reasoning/run.py --rows 3 -
 pytest tests/test_reasoning.py -q
 ```
 
+For live comparisons, use `scripts/reasoning/compare.py`. For a new stratified or full test-set run, use `scripts/reasoning/batch_eval.py`; `scripts/reasoning/resume_eval.py` expects a `results.jsonl` checkpoint. The imported ZIP has final JSON/CSV reports but no JSONL checkpoints. See [`reports/README.md`](../reports/README.md#kết-quả-reasoning-layer-từ-full-run) for the archived runs and interpretation.
+
 `--model` selects the IDS bundle (default `RandomForest`, the only binary shipped;
 retrain the others with `scripts/<Model>/train.py` to use them here). `test.csv` is
 auto-extracted from `dataset/processed/iotid20/IoTID20-79-feat.zip` on first run.

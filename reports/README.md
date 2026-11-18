@@ -12,3 +12,17 @@ Chạy lại audit từ gốc repo:
 ```
 
 Audit kiểm tra sáu model theo `configs/baselines.lock.json`, không tự train hay thay cấu hình. Audit suy luận lại một phần validation/test để đối chiếu bảng dự đoán, đồng thời tính train metrics cho các model ngoại trừ KNN (tránh truy vấn lại toàn bộ train rất tốn chi phí). Các số trước/sau dùng cùng split và samples. Không dùng kết quả này để khẳng định tái lập chính xác ThinkFast.
+
+## Kết quả reasoning layer từ full run
+
+`reasoning/` được nhập từ `iot-ids-reasoning-layer.zip` (18/11/2026). Các file `results.json`, `results.csv` và `summary.md` trong các thư mục batch là kết quả đã chạy, không phải kết quả tạo lại khi giải nén. [`reasoning/summary.md`](reasoning/summary.md) so sánh hai full run. Ba file smoke test ở gốc báo cáo ZIP đã chuyển sang [`demo/`](../demo/).
+
+| Thư mục | Phạm vi | Số flow | LLM |
+|---|---|---:|---|
+| `reasoning/batch_deepinfra/` | Mẫu cân bằng, 200 flow/lớp | 1.000 | DeepSeek-V4.1-Flash-1017 qua DeepInfra |
+| `reasoning/batch_full_deepinfra/` | Toàn bộ test split | 46.194 | DeepSeek-V4.1-Flash-1017 qua DeepInfra |
+| `reasoning/batch_full_minimax/` | Toàn bộ test split | 46.194 | MiniMax-M3.1-Flash qua gateway |
+| `demo/` | So sánh 1 flow/lớp | 5 flow, 9 bản ghi | ds-flash và gemini-flash-high |
+| `reasoning/gemini/` | Thử 5 flow/lớp | 25 flow | gemini-flash-high; 20 yêu cầu được ghi là lỗi HTTP 503 trong `llm_label` |
+
+Full run dùng **RandomForest** làm IDS tầng 1; sáu baseline trong `evaluation/` là thí nghiệm khác. Cột `accepted` chỉ cho biết confidence vượt `gamma_min`, **không** đo nhãn LLM đúng hay sai. Cột `constraint_t_ok` đo ngưỡng 1,5 giây; phần lớn lời gọi LLM từ xa vượt ngưỡng này. Hai full run cùng dùng 46.194 `row_id` duy nhất và có số liệu tổng hợp khớp số dòng JSON/CSV. File ZIP không chứa `results.jsonl` checkpoint, nên `resume_eval.py` không thể tiếp tục trực tiếp từ checkpoint của những lần chạy này.
