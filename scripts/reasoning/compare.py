@@ -1,7 +1,7 @@
 """Compare live LLMs on one real IoTID20 flow per class and SAVE the results.
 
 Needs THINKFAST_LLM_API_KEY; endpoint comes from configs/reasoning.json (base_url).
-Writes reports/reasoning/{results.json,results.csv,summary.md} for the report.
+Writes demo/{results.json,results.csv,summary.md} by default.
 """
 import argparse
 import csv
@@ -40,7 +40,7 @@ def main():
                         default=ROOT / iotid20.MODEL_BUNDLES["RandomForest"])
     parser.add_argument("--processed-dir", type=Path,
                         default=ROOT / "dataset/processed/iotid20")
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "reports/reasoning")
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "demo")
     parser.add_argument("--per-class", type=int, default=1)
     parser.add_argument("--mode", choices=["zero-shot", "few-shot", "cot"], default="cot")
     args = parser.parse_args()

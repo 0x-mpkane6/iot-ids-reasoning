@@ -1,0 +1,10 @@
+true_class,row_id,rf_pred,rf_correct,anomaly_score,triggered,model,llm_label,confidence,severity,accepted,latency_s,constraint_t_ok,mitigation
+Normal,128,Normal,True,0.0,False,-,,,,,,,
+DoS,38,DoS,True,1.0,True,ds-flash,DoS,0.74,Warning,True,10.6,False,"Validate the anomaly signal and inspect recent gateway logs, flow records, and packet-rate trends because anomaly=1.0 is the primary indication of a possible flood."
+DoS,38,DoS,True,1.0,True,gemini-flash-high,Denial-of-Service (Transport/Network Layer),0.88,Warning,True,12.5,False,Enforce rate limiting and connection quotas per source IP at the gateway/ingress firewall.
+Mirai,3,Mirai,True,1.0,True,ds-flash,Mirai IoT botnet activity (probable scan or early-stage command-and-control task),0.88,Warning,True,8.1,False,"CPU 0.008 and memory 0.153 indicate little local resource consumption, consistent with lightweight IoT malware or an idle bot awaiting commands rather than an active high-volume flood."
+Mirai,3,Mirai,True,1.0,True,gemini-flash-high,Mirai Botnet (C2 Beaconing / Reconnaissance),0.95,Critical,True,9.3,False,Isolate the infected host on a quarantine VLAN to prevent lateral spread and C2 connectivity.
+Scan,45,Scan,True,1.0,True,ds-flash,Network/port scanning reconnaissance,0.98,Warning,True,13.0,False,Block or rate-limit the scanning source IP and related destinations using firewall or NAC rules.
+Scan,45,Scan,True,1.0,True,gemini-flash-high,Port Scan Reconnaissance,0.95,Warning,True,31.2,False,Enforce connection rate-limiting and threshold-based SYN drop policies via iptables/nftables.
+MITM ARP Spoofing,552,MITM ARP Spoofing,True,0.9817,True,ds-flash,MITM ARP Spoofing,0.97,Critical,True,12.7,False,Immediately isolate affected hosts and the suspected attacker port or switch segment.
+MITM ARP Spoofing,552,MITM ARP Spoofing,True,0.9817,True,gemini-flash-high,MITM ARP Spoofing,0.98,Critical,True,10.6,False,Enable Dynamic ARP Inspection (DAI) on network switches.
