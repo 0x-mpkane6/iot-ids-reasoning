@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import Protocol
 
 from .prompt import verify_integrity
@@ -76,11 +77,14 @@ class OpenAICompatibleLLM:
 
     def __init__(self, provider: str = "gpt-4-turbo", api_key: str | None = None,
                  model: str | None = None, base_url: str | None = None,
-                 timeout: float = 30.0):
+                 timeout: float = 30.0, no_system: bool = False,
+                 use_json_mode: bool = True):
         from openai import OpenAI
 
         preset_url, preset_model = PROVIDERS.get(provider, (None, provider))
         self._model = model or preset_model
+        self._no_system = no_system          # for models with no system role (e.g. Gemma)
+        self._use_json_mode = use_json_mode   # response_format=json_object; off for Gemma/llama.cpp
         self._client = OpenAI(
             api_key=api_key or "not-needed-for-local",
             base_url=base_url or preset_url,
@@ -92,25 +96,35 @@ class OpenAICompatibleLLM:
         if not verify_integrity(prompt):
             raise IntegrityError("prompt hash mismatch (eq. 26) - discarding")
 
-        completion = self._client.chat.completions.create(
-            model=self._model,
-            messages=[
-                {"role": "system",
-                 "content": "You are an IoT intrusion-reasoning assistant. "
-                            "Reply with a single JSON object only."},
-                {"role": "user", "content": prompt.text},
-            ],
-            temperature=0.0,
-            response_format={"type": "json_object"},
-        )
+        instruction = ("You are an IoT intrusion-reasoning assistant. Reply with a single "
+                       "JSON object only, keys: revised_label, confidence (0-1), severity "
+                       "(Normal|Warning|Critical), mitigation (list).")
+        if self._no_system:
+            messages = [{"role": "user", "content":
+                         instruction + "\n\n" + prompt.text + "\n\nReply ONLY with JSON like "
+                         '{"revised_label":"...","confidence":0.0,"severity":"...","mitigation":["..."]}'}]
+        else:
+            messages = [{"role": "system", "content": instruction},
+                        {"role": "user", "content": prompt.text}]
+        kwargs = {"model": self._model, "messages": messages, "temperature": 0.0}
+        if self._use_json_mode:
+            kwargs["response_format"] = {"type": "json_object"}
+        completion = self._client.chat.completions.create(**kwargs)
         raw = completion.choices[0].message.content or "{}"
         return self._parse(raw, context_label, default_mitigations)
+
+    @staticmethod
+    def _extract_json(raw: str) -> str:
+        """Pull the JSON object out of prose or ```json fences that some models add."""
+        s = re.sub(r"```(?:json)?", "", raw).strip()
+        i, j = s.find("{"), s.rfind("}")
+        return s[i:j + 1] if 0 <= i < j else s
 
     @staticmethod
     def _parse(raw: str, context_label: str,
                default_mitigations: tuple[str, ...]) -> LLMResponse:
         try:
-            data = json.loads(raw)
+            data = json.loads(OpenAICompatibleLLM._extract_json(raw))
         except json.JSONDecodeError:
             data = {}
         label = str(data.get("revised_label", context_label))

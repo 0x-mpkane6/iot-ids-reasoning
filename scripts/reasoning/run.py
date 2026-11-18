@@ -23,7 +23,7 @@ from reasoning.llm_client import MockLLM, OpenAICompatibleLLM
 from reasoning.pipeline import SemanticIDSPipeline
 
 
-def build_llm(live, llm_cfg):
+def build_llm(live, llm_cfg, no_system=False):
     if not live:
         return MockLLM(), "MockLLM (offline)"
     key = os.environ.get("THINKFAST_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
@@ -34,8 +34,10 @@ def build_llm(live, llm_cfg):
     if not base or not model:
         sys.exit("ERROR: --live needs llm.base_url and llm.model (in config, or "
                  "THINKFAST_LLM_BASE_URL / THINKFAST_LLM_MODEL)")
-    client = OpenAICompatibleLLM(api_key=key, base_url=base, model=model, timeout=60.0)
-    return client, f"{model} @ {base}"
+    client = OpenAICompatibleLLM(api_key=key, base_url=base, model=model, timeout=180.0,
+                                 no_system=no_system, use_json_mode=not no_system)
+    tag = " [gemma-mode]" if no_system else ""
+    return client, f"{model} @ {base}{tag}"
 
 
 def main():
@@ -49,6 +51,8 @@ def main():
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--mode", choices=["zero-shot", "few-shot", "cot"], default="cot")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--no-system", action="store_true",
+                        help="Gemma/llama.cpp mode: no system role, no json_object, extract JSON from prose")
     args = parser.parse_args()
 
     raw = json.loads(Path(args.config).read_text(encoding="utf-8")) if args.config.exists() else {}
@@ -63,7 +67,7 @@ def main():
     model, features = bundle["model"], bundle["features"]
     detector = MLBasedIDS(model, benign_label="Normal")
     normalizer = iotid20.identity_normalizer(len(features))
-    llm, llm_name = build_llm(args.live, raw.get("llm", {}))
+    llm, llm_name = build_llm(args.live, raw.get("llm", {}), args.no_system)
 
     pipe = SemanticIDSPipeline(detector=detector, normalizer=normalizer, llm=llm,
                                config=config, reasoning_mode=args.mode,
