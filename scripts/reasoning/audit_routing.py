@@ -284,6 +284,16 @@ def main() -> None:
         "",
         "## 2. Cổng mới: chỉ gọi LLM khi max P_RF(lớp) < θ",
         "",
+        "Heatmap trên validation: `python scripts/reasoning/plot_routing_heatmap.py`",
+        "sinh [`heatmap_validation.png`](heatmap_validation.png) và bảng ô",
+        "[`heatmap_validation_grid.csv`](heatmap_validation_grid.csv). Heatmap bên trái",
+        "là % lời gọi so với 42.344 alert cũ; bên phải là % của **toàn bộ 719 lỗi RF**",
+        "trên validation được chuyển tới LLM (không phải lỗi được LLM sửa).",
+        "**Mốc gốc không nằm trong heatmap:** chỉ tau=0,70, không có cổng θ: 42.344",
+        "lời gọi (100%) và 691/719 lỗi RF (96,11%) được gửi. Ngay cả θ=1,00",
+        "trong heatmap vẫn loại các flow RF có max probability đúng 1,00 vì",
+        "điều kiện là `max_probability < θ`.",
+        "",
         "θ được chọn **chỉ trên validation**: lấy ngưỡng lớn nhất vẫn không vượt",
         f"{CALL_BUDGET:.0%} số alert cũ (tối đa {max_validation_calls:,} lời gọi). "
         f"Ngưỡng cho **kịch bản ngân sách 10%** là **θ = {theta:.6g}**; "
