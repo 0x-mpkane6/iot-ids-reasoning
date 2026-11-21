@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import bisect
 import csv
+import hashlib
 import json
 import math
 import statistics
@@ -19,9 +20,13 @@ ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "evaluation/RandomForest"
 REPORTS = ROOT / "reports/reasoning"
 OUT = REPORTS / "routing_audit"
-TAU = 0.70
-GAMMA = 0.60
-CALL_BUDGET = 0.10
+LOCK = json.loads((ROOT / "threshold-audit/baseline.lock.json").read_text(encoding="utf-8"))
+PLAN = json.loads((ROOT / "threshold-audit/study_plan.json").read_text(encoding="utf-8"))
+TAU = float(LOCK["routing"]["tau_alert"])
+GAMMA = float(LOCK["routing"]["gamma_min"])
+CALL_BUDGET = float(PLAN["budget"]["max_fraction_of_baseline_alerts"])
+if not 0 < CALL_BUDGET <= 1:
+    raise ValueError("study_plan budget must be in (0, 1]")
 CLASS_ORDER = ("Normal", "DoS", "Mirai", "Scan", "MITM ARP Spoofing")
 TAU_GRID = (0.50, 0.70, 0.80, 0.90, 0.95, 0.99, 1.00)
 THETA_GRID = (0.70, 0.80, 0.90, 0.95, 0.98, 0.99)
@@ -116,6 +121,28 @@ def choose_theta(validation: list[dict], budget_fraction: float) -> tuple[float,
     return candidates[-1], max_calls
 
 
+def load_frozen_selection(validation: list[dict]) -> tuple[float, int]:
+    """Require the validation-only decision before opening the test split."""
+    selection = json.loads((ROOT / "threshold-audit/selected_threshold.json").read_text(
+        encoding="utf-8"
+    ))
+    for relative_path, expected_hash in selection["source_sha256"].items():
+        actual_hash = hashlib.sha256((ROOT / relative_path).read_bytes()).hexdigest()
+        if actual_hash != expected_hash:
+            raise ValueError(f"selection source changed: {relative_path}")
+    theta, max_calls = choose_theta(validation, CALL_BUDGET)
+    baseline_alerts = sum(row["attack_score"] >= TAU for row in validation)
+    if (selection["selection_split"] != "validation"
+            or selection["tau_alert"] != TAU
+            or selection["budget_fraction_of_baseline_alerts"] != CALL_BUDGET
+            or selection["baseline_alerts"] != baseline_alerts
+            or selection["max_validation_calls"] != max_calls
+            or selection["selected_theta"] != theta
+            or selection["validation_result"] != routing_stats(validation, theta)):
+        raise ValueError("frozen threshold selection disagrees with validation")
+    return theta, max_calls
+
+
 def llm_stats(chosen: list[dict], llm_rows: dict[int, dict]) -> dict:
     responses = [llm_rows[row["row_id"]] for row in chosen]
     if any(row["triggered"] != "True" for row in responses):
@@ -189,13 +216,13 @@ def percent(value: float | None) -> str:
 
 def main() -> None:
     validation = list(read_predictions("validation").values())
+    theta, max_validation_calls = load_frozen_selection(validation)
     test_by_id = read_predictions("test")
     test = list(test_by_id.values())
     llms = {
         "DeepInfra": read_llm(REPORTS / "batch_full_deepinfra/results.csv", test_by_id),
         "MiniMax": read_llm(REPORTS / "batch_full_minimax/results.csv", test_by_id),
     }
-    theta, max_validation_calls = choose_theta(validation, CALL_BUDGET)
     budget_scenarios = []
     for budget in (0.05, 0.10, 0.20):
         candidate, limit = choose_theta(validation, budget)
@@ -207,6 +234,7 @@ def main() -> None:
     audit = {
         "settings": {"tau_alert": TAU, "gamma_min": GAMMA,
                      "validation_call_budget_fraction": CALL_BUDGET,
+                     "study_plan_status": PLAN["status"],
                      "chosen_theta_max_rf_probability_strict_less_than": theta,
                      "validation_max_calls": max_validation_calls},
         "budget_scenarios": budget_scenarios,
@@ -296,8 +324,8 @@ def main() -> None:
         "",
         "θ được chọn **chỉ trên validation**: lấy ngưỡng lớn nhất vẫn không vượt",
         f"{CALL_BUDGET:.0%} số alert cũ (tối đa {max_validation_calls:,} lời gọi). "
-        f"Ngưỡng cho **kịch bản ngân sách 10%** là **θ = {theta:.6g}**; "
-        "10% chỉ là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định",
+        f"Ngưỡng cho **kịch bản ngân sách {CALL_BUDGET:.0%}** là **θ = {theta:.6g}**; "
+        "đây là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định",
         "mức chi phí và lỗi bị bỏ qua có thể chấp nhận.",
         "",
         "| θ | Gọi val | % alert val | Lỗi RF được gửi val | Gọi test | "

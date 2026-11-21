@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "retrospective_exploratory_test_already_inspected",
+  "baseline_lock": "threshold-audit/baseline.lock.json",
+  "research_question": "How many existing RF alerts can avoid an LLM invocation while routing most RF classification errors for review?",
+  "selection_split": "validation",
+  "evaluation_split": "test",
+  "candidate_policy": {
+    "keep_baseline_tau_alert": true,
+    "keep_baseline_gamma_min": true,
+    "rf_confidence_score": "max(P_RF(class))",
+    "llm_invocation_rule": "anomaly_score >= tau_alert and rf_confidence_score < theta",
+    "threshold_choice": "largest observed validation theta with no more than the allowed number of selected alerts"
+  },
+  "budget": {
+    "max_fraction_of_baseline_alerts": 0.1,
+    "denominator": "count of validation alerts under baseline tau_alert",
+    "interpretation": "illustrative offline invocation budget, not an online hard cap"
+  },
+  "report": [
+    "selected_alerts / baseline_alerts",
+    "RF classification errors routed / RF classification errors in baseline alerts",
+    "RF classification errors skipped, by true class",
+    "existing LLM output and latency on selected test alerts"
+  ]
+}

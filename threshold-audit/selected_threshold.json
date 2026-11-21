@@ -1,0 +1,38 @@
+{
+  "selection_split": "validation",
+  "tau_alert": 0.7,
+  "budget_fraction_of_baseline_alerts": 0.1,
+  "baseline_alerts": 42344,
+  "max_validation_calls": 4234,
+  "routing_rule": "anomaly_score >= tau_alert and max_rf_probability < theta",
+  "selected_theta": 0.99,
+  "validation_result": {
+    "theta": 0.99,
+    "calls": 4117,
+    "pct_of_original_calls": 9.722747024371811,
+    "rf_errors_routed": 671,
+    "rf_errors_in_original_alerts": 691,
+    "error_capture_pct": 97.10564399421129,
+    "rf_errors_skipped": 20,
+    "normal_alerts_routed": 36,
+    "calls_by_true_class": {
+      "Mirai": 2255,
+      "MITM ARP Spoofing": 865,
+      "Scan": 949,
+      "Normal": 36,
+      "DoS": 12
+    },
+    "errors_by_true_class": {
+      "MITM ARP Spoofing": 198,
+      "Scan": 283,
+      "Mirai": 147,
+      "Normal": 36,
+      "DoS": 7
+    }
+  },
+  "source_sha256": {
+    "evaluation/RandomForest/validation/predictions.csv": "8bf3281056220898cf772dde7288fd02898ae5f201fe479b9b6516e91a8ed0e8",
+    "threshold-audit/study_plan.json": "7fbbff99bb29814697d5c45c93680e6a9f52b24a10a356e21568495a6fe27e92",
+    "threshold-audit/baseline.lock.json": "86783fa85b1f1a2355ea37b338519d5d1362d4f1d710d392172ae086bbbd6c80"
+  }
+}

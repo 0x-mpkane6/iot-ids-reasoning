@@ -39,7 +39,7 @@ trong heatmap vẫn loại các flow RF có max probability đúng 1,00 vì
 điều kiện là `max_probability < θ`.
 
 θ được chọn **chỉ trên validation**: lấy ngưỡng lớn nhất vẫn không vượt
-10% số alert cũ (tối đa 4,234 lời gọi). Ngưỡng cho **kịch bản ngân sách 10%** là **θ = 0.99**; 10% chỉ là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định
+10% số alert cũ (tối đa 4,234 lời gọi). Ngưỡng cho **kịch bản ngân sách 10%** là **θ = 0.99**; đây là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định
 mức chi phí và lỗi bị bỏ qua có thể chấp nhận.
 
 | θ | Gọi val | % alert val | Lỗi RF được gửi val | Gọi test | % alert test | Lỗi RF được gửi test |
