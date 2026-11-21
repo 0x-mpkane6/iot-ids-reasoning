@@ -3,13 +3,33 @@
 `baseline.lock.json` is a snapshot of the **old** RF → LLM rule and the exact
 artifacts used to measure it. It is not loaded by the live pipeline. Do not edit
 it when trying a new threshold. `study_plan.json` records the **experimental**
-budget and routing policy; the offline audit reads this file when choosing theta.
+budget and routing policy; the selection script reads it when choosing theta.
 The plan is marked retrospective because the current test results were already
 inspected before it was written. It must not be presented as preregistered.
 
-Run `python threshold-audit/verify_baseline.py` from the repository root to check
-that the source files still match their SHA-256 hashes. The RF model bundle is
-ignored by Git, so it must be present locally for this check.
+## Reproduce steps 3–5
+
+Run these commands **in order** from the repository root. They read saved RF
+predictions and LLM outputs; none calls an API or retrains RF.
+
+```powershell
+python threshold-audit/verify_baseline.py
+python scripts/reasoning/plot_routing_heatmap.py
+python threshold-audit/select_threshold.py
+python scripts/reasoning/audit_routing.py
+python scripts/reasoning/plot_selected_policy_heatmap.py
+```
+
+Step 3 writes the validation-only grid and heatmap under
+`reports/reasoning/routing_audit/`. Step 4 writes
+`selected_threshold.json`, recording the validation-only decision and hashes
+of its inputs. Step 5 requires that frozen selection and verifies it before
+reading test predictions. The report-ready interpretation is in [results.md](results.md).
+The final command creates a class-level heatmap for the frozen policy on both
+splits; it does not search for another threshold on test.
+
+The baseline check compares eight source files with their SHA-256 hashes. The RF
+model bundle is ignored by Git, so it must be present locally for this check.
 
 ## What does “10% of calls” mean?
 
