@@ -1,0 +1,932 @@
+{
+  "settings": {
+    "tau_alert": 0.7,
+    "gamma_min": 0.6,
+    "validation_call_budget_fraction": 0.1,
+    "chosen_theta_max_rf_probability_strict_less_than": 0.99,
+    "validation_max_calls": 4234
+  },
+  "budget_scenarios": [
+    {
+      "budget_fraction": 0.05,
+      "max_validation_calls": 2117,
+      "theta": 0.8731666666666666,
+      "validation": {
+        "theta": 0.8731666666666666,
+        "calls": 2117,
+        "pct_of_original_calls": 4.99952767806537,
+        "rf_errors_routed": 611,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 88.42257597684515,
+        "rf_errors_skipped": 80,
+        "normal_alerts_routed": 33,
+        "calls_by_true_class": {
+          "MITM ARP Spoofing": 546,
+          "Mirai": 923,
+          "Scan": 608,
+          "Normal": 33,
+          "DoS": 7
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 182,
+          "Scan": 251,
+          "Mirai": 138,
+          "Normal": 33,
+          "DoS": 7
+        }
+      },
+      "test": {
+        "theta": 0.8731666666666666,
+        "calls": 2076,
+        "pct_of_original_calls": 4.90119696862384,
+        "rf_errors_routed": 545,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 85.15625,
+        "rf_errors_skipped": 95,
+        "normal_alerts_routed": 32,
+        "calls_by_true_class": {
+          "Scan": 547,
+          "Mirai": 977,
+          "MITM ARP Spoofing": 512,
+          "Normal": 32,
+          "DoS": 8
+        },
+        "errors_by_true_class": {
+          "Scan": 223,
+          "MITM ARP Spoofing": 155,
+          "Mirai": 130,
+          "Normal": 32,
+          "DoS": 5
+        }
+      }
+    },
+    {
+      "budget_fraction": 0.1,
+      "max_validation_calls": 4234,
+      "theta": 0.99,
+      "validation": {
+        "theta": 0.99,
+        "calls": 4117,
+        "pct_of_original_calls": 9.722747024371811,
+        "rf_errors_routed": 671,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 97.10564399421129,
+        "rf_errors_skipped": 20,
+        "normal_alerts_routed": 36,
+        "calls_by_true_class": {
+          "Mirai": 2255,
+          "MITM ARP Spoofing": 865,
+          "Scan": 949,
+          "Normal": 36,
+          "DoS": 12
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 198,
+          "Scan": 283,
+          "Mirai": 147,
+          "Normal": 36,
+          "DoS": 7
+        }
+      },
+      "test": {
+        "theta": 0.99,
+        "calls": 4202,
+        "pct_of_original_calls": 9.92043818022995,
+        "rf_errors_routed": 616,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 96.25,
+        "rf_errors_skipped": 24,
+        "normal_alerts_routed": 37,
+        "calls_by_true_class": {
+          "Scan": 934,
+          "Mirai": 2366,
+          "MITM ARP Spoofing": 852,
+          "Normal": 37,
+          "DoS": 13
+        },
+        "errors_by_true_class": {
+          "Scan": 264,
+          "MITM ARP Spoofing": 168,
+          "Mirai": 142,
+          "Normal": 37,
+          "DoS": 5
+        }
+      }
+    },
+    {
+      "budget_fraction": 0.2,
+      "max_validation_calls": 8468,
+      "theta": 1.0,
+      "validation": {
+        "theta": 1.0,
+        "calls": 4889,
+        "pct_of_original_calls": 11.545909692046099,
+        "rf_errors_routed": 679,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 98.26338639652677,
+        "rf_errors_skipped": 12,
+        "normal_alerts_routed": 37,
+        "calls_by_true_class": {
+          "Mirai": 2747,
+          "MITM ARP Spoofing": 1017,
+          "Scan": 1074,
+          "Normal": 37,
+          "DoS": 14
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 198,
+          "Scan": 289,
+          "Mirai": 148,
+          "Normal": 37,
+          "DoS": 7
+        }
+      },
+      "test": {
+        "theta": 1.0,
+        "calls": 4990,
+        "pct_of_original_calls": 11.780815449630522,
+        "rf_errors_routed": 626,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 97.8125,
+        "rf_errors_skipped": 14,
+        "normal_alerts_routed": 38,
+        "calls_by_true_class": {
+          "Mirai": 2828,
+          "Scan": 1094,
+          "MITM ARP Spoofing": 1015,
+          "Normal": 38,
+          "DoS": 15
+        },
+        "errors_by_true_class": {
+          "Scan": 272,
+          "MITM ARP Spoofing": 168,
+          "Mirai": 143,
+          "Normal": 38,
+          "DoS": 5
+        }
+      }
+    }
+  ],
+  "validation": {
+    "rows": 46195,
+    "rf_errors_total": 719,
+    "tau_sweep": [
+      {
+        "tau": 0.5,
+        "calls": 42369,
+        "call_pct_of_flows": 91.71771836778872,
+        "rf_errors_in_alerts": 707,
+        "normal_alerts": 46,
+        "attacks_not_alerted": 12
+      },
+      {
+        "tau": 0.7,
+        "calls": 42344,
+        "call_pct_of_flows": 91.66359995670527,
+        "rf_errors_in_alerts": 691,
+        "normal_alerts": 38,
+        "attacks_not_alerted": 29
+      },
+      {
+        "tau": 0.8,
+        "calls": 42289,
+        "call_pct_of_flows": 91.54453945232169,
+        "rf_errors_in_alerts": 672,
+        "normal_alerts": 28,
+        "attacks_not_alerted": 74
+      },
+      {
+        "tau": 0.9,
+        "calls": 42158,
+        "call_pct_of_flows": 91.2609589782444,
+        "rf_errors_in_alerts": 610,
+        "normal_alerts": 12,
+        "attacks_not_alerted": 189
+      },
+      {
+        "tau": 0.95,
+        "calls": 41940,
+        "call_pct_of_flows": 90.78904643359671,
+        "rf_errors_in_alerts": 561,
+        "normal_alerts": 10,
+        "attacks_not_alerted": 405
+      },
+      {
+        "tau": 0.99,
+        "calls": 41178,
+        "call_pct_of_flows": 89.13951726377313,
+        "rf_errors_in_alerts": 411,
+        "normal_alerts": 6,
+        "attacks_not_alerted": 1163
+      },
+      {
+        "tau": 1.0,
+        "calls": 40461,
+        "call_pct_of_flows": 87.58740123389977,
+        "rf_errors_in_alerts": 278,
+        "normal_alerts": 5,
+        "attacks_not_alerted": 1879
+      }
+    ],
+    "theta_sweep": [
+      {
+        "theta": 0.7,
+        "calls": 1021,
+        "pct_of_original_calls": 2.411203476289439,
+        "rf_errors_routed": 417,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 60.34732272069465,
+        "rf_errors_skipped": 274,
+        "normal_alerts_routed": 17,
+        "calls_by_true_class": {
+          "Scan": 332,
+          "Mirai": 374,
+          "MITM ARP Spoofing": 295,
+          "Normal": 17,
+          "DoS": 3
+        },
+        "errors_by_true_class": {
+          "Scan": 170,
+          "Mirai": 97,
+          "Normal": 17,
+          "DoS": 3,
+          "MITM ARP Spoofing": 130
+        }
+      },
+      {
+        "theta": 0.8,
+        "calls": 1595,
+        "pct_of_original_calls": 3.7667674286793877,
+        "rf_errors_routed": 546,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 79.01591895803183,
+        "rf_errors_skipped": 145,
+        "normal_alerts_routed": 27,
+        "calls_by_true_class": {
+          "MITM ARP Spoofing": 418,
+          "Mirai": 650,
+          "Scan": 493,
+          "Normal": 27,
+          "DoS": 7
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 165,
+          "Scan": 227,
+          "Mirai": 120,
+          "Normal": 27,
+          "DoS": 7
+        }
+      },
+      {
+        "theta": 0.9,
+        "calls": 2339,
+        "pct_of_original_calls": 5.523805025505385,
+        "rf_errors_routed": 625,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 90.44862518089725,
+        "rf_errors_skipped": 66,
+        "normal_alerts_routed": 34,
+        "calls_by_true_class": {
+          "MITM ARP Spoofing": 587,
+          "Mirai": 1060,
+          "Scan": 651,
+          "Normal": 34,
+          "DoS": 7
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 186,
+          "Scan": 256,
+          "Mirai": 142,
+          "Normal": 34,
+          "DoS": 7
+        }
+      },
+      {
+        "theta": 0.95,
+        "calls": 2965,
+        "pct_of_original_calls": 7.002172680899301,
+        "rf_errors_routed": 654,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 94.64544138929088,
+        "rf_errors_skipped": 37,
+        "normal_alerts_routed": 35,
+        "calls_by_true_class": {
+          "Mirai": 1478,
+          "MITM ARP Spoofing": 684,
+          "Scan": 760,
+          "Normal": 35,
+          "DoS": 8
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 194,
+          "Scan": 274,
+          "Mirai": 144,
+          "Normal": 35,
+          "DoS": 7
+        }
+      },
+      {
+        "theta": 0.98,
+        "calls": 3649,
+        "pct_of_original_calls": 8.617513697336104,
+        "rf_errors_routed": 669,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 96.81620839363242,
+        "rf_errors_skipped": 22,
+        "normal_alerts_routed": 36,
+        "calls_by_true_class": {
+          "Mirai": 1939,
+          "MITM ARP Spoofing": 793,
+          "Scan": 871,
+          "Normal": 36,
+          "DoS": 10
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 198,
+          "Scan": 281,
+          "Mirai": 147,
+          "Normal": 36,
+          "DoS": 7
+        }
+      },
+      {
+        "theta": 0.99,
+        "calls": 4117,
+        "pct_of_original_calls": 9.722747024371811,
+        "rf_errors_routed": 671,
+        "rf_errors_in_original_alerts": 691,
+        "error_capture_pct": 97.10564399421129,
+        "rf_errors_skipped": 20,
+        "normal_alerts_routed": 36,
+        "calls_by_true_class": {
+          "Mirai": 2255,
+          "MITM ARP Spoofing": 865,
+          "Scan": 949,
+          "Normal": 36,
+          "DoS": 12
+        },
+        "errors_by_true_class": {
+          "MITM ARP Spoofing": 198,
+          "Scan": 283,
+          "Mirai": 147,
+          "Normal": 36,
+          "DoS": 7
+        }
+      }
+    ],
+    "chosen": {
+      "theta": 0.99,
+      "calls": 4117,
+      "pct_of_original_calls": 9.722747024371811,
+      "rf_errors_routed": 671,
+      "rf_errors_in_original_alerts": 691,
+      "error_capture_pct": 97.10564399421129,
+      "rf_errors_skipped": 20,
+      "normal_alerts_routed": 36,
+      "calls_by_true_class": {
+        "Mirai": 2255,
+        "MITM ARP Spoofing": 865,
+        "Scan": 949,
+        "Normal": 36,
+        "DoS": 12
+      },
+      "errors_by_true_class": {
+        "MITM ARP Spoofing": 198,
+        "Scan": 283,
+        "Mirai": 147,
+        "Normal": 36,
+        "DoS": 7
+      }
+    }
+  },
+  "test": {
+    "rows": 46194,
+    "rf_errors_total": 669,
+    "tau_sweep": [
+      {
+        "tau": 0.5,
+        "calls": 42386,
+        "call_pct_of_flows": 91.7565051738321,
+        "rf_errors_in_alerts": 661,
+        "normal_alerts": 60,
+        "attacks_not_alerted": 8
+      },
+      {
+        "tau": 0.7,
+        "calls": 42357,
+        "call_pct_of_flows": 91.69372645798155,
+        "rf_errors_in_alerts": 640,
+        "normal_alerts": 40,
+        "attacks_not_alerted": 17
+      },
+      {
+        "tau": 0.8,
+        "calls": 42318,
+        "call_pct_of_flows": 91.6092999090791,
+        "rf_errors_in_alerts": 620,
+        "normal_alerts": 34,
+        "attacks_not_alerted": 50
+      },
+      {
+        "tau": 0.9,
+        "calls": 42177,
+        "call_pct_of_flows": 91.30406546304715,
+        "rf_errors_in_alerts": 576,
+        "normal_alerts": 27,
+        "attacks_not_alerted": 184
+      },
+      {
+        "tau": 0.95,
+        "calls": 41958,
+        "call_pct_of_flows": 90.8299779192103,
+        "rf_errors_in_alerts": 518,
+        "normal_alerts": 17,
+        "attacks_not_alerted": 393
+      },
+      {
+        "tau": 0.99,
+        "calls": 41137,
+        "call_pct_of_flows": 89.05269082564836,
+        "rf_errors_in_alerts": 387,
+        "normal_alerts": 6,
+        "attacks_not_alerted": 1203
+      },
+      {
+        "tau": 1.0,
+        "calls": 40394,
+        "call_pct_of_flows": 87.44425682989133,
+        "rf_errors_in_alerts": 304,
+        "normal_alerts": 4,
+        "attacks_not_alerted": 1944
+      }
+    ],
+    "theta_sweep": [
+      {
+        "theta": 0.7,
+        "calls": 1023,
+        "pct_of_original_calls": 2.415185211417239,
+        "rf_errors_routed": 382,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 59.6875,
+        "rf_errors_skipped": 258,
+        "normal_alerts_routed": 14,
+        "calls_by_true_class": {
+          "Scan": 308,
+          "Mirai": 429,
+          "MITM ARP Spoofing": 266,
+          "DoS": 6,
+          "Normal": 14
+        },
+        "errors_by_true_class": {
+          "Scan": 147,
+          "MITM ARP Spoofing": 107,
+          "Mirai": 110,
+          "DoS": 4,
+          "Normal": 14
+        }
+      },
+      {
+        "theta": 0.8,
+        "calls": 1576,
+        "pct_of_original_calls": 3.7207545388011427,
+        "rf_errors_routed": 494,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 77.1875,
+        "rf_errors_skipped": 146,
+        "normal_alerts_routed": 24,
+        "calls_by_true_class": {
+          "Scan": 448,
+          "Mirai": 690,
+          "MITM ARP Spoofing": 407,
+          "Normal": 24,
+          "DoS": 7
+        },
+        "errors_by_true_class": {
+          "Scan": 203,
+          "MITM ARP Spoofing": 137,
+          "Normal": 24,
+          "Mirai": 125,
+          "DoS": 5
+        }
+      },
+      {
+        "theta": 0.9,
+        "calls": 2329,
+        "pct_of_original_calls": 5.498500838114126,
+        "rf_errors_routed": 565,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 88.28125,
+        "rf_errors_skipped": 75,
+        "normal_alerts_routed": 32,
+        "calls_by_true_class": {
+          "Scan": 599,
+          "Mirai": 1135,
+          "MITM ARP Spoofing": 555,
+          "Normal": 32,
+          "DoS": 8
+        },
+        "errors_by_true_class": {
+          "Scan": 234,
+          "MITM ARP Spoofing": 158,
+          "Mirai": 136,
+          "Normal": 32,
+          "DoS": 5
+        }
+      },
+      {
+        "theta": 0.95,
+        "calls": 2964,
+        "pct_of_original_calls": 6.997662723988951,
+        "rf_errors_routed": 595,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 92.96875,
+        "rf_errors_skipped": 45,
+        "normal_alerts_routed": 34,
+        "calls_by_true_class": {
+          "Scan": 718,
+          "Mirai": 1541,
+          "MITM ARP Spoofing": 663,
+          "Normal": 34,
+          "DoS": 8
+        },
+        "errors_by_true_class": {
+          "Scan": 247,
+          "MITM ARP Spoofing": 167,
+          "Mirai": 142,
+          "Normal": 34,
+          "DoS": 5
+        }
+      },
+      {
+        "theta": 0.98,
+        "calls": 3734,
+        "pct_of_original_calls": 8.815544065915905,
+        "rf_errors_routed": 613,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 95.78125,
+        "rf_errors_skipped": 27,
+        "normal_alerts_routed": 37,
+        "calls_by_true_class": {
+          "Scan": 845,
+          "Mirai": 2069,
+          "MITM ARP Spoofing": 773,
+          "Normal": 37,
+          "DoS": 10
+        },
+        "errors_by_true_class": {
+          "Scan": 261,
+          "MITM ARP Spoofing": 168,
+          "Mirai": 142,
+          "Normal": 37,
+          "DoS": 5
+        }
+      },
+      {
+        "theta": 0.99,
+        "calls": 4202,
+        "pct_of_original_calls": 9.92043818022995,
+        "rf_errors_routed": 616,
+        "rf_errors_in_original_alerts": 640,
+        "error_capture_pct": 96.25,
+        "rf_errors_skipped": 24,
+        "normal_alerts_routed": 37,
+        "calls_by_true_class": {
+          "Scan": 934,
+          "Mirai": 2366,
+          "MITM ARP Spoofing": 852,
+          "Normal": 37,
+          "DoS": 13
+        },
+        "errors_by_true_class": {
+          "Scan": 264,
+          "MITM ARP Spoofing": 168,
+          "Mirai": 142,
+          "Normal": 37,
+          "DoS": 5
+        }
+      }
+    ],
+    "chosen": {
+      "theta": 0.99,
+      "calls": 4202,
+      "pct_of_original_calls": 9.92043818022995,
+      "rf_errors_routed": 616,
+      "rf_errors_in_original_alerts": 640,
+      "error_capture_pct": 96.25,
+      "rf_errors_skipped": 24,
+      "normal_alerts_routed": 37,
+      "calls_by_true_class": {
+        "Scan": 934,
+        "Mirai": 2366,
+        "MITM ARP Spoofing": 852,
+        "Normal": 37,
+        "DoS": 13
+      },
+      "errors_by_true_class": {
+        "Scan": 264,
+        "MITM ARP Spoofing": 168,
+        "Mirai": 142,
+        "Normal": 37,
+        "DoS": 5
+      }
+    },
+    "llm_all_original_alerts": {
+      "DeepInfra": {
+        "calls": 42357,
+        "recorded_errors": 0,
+        "accepted": 36720,
+        "accepted_pct": 86.69169204617891,
+        "below_gamma": 5637,
+        "accepted_severity_normal_on_actual_attack": 0,
+        "mean_latency_s": 2.132277309535614,
+        "median_latency_s": 1.94,
+        "p90_latency_s": 2.5,
+        "latency_le_1_5_s": 2552
+      },
+      "MiniMax": {
+        "calls": 42357,
+        "recorded_errors": 0,
+        "accepted": 42284,
+        "accepted_pct": 99.82765540524589,
+        "below_gamma": 73,
+        "accepted_severity_normal_on_actual_attack": 553,
+        "mean_latency_s": 7.526778572609014,
+        "median_latency_s": 4.86,
+        "p90_latency_s": 12.19,
+        "latency_le_1_5_s": 1
+      }
+    },
+    "strict_label_on_all_alert_rf_errors": {
+      "DeepInfra": {
+        "rf_errors": 640,
+        "counts": {
+          "other_or_prose": 392,
+          "accepted_other_or_prose": 386,
+          "exact_rf_label": 248,
+          "accepted_exact_rf_label": 239
+        },
+        "other_label_examples": [
+          {
+            "row_id": 214,
+            "true": "Scan",
+            "rf": "Mirai",
+            "llm_label": "Mirai botnet activity (suspected compromised device / C2-driven scanning or flood)"
+          },
+          {
+            "row_id": 1230,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai botnet activity (C2/scanning/flood)"
+          },
+          {
+            "row_id": 7706,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 8763,
+            "true": "Normal",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 8980,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          }
+        ]
+      },
+      "MiniMax": {
+        "rf_errors": 640,
+        "counts": {
+          "other_or_prose": 376,
+          "accepted_other_or_prose": 376,
+          "exact_rf_label": 264,
+          "accepted_exact_rf_label": 264
+        },
+        "other_label_examples": [
+          {
+            "row_id": 214,
+            "true": "Scan",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 2983,
+            "true": "Scan",
+            "rf": "MITM ARP Spoofing",
+            "llm_label": "MITM ARP Spoofing (suspected, stealth-active)"
+          },
+          {
+            "row_id": 7706,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 8763,
+            "true": "Normal",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 11604,
+            "true": "Mirai",
+            "rf": "Scan",
+            "llm_label": "Network/port scanning reconnaissance"
+          }
+        ]
+      }
+    },
+    "llm_chosen_alerts": {
+      "DeepInfra": {
+        "calls": 4202,
+        "recorded_errors": 0,
+        "accepted": 4140,
+        "accepted_pct": 98.52451213707758,
+        "below_gamma": 62,
+        "accepted_severity_normal_on_actual_attack": 0,
+        "mean_latency_s": 2.1995192765349834,
+        "median_latency_s": 1.9,
+        "p90_latency_s": 2.52,
+        "latency_le_1_5_s": 277
+      },
+      "MiniMax": {
+        "calls": 4202,
+        "recorded_errors": 0,
+        "accepted": 4202,
+        "accepted_pct": 100.0,
+        "below_gamma": 0,
+        "accepted_severity_normal_on_actual_attack": 1,
+        "mean_latency_s": 7.630818657782009,
+        "median_latency_s": 5.01,
+        "p90_latency_s": 12.67,
+        "latency_le_1_5_s": 0
+      }
+    },
+    "gamma_sweep_original_alerts": {
+      "DeepInfra": [
+        {
+          "gamma": 0.5,
+          "accepted_all": 42355,
+          "accepted_dos": 5939,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.55,
+          "accepted_all": 42355,
+          "accepted_dos": 5939,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.6,
+          "accepted_all": 36720,
+          "accepted_dos": 1034,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.7,
+          "accepted_all": 36689,
+          "accepted_dos": 1033,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.8,
+          "accepted_all": 18644,
+          "accepted_dos": 868,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.9,
+          "accepted_all": 8636,
+          "accepted_dos": 806,
+          "dos_alerts": 5939
+        }
+      ],
+      "MiniMax": [
+        {
+          "gamma": 0.5,
+          "accepted_all": 42335,
+          "accepted_dos": 5926,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.55,
+          "accepted_all": 42333,
+          "accepted_dos": 5924,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.6,
+          "accepted_all": 42284,
+          "accepted_dos": 5887,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.7,
+          "accepted_all": 41844,
+          "accepted_dos": 5601,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.8,
+          "accepted_all": 37864,
+          "accepted_dos": 4312,
+          "dos_alerts": 5939
+        },
+        {
+          "gamma": 0.9,
+          "accepted_all": 24734,
+          "accepted_dos": 2332,
+          "dos_alerts": 5939
+        }
+      ]
+    },
+    "strict_label_on_routed_rf_errors": {
+      "DeepInfra": {
+        "rf_errors": 616,
+        "counts": {
+          "other_or_prose": 375,
+          "accepted_other_or_prose": 371,
+          "exact_rf_label": 241,
+          "accepted_exact_rf_label": 232
+        },
+        "other_label_examples": [
+          {
+            "row_id": 214,
+            "true": "Scan",
+            "rf": "Mirai",
+            "llm_label": "Mirai botnet activity (suspected compromised device / C2-driven scanning or flood)"
+          },
+          {
+            "row_id": 1230,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai botnet activity (C2/scanning/flood)"
+          },
+          {
+            "row_id": 7706,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 8763,
+            "true": "Normal",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 9322,
+            "true": "Scan",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity (compromised device, C2-driven scanning/flood)"
+          }
+        ]
+      },
+      "MiniMax": {
+        "rf_errors": 616,
+        "counts": {
+          "other_or_prose": 359,
+          "accepted_other_or_prose": 359,
+          "exact_rf_label": 257,
+          "accepted_exact_rf_label": 257
+        },
+        "other_label_examples": [
+          {
+            "row_id": 214,
+            "true": "Scan",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 2983,
+            "true": "Scan",
+            "rf": "MITM ARP Spoofing",
+            "llm_label": "MITM ARP Spoofing (suspected, stealth-active)"
+          },
+          {
+            "row_id": 7706,
+            "true": "MITM ARP Spoofing",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 8763,
+            "true": "Normal",
+            "rf": "Mirai",
+            "llm_label": "Mirai IoT botnet activity"
+          },
+          {
+            "row_id": 11604,
+            "true": "Mirai",
+            "rf": "Scan",
+            "llm_label": "Network/port scanning reconnaissance"
+          }
+        ]
+      }
+    }
+  }
+}
