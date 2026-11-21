@@ -3,6 +3,7 @@
     "tau_alert": 0.7,
     "gamma_min": 0.6,
     "validation_call_budget_fraction": 0.1,
+    "study_plan_status": "retrospective_exploratory_test_already_inspected",
     "chosen_theta_max_rf_probability_strict_less_than": 0.99,
     "validation_max_calls": 4234
   },

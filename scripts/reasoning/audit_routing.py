@@ -19,9 +19,13 @@ ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "evaluation/RandomForest"
 REPORTS = ROOT / "reports/reasoning"
 OUT = REPORTS / "routing_audit"
-TAU = 0.70
-GAMMA = 0.60
-CALL_BUDGET = 0.10
+LOCK = json.loads((ROOT / "threshold-audit/baseline.lock.json").read_text(encoding="utf-8"))
+PLAN = json.loads((ROOT / "threshold-audit/study_plan.json").read_text(encoding="utf-8"))
+TAU = float(LOCK["routing"]["tau_alert"])
+GAMMA = float(LOCK["routing"]["gamma_min"])
+CALL_BUDGET = float(PLAN["budget"]["max_fraction_of_baseline_alerts"])
+if not 0 < CALL_BUDGET <= 1:
+    raise ValueError("study_plan budget must be in (0, 1]")
 CLASS_ORDER = ("Normal", "DoS", "Mirai", "Scan", "MITM ARP Spoofing")
 TAU_GRID = (0.50, 0.70, 0.80, 0.90, 0.95, 0.99, 1.00)
 THETA_GRID = (0.70, 0.80, 0.90, 0.95, 0.98, 0.99)
@@ -207,6 +211,7 @@ def main() -> None:
     audit = {
         "settings": {"tau_alert": TAU, "gamma_min": GAMMA,
                      "validation_call_budget_fraction": CALL_BUDGET,
+                     "study_plan_status": PLAN["status"],
                      "chosen_theta_max_rf_probability_strict_less_than": theta,
                      "validation_max_calls": max_validation_calls},
         "budget_scenarios": budget_scenarios,
@@ -296,8 +301,8 @@ def main() -> None:
         "",
         "θ được chọn **chỉ trên validation**: lấy ngưỡng lớn nhất vẫn không vượt",
         f"{CALL_BUDGET:.0%} số alert cũ (tối đa {max_validation_calls:,} lời gọi). "
-        f"Ngưỡng cho **kịch bản ngân sách 10%** là **θ = {theta:.6g}**; "
-        "10% chỉ là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định",
+        f"Ngưỡng cho **kịch bản ngân sách {CALL_BUDGET:.0%}** là **θ = {theta:.6g}**; "
+        "đây là ngân sách minh họa, không có ngưỡng tối ưu nếu chưa xác định",
         "mức chi phí và lỗi bị bỏ qua có thể chấp nhận.",
         "",
         "| θ | Gọi val | % alert val | Lỗi RF được gửi val | Gọi test | "

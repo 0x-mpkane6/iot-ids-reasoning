@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Snapshot of the current baseline configuration and existing RF-to-LLM full-run artifacts; not a runtime configuration",
+  "dataset": "IoTID20",
+  "ids_model": "RandomForest",
+  "routing": {
+    "anomaly_score_definition": "1 - P_RF(Normal)",
+    "tau_alert": 0.7,
+    "alert_rule": "anomaly_score >= tau_alert",
+    "llm_call_rule": "call once for every alert; no confidence gate",
+    "gamma_min": 0.6,
+    "llm_acceptance_rule": "LLM-reported confidence >= gamma_min",
+    "latency_target_s": 1.5
+  },
+  "observed": {
+    "validation": {
+      "flows": 46195,
+      "alerts": 42344,
+      "rf_multiclass_errors_total": 719,
+      "rf_multiclass_errors_in_alerts": 691
+    },
+    "test": {
+      "flows": 46194,
+      "alerts": 42357,
+      "llm_invocations_per_full_run": 42357,
+      "rf_multiclass_errors_total": 669,
+      "rf_multiclass_errors_in_alerts": 640,
+      "deepinfra_accepted": 36720,
+      "minimax_accepted": 42284
+    }
+  },
+  "llm_runs": [
+    {
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "endpoint": "https://api.deepinfra.com/v1/openai",
+      "metadata_path": "reports/reasoning/batch_full_deepinfra/results.json"
+    },
+    {
+      "name": "MiniMax-M3.1-Flash",
+      "endpoint": "http://14.225.220.227:20128/v1",
+      "metadata_path": "reports/reasoning/batch_full_minimax/results.json"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "configs/reasoning.json",
+      "sha256": "b707fc10aa0b1c532f1624d43701ab190f859520ef6f8dc2637a64454b545bd7"
+    },
+    {
+      "path": "models/RandomForest/RandomForest.joblib",
+      "sha256": "e7f31493831db123e8ae9e4c1f09b6ebc687c1bad5e81d7d5e01e47e7144d269"
+    },
+    {
+      "path": "evaluation/RandomForest/validation/predictions.csv",
+      "sha256": "8bf3281056220898cf772dde7288fd02898ae5f201fe479b9b6516e91a8ed0e8"
+    },
+    {
+      "path": "evaluation/RandomForest/test/predictions.csv",
+      "sha256": "289c36fc9f57fab057c758e871fe3abe2328023d4b3b450a4199f0211abb363f"
+    },
+    {
+      "path": "reports/reasoning/batch_full_deepinfra/results.csv",
+      "sha256": "4c7c5c4f408af19ad916e550048f94bdbd3244c904aaa5f40bc3e9dbf0c3265d"
+    },
+    {
+      "path": "reports/reasoning/batch_full_deepinfra/results.json",
+      "sha256": "e673946757fd99aa2688877839891ab4edfb63f4e15730c85260dd91ff0f1a7e"
+    },
+    {
+      "path": "reports/reasoning/batch_full_minimax/results.csv",
+      "sha256": "1df9395260b2f3a16cd094ea604d8ca6bb6371f76cb361ff03f336c6acffea88"
+    },
+    {
+      "path": "reports/reasoning/batch_full_minimax/results.json",
+      "sha256": "d7751516c009ddb47b743ea9c78f66e986848a048271549950c999d1081d8289"
+    }
+  ]
+}

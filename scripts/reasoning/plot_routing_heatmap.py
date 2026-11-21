@@ -16,23 +16,24 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-from audit_routing import OUT, read_predictions
+from audit_routing import CALL_BUDGET, OUT, TAU, choose_theta, read_predictions
 
 
 TAUS = (0.70, 0.80, 0.90, 0.95, 0.99, 1.00)
 THETAS = (0.70, 0.80, 0.90, 0.95, 0.98, 0.99, 1.00)
-SELECTED = (0.70, 0.99)  # 10% validation-call scenario in audit_routing.py
 
 
 def main() -> None:
     rows = list(read_predictions("validation").values())
-    baseline_alerts = sum(row["attack_score"] >= 0.70 for row in rows)
+    selected_theta, _ = choose_theta(rows, CALL_BUDGET)
+    thetas = tuple(sorted(set((*THETAS, selected_theta))))
+    baseline_alerts = sum(row["attack_score"] >= TAU for row in rows)
     total_errors = sum(row["actual"] != row["predicted"] for row in rows)
-    calls = np.zeros((len(TAUS), len(THETAS)), dtype=float)
+    calls = np.zeros((len(TAUS), len(thetas)), dtype=float)
     errors = np.zeros_like(calls)
     records = []
     for i, tau in enumerate(TAUS):
-        for j, theta in enumerate(THETAS):
+        for j, theta in enumerate(thetas):
             selected = [row for row in rows if row["attack_score"] >= tau
                         and row["max_prob"] < theta]
             call_count = len(selected)
@@ -63,28 +64,29 @@ def main() -> None:
         ax.set_title(title, fontsize=12, weight="bold")
         ax.set_xlabel("theta: RF confidence cutoff")
         ax.set_ylabel("tau_alert: anomaly cutoff")
-        ax.set_xticks(range(len(THETAS)), [f"{value:.2f}" for value in THETAS])
+        ax.set_xticks(range(len(thetas)), [f"{value:.3g}" for value in thetas])
         ax.set_yticks(range(len(TAUS)), [f"{value:.2f}" for value in TAUS])
         for i in range(len(TAUS)):
-            for j in range(len(THETAS)):
+            for j in range(len(thetas)):
                 value = matrix[i, j]
                 label = f"{value:.1f}"
                 text_color = "white" if value > (lower + upper) / 2 else "black"
                 ax.text(j, i, label, ha="center", va="center", fontsize=8,
                         color=text_color, weight="semibold")
-        chosen_i = TAUS.index(SELECTED[0])
-        chosen_j = THETAS.index(SELECTED[1])
+        chosen_i = TAUS.index(TAU)
+        chosen_j = thetas.index(selected_theta)
         ax.add_patch(Rectangle((chosen_j - 0.5, chosen_i - 0.5), 1, 1,
                                fill=False, edgecolor="#D33A2C", linewidth=2.5))
         fig.colorbar(image, ax=ax, shrink=0.85)
     fig.suptitle("RF-to-LLM threshold sweep | IoTID20 validation only\n"
-                 "Red boxes: tau=0.70, theta=0.99 (10% call budget)",
+                 f"Red boxes: tau={TAU:.2f}, theta={selected_theta:.3g} "
+                 f"({CALL_BUDGET:.0%} call budget)",
                  fontsize=16, weight="bold")
     png_path = OUT / "heatmap_validation.png"
     fig.savefig(png_path, dpi=180, bbox_inches="tight")
     plt.close(fig)
-    selected = next(row for row in records if row["tau_alert"] == SELECTED[0]
-                    and row["theta_max_rf_probability"] == SELECTED[1])
+    selected = next(row for row in records if row["tau_alert"] == TAU
+                    and row["theta_max_rf_probability"] == selected_theta)
     print(f"Wrote {csv_path} and {png_path}")
     print(f"Selected cell: {selected['calls']} calls, "
           f"{selected['rf_errors_routed']}/{total_errors} total RF errors routed")
