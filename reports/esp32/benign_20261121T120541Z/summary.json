@@ -1,0 +1,31 @@
+{
+  "scenario": "benign: 20 sequential GET /telemetry, target 1 request/second; no attack",
+  "source": "Real PC-to-ESP32 Wi-Fi traffic; not IoTID20 replay",
+  "capture_filter": "host 192.168.4.1 and tcp port 80",
+  "requests_attempted": 20,
+  "http_200": 20,
+  "latency_ms_mean": 19.805799999971896,
+  "latency_ms_max": 66.63909999997486,
+  "packets": 206,
+  "pc_to_esp32": 106,
+  "esp32_to_pc": 100,
+  "tcp_streams": 20,
+  "captured_http_get": 20,
+  "captured_http_200": 20,
+  "pcap_sha256": "7608d7220cf668cb179df1e8c2c2be80e403c5e32c9ead3c379a89f69b35806b",
+  "first_telemetry": {
+    "device": "esp32-demo",
+    "uptime_ms": 1076241,
+    "free_heap": 228356,
+    "http_requests": 148,
+    "clients": 1
+  },
+  "last_telemetry": {
+    "device": "esp32-demo",
+    "uptime_ms": 1095194,
+    "free_heap": 225252,
+    "http_requests": 167,
+    "clients": 1
+  },
+  "limitation": "Packet/stream counts are diagnostics, NOT a compatible 79-feature ML vector. No live ML inference or false-positive rate measured. Other HTTP clients may appear in capture."
+}

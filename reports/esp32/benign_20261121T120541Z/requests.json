@@ -1,0 +1,262 @@
+[
+  {
+    "index": 0,
+    "timestamp_utc": "2026-11-21T12:05:43.610856+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1076241,
+      "free_heap": 228356,
+      "http_requests": 148,
+      "clients": 1
+    },
+    "latency_ms": 66.63909999997486
+  },
+  {
+    "index": 1,
+    "timestamp_utc": "2026-11-21T12:05:44.610967+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1077187,
+      "free_heap": 228100,
+      "http_requests": 149,
+      "clients": 1
+    },
+    "latency_ms": 13.113900000007561
+  },
+  {
+    "index": 2,
+    "timestamp_utc": "2026-11-21T12:05:45.611252+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1078187,
+      "free_heap": 227836,
+      "http_requests": 150,
+      "clients": 1
+    },
+    "latency_ms": 12.906200000088575
+  },
+  {
+    "index": 3,
+    "timestamp_utc": "2026-11-21T12:05:46.611368+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1079199,
+      "free_heap": 227592,
+      "http_requests": 151,
+      "clients": 1
+    },
+    "latency_ms": 23.854499999742984
+  },
+  {
+    "index": 4,
+    "timestamp_utc": "2026-11-21T12:05:47.611734+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1080198,
+      "free_heap": 227320,
+      "http_requests": 152,
+      "clients": 1
+    },
+    "latency_ms": 25.637900000219815
+  },
+  {
+    "index": 5,
+    "timestamp_utc": "2026-11-21T12:05:48.611877+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1081190,
+      "free_heap": 227064,
+      "http_requests": 153,
+      "clients": 1
+    },
+    "latency_ms": 16.696799999863288
+  },
+  {
+    "index": 6,
+    "timestamp_utc": "2026-11-21T12:05:49.612127+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1082201,
+      "free_heap": 226804,
+      "http_requests": 154,
+      "clients": 1
+    },
+    "latency_ms": 25.736200000210374
+  },
+  {
+    "index": 7,
+    "timestamp_utc": "2026-11-21T12:05:50.612518+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1083196,
+      "free_heap": 226544,
+      "http_requests": 155,
+      "clients": 1
+    },
+    "latency_ms": 20.166599999811297
+  },
+  {
+    "index": 8,
+    "timestamp_utc": "2026-11-21T12:05:51.612895+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1084190,
+      "free_heap": 226284,
+      "http_requests": 156,
+      "clients": 1
+    },
+    "latency_ms": 12.452999999823078
+  },
+  {
+    "index": 9,
+    "timestamp_utc": "2026-11-21T12:05:52.613426+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1085196,
+      "free_heap": 226028,
+      "http_requests": 157,
+      "clients": 1
+    },
+    "latency_ms": 20.748399999774847
+  },
+  {
+    "index": 10,
+    "timestamp_utc": "2026-11-21T12:05:53.613676+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1086190,
+      "free_heap": 225764,
+      "http_requests": 158,
+      "clients": 1
+    },
+    "latency_ms": 13.778100000308768
+  },
+  {
+    "index": 11,
+    "timestamp_utc": "2026-11-21T12:05:54.613864+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1087190,
+      "free_heap": 225504,
+      "http_requests": 159,
+      "clients": 1
+    },
+    "latency_ms": 13.052699999661854
+  },
+  {
+    "index": 12,
+    "timestamp_utc": "2026-11-21T12:05:55.614412+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1088190,
+      "free_heap": 225232,
+      "http_requests": 160,
+      "clients": 1
+    },
+    "latency_ms": 14.439600000059727
+  },
+  {
+    "index": 13,
+    "timestamp_utc": "2026-11-21T12:05:56.614692+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1089193,
+      "free_heap": 225244,
+      "http_requests": 161,
+      "clients": 1
+    },
+    "latency_ms": 15.096400000402355
+  },
+  {
+    "index": 14,
+    "timestamp_utc": "2026-11-21T12:05:57.615171+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1090190,
+      "free_heap": 225240,
+      "http_requests": 162,
+      "clients": 1
+    },
+    "latency_ms": 12.862199999744917
+  },
+  {
+    "index": 15,
+    "timestamp_utc": "2026-11-21T12:05:58.615706+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1091193,
+      "free_heap": 225256,
+      "http_requests": 163,
+      "clients": 1
+    },
+    "latency_ms": 13.418799999726616
+  },
+  {
+    "index": 16,
+    "timestamp_utc": "2026-11-21T12:05:59.616241+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1092196,
+      "free_heap": 225252,
+      "http_requests": 164,
+      "clients": 1
+    },
+    "latency_ms": 16.611399999874266
+  },
+  {
+    "index": 17,
+    "timestamp_utc": "2026-11-21T12:06:00.616732+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1093193,
+      "free_heap": 225252,
+      "http_requests": 165,
+      "clients": 1
+    },
+    "latency_ms": 14.060200000130862
+  },
+  {
+    "index": 18,
+    "timestamp_utc": "2026-11-21T12:06:01.616893+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1094208,
+      "free_heap": 225236,
+      "http_requests": 166,
+      "clients": 1
+    },
+    "latency_ms": 30.777500000112923
+  },
+  {
+    "index": 19,
+    "timestamp_utc": "2026-11-21T12:06:02.617176+00:00",
+    "status": 200,
+    "telemetry": {
+      "device": "esp32-demo",
+      "uptime_ms": 1095194,
+      "free_heap": 225252,
+      "http_requests": 167,
+      "clients": 1
+    },
+    "latency_ms": 14.066499999898952
+  }
+]

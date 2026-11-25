@@ -1,0 +1,397 @@
+[
+  {
+    "model_feature": "Src_Port",
+    "candidate_column": "src_port",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Dst_Port",
+    "candidate_column": "dst_port",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Protocol",
+    "candidate_column": "protocol",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_Duration",
+    "candidate_column": "flow_duration",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Tot_Fwd_Pkts",
+    "candidate_column": "tot_fwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Tot_Bwd_Pkts",
+    "candidate_column": "tot_bwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "TotLen_Fwd_Pkts",
+    "candidate_column": "totlen_fwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "TotLen_Bwd_Pkts",
+    "candidate_column": "totlen_bwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkt_Len_Max",
+    "candidate_column": "fwd_pkt_len_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkt_Len_Min",
+    "candidate_column": "fwd_pkt_len_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkt_Len_Mean",
+    "candidate_column": "fwd_pkt_len_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkt_Len_Std",
+    "candidate_column": "fwd_pkt_len_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkt_Len_Max",
+    "candidate_column": "bwd_pkt_len_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkt_Len_Min",
+    "candidate_column": "bwd_pkt_len_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkt_Len_Mean",
+    "candidate_column": "bwd_pkt_len_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkt_Len_Std",
+    "candidate_column": "bwd_pkt_len_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_Byts/s",
+    "candidate_column": "flow_byts_s",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_Pkts/s",
+    "candidate_column": "flow_pkts_s",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_IAT_Mean",
+    "candidate_column": "flow_iat_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_IAT_Std",
+    "candidate_column": "flow_iat_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_IAT_Max",
+    "candidate_column": "flow_iat_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Flow_IAT_Min",
+    "candidate_column": "flow_iat_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_IAT_Tot",
+    "candidate_column": "fwd_iat_tot",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_IAT_Mean",
+    "candidate_column": "fwd_iat_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_IAT_Std",
+    "candidate_column": "fwd_iat_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_IAT_Max",
+    "candidate_column": "fwd_iat_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_IAT_Min",
+    "candidate_column": "fwd_iat_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_IAT_Tot",
+    "candidate_column": "bwd_iat_tot",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_IAT_Mean",
+    "candidate_column": "bwd_iat_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_IAT_Std",
+    "candidate_column": "bwd_iat_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_IAT_Max",
+    "candidate_column": "bwd_iat_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_IAT_Min",
+    "candidate_column": "bwd_iat_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_PSH_Flags",
+    "candidate_column": "fwd_psh_flags",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_PSH_Flags",
+    "candidate_column": "bwd_psh_flags",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_URG_Flags",
+    "candidate_column": "fwd_urg_flags",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_URG_Flags",
+    "candidate_column": "bwd_urg_flags",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Header_Len",
+    "candidate_column": "fwd_header_len",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Header_Len",
+    "candidate_column": "bwd_header_len",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkts/s",
+    "candidate_column": "fwd_pkts_s",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkts/s",
+    "candidate_column": "bwd_pkts_s",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Len_Min",
+    "candidate_column": "pkt_len_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Len_Max",
+    "candidate_column": "pkt_len_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Len_Mean",
+    "candidate_column": "pkt_len_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Len_Std",
+    "candidate_column": "pkt_len_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Len_Var",
+    "candidate_column": "pkt_len_var",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "FIN_Flag_Cnt",
+    "candidate_column": "fin_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "SYN_Flag_Cnt",
+    "candidate_column": "syn_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "RST_Flag_Cnt",
+    "candidate_column": "rst_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "PSH_Flag_Cnt",
+    "candidate_column": "psh_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "ACK_Flag_Cnt",
+    "candidate_column": "ack_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "URG_Flag_Cnt",
+    "candidate_column": "urg_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "CWE_Flag_Count",
+    "candidate_column": null,
+    "status": "missing_exact_name"
+  },
+  {
+    "model_feature": "ECE_Flag_Cnt",
+    "candidate_column": "ece_flag_cnt",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Down/Up_Ratio",
+    "candidate_column": "down_up_ratio",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Pkt_Size_Avg",
+    "candidate_column": "pkt_size_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Seg_Size_Avg",
+    "candidate_column": "fwd_seg_size_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Seg_Size_Avg",
+    "candidate_column": "bwd_seg_size_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Byts/b_Avg",
+    "candidate_column": "fwd_byts_b_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Pkts/b_Avg",
+    "candidate_column": "fwd_pkts_b_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Blk_Rate_Avg",
+    "candidate_column": "fwd_blk_rate_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Byts/b_Avg",
+    "candidate_column": "bwd_byts_b_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Pkts/b_Avg",
+    "candidate_column": "bwd_pkts_b_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Bwd_Blk_Rate_Avg",
+    "candidate_column": "bwd_blk_rate_avg",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Subflow_Fwd_Pkts",
+    "candidate_column": "subflow_fwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Subflow_Fwd_Byts",
+    "candidate_column": "subflow_fwd_byts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Subflow_Bwd_Pkts",
+    "candidate_column": "subflow_bwd_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Subflow_Bwd_Byts",
+    "candidate_column": "subflow_bwd_byts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Init_Fwd_Win_Byts",
+    "candidate_column": "init_fwd_win_byts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Init_Bwd_Win_Byts",
+    "candidate_column": "init_bwd_win_byts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Act_Data_Pkts",
+    "candidate_column": "fwd_act_data_pkts",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Fwd_Seg_Size_Min",
+    "candidate_column": "fwd_seg_size_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Active_Mean",
+    "candidate_column": "active_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Active_Std",
+    "candidate_column": "active_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Active_Max",
+    "candidate_column": "active_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Active_Min",
+    "candidate_column": "active_min",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Idle_Mean",
+    "candidate_column": "idle_mean",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Idle_Std",
+    "candidate_column": "idle_std",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Idle_Max",
+    "candidate_column": "idle_max",
+    "status": "name_match_only_semantics_unverified"
+  },
+  {
+    "model_feature": "Idle_Min",
+    "candidate_column": "idle_min",
+    "status": "name_match_only_semantics_unverified"
+  }
+]

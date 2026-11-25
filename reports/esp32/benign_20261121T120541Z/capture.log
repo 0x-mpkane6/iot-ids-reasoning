@@ -1,0 +1,4 @@
+Capturing on 'Wi-Fi'
+File: E:\Downloads\iot\iot-ids-reasoning\reports\esp32\benign_20261121T120541Z\traffic.pcapng
+Packets: 1 Packets: 10 Packets: 11 Packets: 20 Packets: 21 Packets: 30 Packets: 31 Packets: 40 Packets: 41 Packets: 50 Packets: 51 Packets: 52 Packets: 60 Packets: 61 Packets: 65 Packets: 71 Packets: 72 Packets: 81 Packets: 82 Packets: 92 Packets: 93 Packets: 102 Packets: 103 Packets: 112 Packets: 113 Packets: 122 Packets: 123 Packets: 133 Packets: 134 Packets: 144 Packets: 145 Packets: 154 Packets: 155 Packets: 165 Packets: 166 Packets: 175 Packets: 176 Packets: 186 Packets: 187 Packets: 196 Packets: 197 Packets: 206 Packets captured: 206
+Packets received/dropped on interface 'Wi-Fi': 206/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

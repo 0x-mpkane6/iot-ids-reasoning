@@ -7,3 +7,7 @@ __pycache__/
 artifacts/
 models/**/*.joblib
 models/**/*.pt
+
+firmware/back_WOL/
+
+.venv-flow/
