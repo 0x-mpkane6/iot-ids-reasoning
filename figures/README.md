@@ -1,15 +1,11 @@
-# Figure cho báo cáo
+# Confusion matrices cho báo cáo
 
-Tạo lại bằng `python scripts/figure/confusion_matrices.py`.
-Nguồn là kết quả **test** của sáu model. Thư mục giữ đúng 7 ảnh PNG 300 dpi:
+`all_models_confusion_matrix_test.png` là **một hình** gồm confusion matrix của sáu mô hình trên cùng 46.194 flow test IoTID20. Dòng là nhãn thật, cột là nhãn dự đoán; số trong ô là số flow. Màu biểu diễn tỷ lệ trong **từng lớp thật** (chuẩn hóa theo dòng), nên các lớp ít mẫu vẫn có thể so sánh trực quan. Tên rút gọn `MITM / ARP` trên hình chỉ lớp `MITM ARP Spoofing`.
 
-- `RandomForest_confusion_matrix_test_counts.png`
-- `DecisionTree_confusion_matrix_test_counts.png`
-- `KNN_confusion_matrix_test_counts.png`
-- `CNN_confusion_matrix_test_counts.png`
-- `LSTM_confusion_matrix_test_counts.png`
-- `CNN_LSTM_confusion_matrix_test_counts.png`
-- `all_models_confusion_matrix_test_counts.png`: tổng hợp cả sáu model.
+Tạo lại từ các CSV đã đánh giá, không train hay đánh giá lại mô hình:
 
-Mỗi ô hiển thị số mẫu; trục dọc là nhãn thật, trục ngang là dự đoán. Mọi hình
-sử dụng cùng thang màu. Script không tạo PDF hoặc bản normalized.
+```powershell
+python scripts/figure/confusion_matrices.py
+```
+
+Cần `seaborn`, `matplotlib`, `pandas` và `numpy`. Script đối chiếu nhãn, số mẫu, độ chính xác và checksum tập test giữa các mô hình trước khi vẽ. Hình được lưu ở 300 dpi.
