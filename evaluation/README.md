@@ -26,6 +26,6 @@ Precision, recall và F1 `macro` là trung bình không trọng số của năm 
 | `confusion_matrix_normalized.csv` | Confusion matrix chuẩn hóa theo dòng |
 | `predictions.csv` | Dự đoán từng flow theo `row_id`, phục vụ kiểm tra lỗi và tầng reasoning |
 
-Hình tổng hợp sáu confusion matrix nằm tại [`../figures/all_models_confusion_matrix_test.png`](../figures/all_models_confusion_matrix_test.png), tạo từ `test/confusion_matrix.csv` của từng mô hình bằng `python scripts/figure/confusion_matrices.py`.
+Hình tổng hợp sáu confusion matrix nằm tại [`../figures/rq1-confusion-matrices.png`](../figures/rq1-confusion-matrices.png), tạo từ `test/confusion_matrix.csv` của từng mô hình bằng `python scripts/figure/confusion_matrices.py`.
 
 **Giới hạn khi đối chiếu bài báo:** Bảng này phản ánh cấu hình, cách chia dữ liệu và phần cứng thực nghiệm của nhóm. Nó có thể dùng để so sánh sáu mô hình **trong cùng thí nghiệm**, nhưng không chứng minh tái tạo đúng các trị số hoặc độ trễ gateway của ThinkFast. Điểm số xác suất IDS chưa được hiệu chuẩn; accuracy và F1 của tầng IDS cũng không phải độ chính xác của tầng LLM.

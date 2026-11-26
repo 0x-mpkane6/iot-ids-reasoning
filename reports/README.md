@@ -15,6 +15,8 @@ Audit kiểm tra sáu model theo `configs/baselines.lock.json`, không tự trai
 
 ## Kết quả reasoning layer từ full run
 
+[`reasoning/rq2_summary.md`](reasoning/rq2_summary.md) tổng hợp hai full run thành các bảng và nhận xét dùng cho RQ2 trong báo cáo; [`reasoning/rq2_overall.csv`](reasoning/rq2_overall.csv) và [`reasoning/rq2_by_class.csv`](reasoning/rq2_by_class.csv) chứa số liệu tương ứng để dựng bảng hoặc hình.
+
 `reasoning/` được nhập từ `iot-ids-reasoning-layer.zip` (18/11/2026). Các file `results.json`, `results.csv` và `summary.md` trong các thư mục batch là kết quả đã chạy, không phải kết quả tạo lại khi giải nén. [`reasoning/summary.md`](reasoning/summary.md) so sánh hai full run. Ba file smoke test ở gốc báo cáo ZIP đã chuyển sang [`demo/`](../demo/).
 
 | Thư mục | Phạm vi | Số flow | LLM |
