@@ -1,0 +1,3 @@
+configuration,model,endpoint,test_flows,rf_correct,rf_errors,alerts,alerts_pct_flows,recorded_exceptions,accepted,accepted_pct_alerts,rejected,mean_latency_s,median_latency_s,p90_latency_s,p95_latency_s,within_1_5_s,within_1_5_s_pct_alerts,accepted_severity_normal,rf_errors_in_alerts,rf_errors_with_accepted_response
+DeepSeek-V4.1-Flash-1017 (DeepInfra),deepseek-ai/DeepSeek-V4.1-Flash-1017,https://api.deepinfra.com/v1/openai,46194,45525,669,42357,91.6937,0,36720,86.6917,5637,2.1323,1.94,2.5,2.68,2422,5.7181,0,640,625
+MiniMax-M3.1-Flash (gateway),mmg/MiniMax-M3.1-Flash,private gateway endpoint,46194,45525,669,42357,91.6937,0,42284,99.8277,73,7.5268,4.86,12.19,23.104,1,0.0024,553,640,640

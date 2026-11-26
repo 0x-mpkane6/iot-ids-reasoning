@@ -19,7 +19,7 @@ was made. The source files were checked against the eight SHA-256 hashes in
 ## Step 3: validation threshold sweep
 
 The [grid](../reports/reasoning/routing_audit/heatmap_validation_grid.csv) and
-[heatmap](../reports/reasoning/routing_audit/heatmap_validation.png) contain 42
+[heatmap](../figures/rq4-validation-threshold-heatmap.png) contain 42
 `tau_alert × theta` combinations, all computed on validation. The left panel
 shows selected alerts divided by the **42,344 original validation alerts**.
 The right panel shows RF errors routed divided by **all 719 RF errors** in
@@ -65,6 +65,11 @@ Of the 24 eligible RF errors skipped, 3 are Normal, 0 DoS, 5 Mirai, 15 Scan,
 and 1 MITM ARP Spoofing. The original alert gate already omitted 29 of the
 669 test RF errors; the new gate does not recover them. **Routing an RF error
 to an LLM is an opportunity for review, not a corrected prediction.**
+The [equal-call random control and omitted-error audit](../reports/reasoning/routing_audit/routing_controls.md)
+are reproducible without API calls. At 4,202 selected alerts, 2,000 uniform
+random trials retained a mean of 63.48 of the 640 eligible RF errors
+(2.5th–97.5th percentiles: 49–79), versus 616 for the confidence gate.
+Fourteen of its 24 omitted errors have RF maximum probability exactly 1.0.
 
 | True class | Original alerts | New LLM invocations | Share retained |
 |---|---:|---:|---:|

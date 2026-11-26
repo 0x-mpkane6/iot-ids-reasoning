@@ -29,7 +29,7 @@ Vì vậy phần mở rộng bên dưới giữ tau = 0,70.
 ## 2. Cổng mới: chỉ gọi LLM khi max P_RF(lớp) < θ
 
 Heatmap trên validation: `python scripts/reasoning/plot_routing_heatmap.py`
-sinh [`heatmap_validation.png`](heatmap_validation.png) và bảng ô
+sinh [`rq4-validation-threshold-heatmap.png`](../../../figures/rq4-validation-threshold-heatmap.png) và bảng ô
 [`heatmap_validation_grid.csv`](heatmap_validation_grid.csv). Heatmap bên trái
 là % lời gọi so với 42.344 alert cũ; bên phải là % của **toàn bộ 719 lỗi RF**
 trên validation được chuyển tới LLM (không phải lỗi được LLM sửa).
@@ -58,7 +58,7 @@ mức chi phí và lỗi bị bỏ qua có thể chấp nhận.
 | 20% | 1 | 4,889 | 679/691 | 4,990 | 626/640 |
 
 **θ đã chọn:** validation 4,117 lời gọi (9.72%), giữ 671/691 lỗi RF (97.11%); test 4,202 lời gọi (9.92%), giữ 616/640 lỗi (96.25%).
-Nếu chọn ngẫu nhiên 4,202 alert từ 42,357 alert cũ, kỳ vọng chỉ chứa khoảng 63.5 lỗi RF; đây là kỳ vọng toán học, chưa phải một lượt chạy đối chứng ngẫu nhiên.
+Nếu chọn ngẫu nhiên 4,202 alert từ 42,357 alert cũ, kỳ vọng chứa khoảng 63.5 lỗi RF. [Đối chứng ngẫu nhiên cùng ngân sách](routing_controls.md) đã chạy 2.000 lượt và liệt kê cả các lỗi RF bị bỏ qua.
 
 | Lớp thật trên test | Alert cũ | Alert mới | % giữ lại | Lỗi RF trong alert cũ | Lỗi RF được gửi |
 |---|---:|---:|---:|---:|---:|

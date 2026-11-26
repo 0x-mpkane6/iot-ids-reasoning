@@ -1,0 +1,11 @@
+configuration,true_class,flows,rf_correct,alerts,accepted,accepted_pct_alerts,mean_latency_s,within_1_5_s
+DeepSeek-V4.1-Flash-1017 (DeepInfra),Normal,3860,3802,40,40,100.0,2.2053,0
+DeepSeek-V4.1-Flash-1017 (DeepInfra),DoS,5939,5934,5939,1034,17.4103,1.9634,426
+DeepSeek-V4.1-Flash-1017 (DeepInfra),Mirai,28135,27984,28129,27489,97.7248,2.2512,592
+DeepSeek-V4.1-Flash-1017 (DeepInfra),Scan,5674,5393,5670,5658,99.7884,1.8657,1086
+DeepSeek-V4.1-Flash-1017 (DeepInfra),MITM ARP Spoofing,2586,2412,2579,2499,96.898,1.8088,318
+MiniMax-M3.1-Flash (gateway),Normal,3860,3802,40,40,100.0,8.1568,0
+MiniMax-M3.1-Flash (gateway),DoS,5939,5934,5939,5887,99.1244,6.8331,0
+MiniMax-M3.1-Flash (gateway),Mirai,28135,27984,28129,28113,99.9431,7.8593,0
+MiniMax-M3.1-Flash (gateway),Scan,5674,5393,5670,5666,99.9295,6.2913,1
+MiniMax-M3.1-Flash (gateway),MITM ARP Spoofing,2586,2412,2579,2578,99.9612,8.2044,0

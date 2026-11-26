@@ -1,0 +1,25 @@
+row_id,true_class,rf_prediction,anomaly_score,rf_max_probability
+8980,MITM ARP Spoofing,Mirai,1.0,1.0
+21838,Scan,Mirai,1.0,1.0
+29428,Normal,Mirai,1.0,1.0
+38821,Scan,Mirai,1.0,1.0
+53861,Scan,Mirai,1.0,1.0
+75755,Scan,Mirai,0.995,0.99
+157086,Scan,Mirai,0.995,0.99
+260009,Scan,Mirai,1.0,1.0
+272460,Mirai,MITM ARP Spoofing,1.0,1.0
+284012,Mirai,Scan,1.0,1.0
+330920,Scan,Mirai,1.0,0.995
+346688,Scan,MITM ARP Spoofing,1.0,0.9985714285714287
+377865,Scan,Mirai,1.0,0.995
+391330,Scan,Mirai,1.0,1.0
+404912,Mirai,Scan,1.0,1.0
+407227,Scan,Mirai,1.0,1.0
+497380,Scan,Mirai,1.0,0.995
+509226,Normal,Mirai,1.0,1.0
+517361,Scan,Mirai,0.995,0.99
+526623,Scan,MITM ARP Spoofing,0.9975,0.9941666666666665
+538010,Mirai,MITM ARP Spoofing,1.0,1.0
+552638,Mirai,MITM ARP Spoofing,1.0,0.995
+557060,Scan,Mirai,1.0,1.0
+595748,Normal,Mirai,0.9985714285714286,0.9985714285714287

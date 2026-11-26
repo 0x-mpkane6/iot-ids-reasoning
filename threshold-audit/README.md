@@ -18,6 +18,7 @@ python scripts/reasoning/plot_routing_heatmap.py
 python threshold-audit/select_threshold.py
 python scripts/reasoning/audit_routing.py
 python scripts/reasoning/plot_selected_policy_heatmap.py
+python threshold-audit/check_routing_controls.py
 ```
 
 Step 3 writes the validation-only grid and heatmap under
@@ -25,8 +26,11 @@ Step 3 writes the validation-only grid and heatmap under
 `selected_threshold.json`, recording the validation-only decision and hashes
 of its inputs. Step 5 requires that frozen selection and verifies it before
 reading test predictions. The report-ready interpretation is in [results.md](results.md).
-The final command creates a class-level heatmap for the frozen policy on both
+The heatmap command creates a class-level heatmap for the frozen policy on both
 splits; it does not search for another threshold on test.
+The final control script samples an equal number of alerts at random and lists
+the RF errors omitted by the frozen policy. Its results are in
+[`routing_controls.md`](../reports/reasoning/routing_audit/routing_controls.md).
 
 The baseline check compares eight source files with their SHA-256 hashes. The RF
 model bundle is ignored by Git, so it must be present locally for this check.

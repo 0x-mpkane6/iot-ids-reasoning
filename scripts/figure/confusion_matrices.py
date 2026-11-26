@@ -1,4 +1,4 @@
-"""Plot one 2x3 figure from the saved IoTID20 test confusion matrices."""
+"""Plot one compact landscape 2x3 figure from saved test confusion matrices."""
 import argparse
 import json
 import os
@@ -74,9 +74,9 @@ def main():
     )
     sns.set_theme(style="white", context="paper", font="DejaVu Sans")
     plt.rcParams.update({"font.size": 10, "axes.titleweight": "semibold"})
-    fig, axes = plt.subplots(2, 3, figsize=(18, 11.3))
-    fig.subplots_adjust(left=0.105, right=0.9, bottom=0.12, top=0.87,
-                        wspace=0.36, hspace=0.47)
+    fig, axes = plt.subplots(2, 3, figsize=(16.8, 9.8))
+    fig.subplots_adjust(left=0.08, right=0.91, bottom=0.13, top=0.94,
+                        wspace=0.25, hspace=0.36)
 
     for ax, (model, matrix) in zip(axes.flat, matrices.items()):
         row_percent = 100 * matrix / matrix.sum(axis=1, keepdims=True)
@@ -84,29 +84,23 @@ def main():
         sns.heatmap(row_percent, ax=ax, cmap=cmap, vmin=0, vmax=100,
                     annot=counts, fmt="", cbar=False, linewidths=0.8,
                     linecolor="#ffffff", square=True,
-                    annot_kws={"fontsize": 9, "fontweight": "medium"})
+                    annot_kws={"fontsize": 10.5, "fontweight": "medium"})
         for annotation, percent in zip(ax.texts, row_percent.flat):
             annotation.set_color("white" if percent >= 55 else "#263b46")
         accuracy = 100 * np.trace(matrix) / matrix.sum()
-        ax.set_title(f"{MODELS[model]}   |   Accuracy {accuracy:.2f}%", pad=13, fontsize=11)
+        ax.set_title(f"{MODELS[model]}  |  {accuracy:.2f}%", pad=8, fontsize=12)
         ax.set_xticklabels(short_labels, rotation=30, ha="right", rotation_mode="anchor")
         ax.set_yticklabels(short_labels, rotation=0)
-        ax.tick_params(axis="both", length=0, labelsize=9)
-        ax.set_xlabel("Predicted class", labelpad=7)
-        ax.set_ylabel("Actual class" if ax in axes[:, 0] else "", labelpad=9)
+        ax.tick_params(axis="both", length=0, labelsize=10)
+        ax.set_xlabel("Predicted class" if ax in axes[-1, :] else "", labelpad=5)
+        ax.set_ylabel("Actual class" if ax in axes[:, 0] else "", labelpad=6)
 
-    cax = fig.add_axes((0.925, 0.19, 0.014, 0.59))
+    cax = fig.add_axes((0.94, 0.19, 0.014, 0.62))
     colorbar = fig.colorbar(ScalarMappable(norm=Normalize(0, 100), cmap=cmap), cax=cax)
     colorbar.set_label("Share within actual class (%)", rotation=270, labelpad=17)
     colorbar.outline.set_visible(False)
-    fig.suptitle("IoTID20 | Test-set confusion matrices", x=0.105, y=0.96,
-                 ha="left", fontsize=19, fontweight="bold", color="#193744")
-    fig.text(0.105, 0.925,
-             "Six IDS models · 46,194 test flows each · Cell labels are flow counts; color shows row percentage",
-             ha="left", fontsize=10.5, color="#556873")
-
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    path = args.output_dir / "all_models_confusion_matrix_test.png"
+    path = args.output_dir / "rq1-confusion-matrices.png"
     fig.savefig(path, dpi=args.dpi, facecolor="white")
     plt.close(fig)
     print(f"Verified {len(matrices)} test matrices; {int(next(iter(matrices.values())).sum()):,} samples per model.")

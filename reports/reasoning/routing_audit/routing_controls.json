@@ -1,0 +1,34 @@
+{
+  "source": "evaluation/RandomForest/test/predictions.csv",
+  "selection": "frozen validation-selected theta; test was previously inspected",
+  "tau_alert": 0.7,
+  "theta_strict_less_than": 0.99,
+  "original_alerts": 42357,
+  "eligible_rf_errors": 640,
+  "calls_per_policy": 4202,
+  "frozen_policy_errors_routed": 616,
+  "frozen_policy_errors_skipped": 24,
+  "skipped_with_rf_max_probability_one": 14,
+  "random_control": {
+    "method": "uniform sample without replacement from original test alerts",
+    "seed": 20261126,
+    "repetitions": 2000,
+    "expected_errors": 63.49080435347168,
+    "theoretical_sd": 7.505292317852618,
+    "simulated_mean": 63.4785,
+    "simulated_sd": 7.555828065142827,
+    "simulated_min": 34,
+    "simulated_p2_5": 49,
+    "simulated_median": 63.0,
+    "simulated_p97_5": 79,
+    "simulated_max": 92,
+    "replicates_at_least_frozen_policy": 0
+  },
+  "skipped_eligible_rf_errors_by_true_class": {
+    "Normal": 3,
+    "DoS": 0,
+    "Mirai": 5,
+    "Scan": 15,
+    "MITM ARP Spoofing": 1
+  }
+}
