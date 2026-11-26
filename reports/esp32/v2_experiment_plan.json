@@ -1,0 +1,18 @@
+{
+  "train": ["v2_train_02", "v2_train_03"],
+  "validation": ["v2_validation_01"],
+  "test_after_freeze": ["v2_test_01", "v2_test_02"],
+  "excluded_diagnostic": "v2_train_01 (premature flow closure)",
+  "threshold": 0.7,
+  "resumed_utc_date": "2026-11-26",
+  "validation_parameters": {"count": 7, "normal_gap_ms": 700, "burst_gap_ms": 80, "probe_gap_ms": 100, "slow_gap_ms": 3800, "scan_offset": 7},
+  "test_parameters_before_freeze": [
+    {"run": "v2_test_01", "count": 8, "normal_gap_ms": 800, "burst_gap_ms": 60, "probe_gap_ms": 80, "slow_gap_ms": 3600, "scan_offset": 11, "scenarios": ["normal", "multiservice", "healthcheck", "unavailable", "openscan", "slow_scan", "burst", "scan"]},
+    {"run": "v2_test_02", "count": 10, "normal_gap_ms": 500, "burst_gap_ms": 120, "probe_gap_ms": 200, "slow_gap_ms": 4200, "scan_offset": 17, "scenarios": ["slow_scan", "healthcheck", "multiservice", "openscan", "burst", "unavailable", "scan", "normal"]}
+  ],
+  "model": {"trees": 200, "max_depth": 5, "min_samples_leaf": 2, "max_features": null, "class_weight": null, "seed": 42},
+  "context_seconds": 10,
+  "scenarios": {"normal": "Normal", "burst": "Normal", "multiservice": "Normal", "healthcheck": "Normal", "unavailable": "Normal", "scan": "PortScan", "openscan": "PortScan", "slow_scan": "PortScan"},
+  "policy": "Freeze model before test capture; no random flow split or early-probe exclusion; report threshold and raw argmax metrics",
+  "scope": "Controlled single-device sessions with 11s separation between phases; does not establish mixed workload generalization"
+}

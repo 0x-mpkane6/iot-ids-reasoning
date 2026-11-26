@@ -1,0 +1,192 @@
+{
+  "created_utc": "2026-11-26T10:32:09.104117+00:00",
+  "trainer_sha256": "8df4c4f648e54ef228ab18dec4f71f2a1861d6ad85fd4adaf2cebaa8d51bed03",
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "model_name": "ESP32 Lab RF v1 (Normal / PortScan)",
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.7,
+  "contract": {
+    "version": "lab-tcp-context-v1",
+    "features": [
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "SYN_Flag_Cnt",
+      "RST_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "Recent_Connections",
+      "Recent_Dst_Ports",
+      "Recent_Same_Port_Connections"
+    ],
+    "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+    "context_sha256": "44b1bfee57473e425db82b08783bb6b00fe1616f305812eeeaee625465514f27"
+  },
+  "train": [
+    {
+      "run": "lab_train_01",
+      "pcap_sha256": "1f574e83ea319c1b4933ed58972d4c1c7a2c79f5158ae8ddba5f10275903f873",
+      "features_sha256": "0e8b331be394c68b9f74aaa565c0105dfd191c485f358e315f5a5786c49c648b",
+      "predictions_sha256": "9091dd705f0d847000c924b3f98d850e12b94c76dc6a204b81cfa3cd19a47ffd",
+      "scenarios_sha256": "fecda2b73f869f520a1832764bf8c970cf1169cb513d5364a9bbea0dcf18b093",
+      "flows": 64
+    },
+    {
+      "run": "lab_train_02",
+      "pcap_sha256": "2440513e2d08816082e3b0db9094d7d140d3e5c5081dafdb358bd38c0ffb8aa5",
+      "features_sha256": "60a9f20bfae5c44424d3235bfe291fdd964bf42fb0a7d3b34c188503f9caf781",
+      "predictions_sha256": "eb2d0d164085f8aa82480e03e21bf364c4a7efaca6d131d7315160d1e7b4a188",
+      "scenarios_sha256": "7576403518e46107807fbcdc05bf736fa31a0e3219996e82e41942de58362a94",
+      "flows": 72
+    }
+  ],
+  "validation": [
+    {
+      "run": "lab_validation_01",
+      "pcap_sha256": "c0f360c309c28b93724889260916031ff0be8efe871178ec16cf44bbd4296a70",
+      "features_sha256": "b434160d1ccac7eef05d44041f3b96989c398cf3099684963c531e0cd1dde40c",
+      "predictions_sha256": "6560dcbfac2398e9a0efcabd9f41b2dcc0672ca59e9f1ccf69f547cace5c7e1e",
+      "scenarios_sha256": "2ebde8c4c93434924e406ed5fa843341e845bb961b6669fd91335fd5277e96b2",
+      "flows": 48
+    }
+  ],
+  "label_policy": {
+    "normal": "Normal",
+    "burst": "Normal",
+    "unavailable": "Normal",
+    "scan": "PortScan"
+  },
+  "training_metrics": {
+    "flows": 136,
+    "confusion_matrix_normal_scan": [
+      [
+        102,
+        0
+      ],
+      [
+        2,
+        32
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.9411764705882353,
+    "scan_f1": 0.9696969696969697,
+    "by_scenario": {
+      "normal": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 34,
+        "alerts": 32
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "lab_train_01",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "lab_train_02",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference."
+  },
+  "validation_metrics": {
+    "flows": 48,
+    "confusion_matrix_normal_scan": [
+      [
+        36,
+        0
+      ],
+      [
+        1,
+        11
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.9166666666666666,
+    "scan_f1": 0.9565217391304348,
+    "by_scenario": {
+      "normal": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 12,
+        "alerts": 11
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "lab_validation_01",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference."
+  },
+  "feature_importances": {
+    "Tot_Fwd_Pkts": 0.0036939087168008245,
+    "Tot_Bwd_Pkts": 0.004955722339367419,
+    "SYN_Flag_Cnt": 0.0020209393421094382,
+    "RST_Flag_Cnt": 0.0,
+    "ACK_Flag_Cnt": 0.0008998162345381985,
+    "Recent_Connections": 0.013534541899549186,
+    "Recent_Dst_Ports": 0.4306368397636955,
+    "Recent_Same_Port_Connections": 0.5442582317039394
+  },
+  "limitations": [
+    "Small single-device lab, not production performance or IoTID20 accuracy.",
+    "Binary Normal/PortScan only; no DoS, Mirai or MITM claims.",
+    "No random row split; validation is a separate capture; test captures must be new.",
+    "Unsuccessful first probe can be indistinguishable from a benign failed connection."
+  ],
+  "model_sha256": "4ded42e35111ea90e1b1401804b0a06784ac419bbafdba1bb266819befa52cd9"
+}

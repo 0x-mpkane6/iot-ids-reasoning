@@ -1,0 +1,82 @@
+[
+  {
+    "time": 1795689320.7239518,
+    "line": "START normal count=3"
+  },
+  {
+    "time": 1795689320.7431757,
+    "line": "SENT mode=normal seq=0 port=18080 connected=1 replied=1 duration_ms=15"
+  },
+  {
+    "time": 1795689321.7576458,
+    "line": "SENT mode=normal seq=1 port=18080 connected=1 replied=1 duration_ms=14"
+  },
+  {
+    "time": 1795689322.7732868,
+    "line": "SENT mode=normal seq=2 port=18080 connected=1 replied=1 duration_ms=15"
+  },
+  {
+    "time": 1795689322.7735763,
+    "line": "DONE normal"
+  },
+  {
+    "time": 1795689326.7810206,
+    "line": "START burst count=3"
+  },
+  {
+    "time": 1795689326.798275,
+    "line": "SENT mode=burst seq=0 port=18080 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795689326.8612993,
+    "line": "SENT mode=burst seq=1 port=18080 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795689326.925303,
+    "line": "SENT mode=burst seq=2 port=18080 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795689326.9255104,
+    "line": "DONE burst"
+  },
+  {
+    "time": 1795689330.9423535,
+    "line": "START unavailable count=3"
+  },
+  {
+    "time": 1795689331.2990625,
+    "line": "SENT mode=unavailable seq=0 port=18081 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689331.700618,
+    "line": "SENT mode=unavailable seq=1 port=18081 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689332.104235,
+    "line": "SENT mode=unavailable seq=2 port=18081 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689332.1044865,
+    "line": "DONE unavailable"
+  },
+  {
+    "time": 1795689336.120281,
+    "line": "START scan count=3"
+  },
+  {
+    "time": 1795689336.4782724,
+    "line": "SENT mode=scan seq=0 port=18081 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689336.8791654,
+    "line": "SENT mode=scan seq=1 port=18082 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689337.2821167,
+    "line": "SENT mode=scan seq=2 port=18083 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795689337.2822757,
+    "line": "DONE scan"
+  }
+]

@@ -12,3 +12,8 @@ firmware/back_WOL/
 
 .venv-flow/
 .plot_deps
+
+.pytest_cache/
+# Small frozen lab artifacts are shipped so the ESP32 demo runs after cloning.
+!models/experiments/esp32_lab_rf_v1/RandomForest.joblib
+!models/experiments/esp32_lab_rf_v2/RandomForest.joblib

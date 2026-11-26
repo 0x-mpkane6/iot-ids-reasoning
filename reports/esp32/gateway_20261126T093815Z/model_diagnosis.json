@@ -1,0 +1,89 @@
+{
+  "top_feature_importances": [
+    {
+      "feature": "Flow_Duration",
+      "importance": 0.4008775732697393
+    },
+    {
+      "feature": "Src_Port",
+      "importance": 0.2816405270744462
+    },
+    {
+      "feature": "Init_Bwd_Win_Byts",
+      "importance": 0.1894646760734277
+    },
+    {
+      "feature": "Dst_Port",
+      "importance": 0.10541471510790094
+    },
+    {
+      "feature": "Bwd_Header_Len",
+      "importance": 0.004713590209627857
+    },
+    {
+      "feature": "Protocol",
+      "importance": 0.0021695684249923284
+    },
+    {
+      "feature": "PSH_Flag_Cnt",
+      "importance": 0.0011642256611524378
+    },
+    {
+      "feature": "TotLen_Bwd_Pkts",
+      "importance": 0.0009112510672611275
+    },
+    {
+      "feature": "Subflow_Bwd_Byts",
+      "importance": 0.0008823635721617428
+    },
+    {
+      "feature": "Bwd_Pkts/s",
+      "importance": 0.0008175086265107936
+    }
+  ],
+  "root_splits": [
+    {
+      "feature": "Flow_Duration",
+      "threshold": 550.5,
+      "trees": 69
+    },
+    {
+      "feature": "Flow_Duration",
+      "threshold": 551.0,
+      "trees": 23
+    },
+    {
+      "feature": "Flow_Duration",
+      "threshold": 552.0,
+      "trees": 4
+    },
+    {
+      "feature": "Flow_Duration",
+      "threshold": 551.5,
+      "trees": 4
+    }
+  ],
+  "test_normal_duration": {
+    "count": 3860,
+    "minimum": 18.0,
+    "maximum": 550.0
+  },
+  "lab_normal_duration_us": [
+    11961.0,
+    12866.0,
+    16093.0,
+    12622.0,
+    17743.0,
+    15236.0,
+    13637.0,
+    25323.0,
+    14185.0,
+    12945.0,
+    13821.0,
+    14451.0
+  ],
+  "lab_normal_false_positives": 12,
+  "lab_normal_flows": 12,
+  "interpretation": "All tree roots split on Flow_Duration near 551. Normal test rows end at 550, while real HTTP connections take milliseconds. This supports severe distribution/extraction mismatch; it does not isolate the original dataset or extractor cause. Do not shorten real durations, change ports, relabel benign traffic, or tune the threshold just to obtain a successful-looking demo.",
+  "next_step": "Recover original PCAP/extractor contract, or train and evaluate a separately named lab model on independent sessions using a fixed extractor; preserve baseline."
+}

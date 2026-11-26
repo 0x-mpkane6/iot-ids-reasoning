@@ -1,0 +1,78 @@
+{
+  "source": "real_esp32_wifi",
+  "extractor": "lab-tcp-v1",
+  "baseline_equivalence": "unverified",
+  "model_sha256": "e7f31493831db123e8ae9e4c1f09b6ebc687c1bad5e81d7d5e01e47e7144d269",
+  "pcap_sha256": "282ac8ca4e87b1372f2b12522202714668c1ee1da6031e34ac0d2f2a120bbc05",
+  "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+  "firmware_sha256": "19eaf8ca907223aa291d1b1ebc7642a1c16a6a5eab4659175608ab5ae20e8555",
+  "gateway_sha256": "0cdbc49d7341469171d550436cfecc0eeba43599364ff87b6fb9c40877b13124",
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pyserial": "3.5"
+  },
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "features": 79,
+  "packets": 228,
+  "flows": 36,
+  "alerts": 36,
+  "threshold": 0.7,
+  "http_requests": 24,
+  "elapsed_seconds": 89.94569325447083,
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "start": 1795685899.9780207,
+      "end": 1795685911.19458
+    },
+    {
+      "scenario": "burst",
+      "start": 1795685915.202202,
+      "end": 1795685915.9686468
+    },
+    {
+      "scenario": "scan",
+      "start": 1795685919.9770632,
+      "end": 1795685924.7634997
+    }
+  ],
+  "by_scenario": {
+    "burst": {
+      "flows": 12,
+      "alerts": 12,
+      "prediction_counts": {
+        "DoS": 12
+      },
+      "alert_fraction": 1.0
+    },
+    "normal": {
+      "flows": 12,
+      "alerts": 12,
+      "prediction_counts": {
+        "DoS": 12
+      },
+      "alert_fraction": 1.0
+    },
+    "scan": {
+      "flows": 12,
+      "alerts": 12,
+      "prediction_counts": {
+        "DoS": 12
+      },
+      "alert_fraction": 1.0
+    }
+  },
+  "expected_http_requests": 24,
+  "http_delivery_complete": true,
+  "inference_ms_mean": 21.93150277777376,
+  "live_from_first_packet_ms_mean": 2092.071639166938,
+  "limitations": [
+    "lab-tcp-v1 formulas are explicit but not proven equivalent to the IoTID20 extractor.",
+    "Normal telemetry alerts are false positives; burst is a bounded load test, not proven DoS.",
+    "RF labels are predictions, not proof of Mirai/ARP spoofing or attack success.",
+    "PC is the collection endpoint and IDS gateway process; it is not forwarding third-party traffic.",
+    "No LLM, firewall mitigation, or baseline retraining is performed."
+  ]
+}

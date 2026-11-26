@@ -1,0 +1,290 @@
+[
+  {
+    "time": 1795722701.60509,
+    "line": "START healthcheck count=7"
+  },
+  {
+    "time": 1795722701.6136472,
+    "line": "SENT mode=healthcheck seq=0 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722701.7183232,
+    "line": "SENT mode=healthcheck seq=1 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722701.8225513,
+    "line": "SENT mode=healthcheck seq=2 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722701.9275737,
+    "line": "SENT mode=healthcheck seq=3 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722702.0312269,
+    "line": "SENT mode=healthcheck seq=4 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722702.1369345,
+    "line": "SENT mode=healthcheck seq=5 port=18104 connected=1 replied=0 duration_ms=5"
+  },
+  {
+    "time": 1795722702.2463596,
+    "line": "SENT mode=healthcheck seq=6 port=18104 connected=1 replied=0 duration_ms=7"
+  },
+  {
+    "time": 1795722702.246566,
+    "line": "DONE healthcheck"
+  },
+  {
+    "time": 1795722713.259742,
+    "line": "START normal count=7"
+  },
+  {
+    "time": 1795722713.2821522,
+    "line": "SENT mode=normal seq=0 port=18080 connected=1 replied=1 duration_ms=18"
+  },
+  {
+    "time": 1795722714.082446,
+    "line": "SENT mode=normal seq=1 port=18080 connected=1 replied=1 duration_ms=99"
+  },
+  {
+    "time": 1795722714.7973127,
+    "line": "SENT mode=normal seq=2 port=18080 connected=1 replied=1 duration_ms=15"
+  },
+  {
+    "time": 1795722715.51313,
+    "line": "SENT mode=normal seq=3 port=18080 connected=1 replied=1 duration_ms=14"
+  },
+  {
+    "time": 1795722716.2285254,
+    "line": "SENT mode=normal seq=4 port=18080 connected=1 replied=1 duration_ms=15"
+  },
+  {
+    "time": 1795722716.942238,
+    "line": "SENT mode=normal seq=5 port=18080 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795722717.6573863,
+    "line": "SENT mode=normal seq=6 port=18080 connected=1 replied=1 duration_ms=14"
+  },
+  {
+    "time": 1795722717.6575623,
+    "line": "DONE normal"
+  },
+  {
+    "time": 1795722728.6718812,
+    "line": "START openscan count=7"
+  },
+  {
+    "time": 1795722728.6807497,
+    "line": "SENT mode=openscan seq=0 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722728.7852845,
+    "line": "SENT mode=openscan seq=1 port=18101 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722728.8909662,
+    "line": "SENT mode=openscan seq=2 port=18102 connected=1 replied=0 duration_ms=6"
+  },
+  {
+    "time": 1795722728.995293,
+    "line": "SENT mode=openscan seq=3 port=18103 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722729.0991635,
+    "line": "SENT mode=openscan seq=4 port=18104 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722729.2038164,
+    "line": "SENT mode=openscan seq=5 port=18101 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722729.3096108,
+    "line": "SENT mode=openscan seq=6 port=18102 connected=1 replied=0 duration_ms=4"
+  },
+  {
+    "time": 1795722729.3097935,
+    "line": "DONE openscan"
+  },
+  {
+    "time": 1795722740.3197947,
+    "line": "START unavailable count=7"
+  },
+  {
+    "time": 1795722740.6764276,
+    "line": "SENT mode=unavailable seq=0 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722741.1285458,
+    "line": "SENT mode=unavailable seq=1 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722741.5804532,
+    "line": "SENT mode=unavailable seq=2 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722742.0325139,
+    "line": "SENT mode=unavailable seq=3 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722742.484364,
+    "line": "SENT mode=unavailable seq=4 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722742.9364827,
+    "line": "SENT mode=unavailable seq=5 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722743.3900146,
+    "line": "SENT mode=unavailable seq=6 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722743.3902066,
+    "line": "DONE unavailable"
+  },
+  {
+    "time": 1795722754.4053764,
+    "line": "START multiservice count=7"
+  },
+  {
+    "time": 1795722754.4225123,
+    "line": "SENT mode=multiservice seq=0 port=18104 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795722754.5165315,
+    "line": "SENT mode=multiservice seq=1 port=18101 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795722754.6145372,
+    "line": "SENT mode=multiservice seq=2 port=18102 connected=1 replied=1 duration_ms=17"
+  },
+  {
+    "time": 1795722754.7075117,
+    "line": "SENT mode=multiservice seq=3 port=18103 connected=1 replied=1 duration_ms=13"
+  },
+  {
+    "time": 1795722754.8275363,
+    "line": "SENT mode=multiservice seq=4 port=18104 connected=1 replied=1 duration_ms=39"
+  },
+  {
+    "time": 1795722754.925952,
+    "line": "SENT mode=multiservice seq=5 port=18101 connected=1 replied=1 duration_ms=17"
+  },
+  {
+    "time": 1795722755.021958,
+    "line": "SENT mode=multiservice seq=6 port=18102 connected=1 replied=1 duration_ms=14"
+  },
+  {
+    "time": 1795722755.0222826,
+    "line": "DONE multiservice"
+  },
+  {
+    "time": 1795722766.0336018,
+    "line": "START slow_scan count=7"
+  },
+  {
+    "time": 1795722766.3905332,
+    "line": "SENT mode=slow_scan seq=0 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722770.542595,
+    "line": "SENT mode=slow_scan seq=1 port=18089 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722774.69463,
+    "line": "SENT mode=slow_scan seq=2 port=18090 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722778.8468869,
+    "line": "SENT mode=slow_scan seq=3 port=18091 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722782.9991548,
+    "line": "SENT mode=slow_scan seq=4 port=18092 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722787.1513958,
+    "line": "SENT mode=slow_scan seq=5 port=18093 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722791.304884,
+    "line": "SENT mode=slow_scan seq=6 port=18094 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722791.3050642,
+    "line": "DONE slow_scan"
+  },
+  {
+    "time": 1795722802.3200543,
+    "line": "START burst count=7"
+  },
+  {
+    "time": 1795722802.381078,
+    "line": "SENT mode=burst seq=0 port=18080 connected=1 replied=1 duration_ms=57"
+  },
+  {
+    "time": 1795722802.4830256,
+    "line": "SENT mode=burst seq=1 port=18080 connected=1 replied=1 duration_ms=21"
+  },
+  {
+    "time": 1795722802.5840087,
+    "line": "SENT mode=burst seq=2 port=18080 connected=1 replied=1 duration_ms=21"
+  },
+  {
+    "time": 1795722802.6900268,
+    "line": "SENT mode=burst seq=3 port=18080 connected=1 replied=1 duration_ms=25"
+  },
+  {
+    "time": 1795722802.7970145,
+    "line": "SENT mode=burst seq=4 port=18080 connected=1 replied=1 duration_ms=26"
+  },
+  {
+    "time": 1795722802.8920395,
+    "line": "SENT mode=burst seq=5 port=18080 connected=1 replied=1 duration_ms=14"
+  },
+  {
+    "time": 1795722803.054122,
+    "line": "SENT mode=burst seq=6 port=18080 connected=1 replied=1 duration_ms=81"
+  },
+  {
+    "time": 1795722803.054257,
+    "line": "DONE burst"
+  },
+  {
+    "time": 1795722814.0761907,
+    "line": "START scan count=7"
+  },
+  {
+    "time": 1795722814.432983,
+    "line": "SENT mode=scan seq=0 port=18088 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722814.885045,
+    "line": "SENT mode=scan seq=1 port=18089 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722815.3371906,
+    "line": "SENT mode=scan seq=2 port=18090 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722815.7890568,
+    "line": "SENT mode=scan seq=3 port=18091 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722816.2428544,
+    "line": "SENT mode=scan seq=4 port=18092 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722816.6931012,
+    "line": "SENT mode=scan seq=5 port=18093 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722817.1460853,
+    "line": "SENT mode=scan seq=6 port=18094 connected=0 replied=0 duration_ms=352"
+  },
+  {
+    "time": 1795722817.1462343,
+    "line": "DONE scan"
+  }
+]

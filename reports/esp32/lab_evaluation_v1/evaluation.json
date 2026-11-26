@@ -1,0 +1,124 @@
+{
+  "model_sha256": "4ded42e35111ea90e1b1401804b0a06784ac419bbafdba1bb266819befa52cd9",
+  "threshold": 0.7,
+  "heldout_runs": [
+    {
+      "run": "lab_test_01",
+      "pcap_sha256": "ed02425a4bdcebc7cf40fc0503c1c6747fc4bc2c893a1e76c24b41dbeebddbff",
+      "features_sha256": "df2978334b8de80124b0e253846562f7c161ce59157217f3d6df7c837640f31d",
+      "predictions_sha256": "47133f10f9421d98519a17d0e4f23d65040a41d31416b048ad64559c7cc4d841",
+      "scenarios_sha256": "306d211cdb88d00ea372c0cc0a6594f2468645b2e6e2645f1ac94da29d91ff36",
+      "flows": 80
+    },
+    {
+      "run": "lab_test_02",
+      "pcap_sha256": "2bc7a132bf41c499a0e52dad00ae9560333368235795d26d8bc74a2287e0cd6b",
+      "features_sha256": "a5e8a3ab77fbe2a291f912022cc13d3d787bd96dbab509a21d6cc459befc0b49",
+      "predictions_sha256": "eb638ced0964b1d63e8f1d7490ac7a03f8788d09d6c9fec9cda6e54ee24d5e93",
+      "scenarios_sha256": "dbf5dc3e11ba6710fdaaff3be49233b950224f6c15d36d09e122a6df84027869",
+      "flows": 56
+    }
+  ],
+  "lab": {
+    "flows": 136,
+    "confusion_matrix_normal_scan": [
+      [
+        102,
+        0
+      ],
+      [
+        2,
+        32
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.9411764705882353,
+    "scan_f1": 0.9696969696969697,
+    "by_scenario": {
+      "normal": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 34,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 34,
+        "alerts": 32
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "lab_test_01",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 2.435401439666748
+      },
+      {
+        "run": "lab_test_02",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 2.608520746231079
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference."
+  },
+  "baseline": {
+    "flows": 136,
+    "confusion_matrix_normal_scan": [
+      [
+        0,
+        102
+      ],
+      [
+        0,
+        34
+      ]
+    ],
+    "false_positive_rate": 1.0,
+    "scan_precision": 0.25,
+    "scan_recall": 1.0,
+    "scan_f1": 0.4,
+    "by_scenario": {
+      "normal": {
+        "flows": 34,
+        "alerts": 34
+      },
+      "burst": {
+        "flows": 34,
+        "alerts": 34
+      },
+      "unavailable": {
+        "flows": 34,
+        "alerts": 34
+      },
+      "scan": {
+        "flows": 34,
+        "alerts": 34
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "lab_test_01",
+        "detected": true,
+        "first_alert_probe_number": 1,
+        "live_delay_s": null
+      },
+      {
+        "run": "lab_test_02",
+        "detected": true,
+        "first_alert_probe_number": 1,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference."
+  },
+  "baseline_comparison": "Binary alert/no alert comparison. Baseline attack categories are not counted as correct PortScan labels.",
+  "limitations": "Small controlled sessions on one ESP32 and PC. Burst and unavailable are benign by lab design. No generalization claim to unseen devices, attacks, benign multi-service activity, or real networks."
+}

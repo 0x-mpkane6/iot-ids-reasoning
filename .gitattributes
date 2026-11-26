@@ -1,2 +1,10 @@
 *.joblib binary
 *.pt binary
+
+# Preserve the exact bytes recorded in ESP32 model/capture SHA-256 manifests.
+scripts/demo/*.py -text
+firmware/esp32_gateway/esp32_gateway.ino -text
+reports/esp32/** -text whitespace=cr-at-eol
+models/experiments/** -text whitespace=cr-at-eol
+reports/esp32/**/*.md text eol=lf
+*.pcapng binary

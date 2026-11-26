@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "packets": 228,
+  "flows": 36,
+  "alerts": 36,
+  "checks": [
+    "pcap/model SHA256",
+    "every frame used exactly once",
+    "directional packet/payload/header totals",
+    "float32 vector SHA256",
+    "fresh RF probability/label reproduction",
+    "threshold and alert provenance"
+  ],
+  "limitation": "Does not establish IoTID20 extractor equivalence or detection accuracy."
+}

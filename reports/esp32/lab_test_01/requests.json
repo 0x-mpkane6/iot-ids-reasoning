@@ -1,0 +1,522 @@
+[
+  {
+    "received_at": 1795689148.7052016,
+    "peer": [
+      "192.168.4.1",
+      54901
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 0,
+      "uptime_ms": 339006,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.7513542,
+    "peer": [
+      "192.168.4.1",
+      54902
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 1,
+      "uptime_ms": 339057,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.7961018,
+    "peer": [
+      "192.168.4.1",
+      54903
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 2,
+      "uptime_ms": 339102,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.8395066,
+    "peer": [
+      "192.168.4.1",
+      54904
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 3,
+      "uptime_ms": 339146,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.8825817,
+    "peer": [
+      "192.168.4.1",
+      54905
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 4,
+      "uptime_ms": 339190,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.9280503,
+    "peer": [
+      "192.168.4.1",
+      54906
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 5,
+      "uptime_ms": 339235,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689148.9729664,
+    "peer": [
+      "192.168.4.1",
+      54907
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 6,
+      "uptime_ms": 339279,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.0171251,
+    "peer": [
+      "192.168.4.1",
+      54908
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 7,
+      "uptime_ms": 339324,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.0653212,
+    "peer": [
+      "192.168.4.1",
+      54909
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 8,
+      "uptime_ms": 339371,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.109506,
+    "peer": [
+      "192.168.4.1",
+      54910
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 9,
+      "uptime_ms": 339416,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.1562476,
+    "peer": [
+      "192.168.4.1",
+      54911
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 10,
+      "uptime_ms": 339463,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.2005508,
+    "peer": [
+      "192.168.4.1",
+      54912
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 11,
+      "uptime_ms": 339506,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.2446587,
+    "peer": [
+      "192.168.4.1",
+      54913
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 12,
+      "uptime_ms": 339552,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.2895367,
+    "peer": [
+      "192.168.4.1",
+      54914
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 13,
+      "uptime_ms": 339595,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.3350625,
+    "peer": [
+      "192.168.4.1",
+      54915
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 14,
+      "uptime_ms": 339642,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.377081,
+    "peer": [
+      "192.168.4.1",
+      54916
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 15,
+      "uptime_ms": 339684,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.422992,
+    "peer": [
+      "192.168.4.1",
+      54917
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 16,
+      "uptime_ms": 339728,
+      "free_heap": 231024
+    }
+  },
+  {
+    "received_at": 1795689149.4704745,
+    "peer": [
+      "192.168.4.1",
+      54918
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 17,
+      "uptime_ms": 339773,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.5169678,
+    "peer": [
+      "192.168.4.1",
+      54919
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 18,
+      "uptime_ms": 339822,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689149.564185,
+    "peer": [
+      "192.168.4.1",
+      54920
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 19,
+      "uptime_ms": 339867,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689165.2384076,
+    "peer": [
+      "192.168.4.1",
+      54941
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 0,
+      "uptime_ms": 355542,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689165.7566607,
+    "peer": [
+      "192.168.4.1",
+      54942
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 1,
+      "uptime_ms": 356058,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795689166.2713125,
+    "peer": [
+      "192.168.4.1",
+      54943
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 2,
+      "uptime_ms": 356577,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795689166.7853506,
+    "peer": [
+      "192.168.4.1",
+      54944
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 3,
+      "uptime_ms": 357091,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689167.3053975,
+    "peer": [
+      "192.168.4.1",
+      54945
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 4,
+      "uptime_ms": 357609,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689167.820093,
+    "peer": [
+      "192.168.4.1",
+      54946
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 5,
+      "uptime_ms": 358126,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689168.3324566,
+    "peer": [
+      "192.168.4.1",
+      54947
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 6,
+      "uptime_ms": 358639,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689168.9794395,
+    "peer": [
+      "192.168.4.1",
+      54948
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 7,
+      "uptime_ms": 359280,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689169.5383317,
+    "peer": [
+      "192.168.4.1",
+      54949
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 8,
+      "uptime_ms": 359843,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689170.175163,
+    "peer": [
+      "192.168.4.1",
+      54950
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 9,
+      "uptime_ms": 360480,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689170.691492,
+    "peer": [
+      "192.168.4.1",
+      54951
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 10,
+      "uptime_ms": 360997,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689171.2342231,
+    "peer": [
+      "192.168.4.1",
+      54952
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 11,
+      "uptime_ms": 361538,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689171.8088665,
+    "peer": [
+      "192.168.4.1",
+      54953
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 12,
+      "uptime_ms": 362114,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689172.342161,
+    "peer": [
+      "192.168.4.1",
+      54954
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 13,
+      "uptime_ms": 362648,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689172.8574433,
+    "peer": [
+      "192.168.4.1",
+      54955
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 14,
+      "uptime_ms": 363161,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689173.3960958,
+    "peer": [
+      "192.168.4.1",
+      54956
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 15,
+      "uptime_ms": 363701,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689173.9111998,
+    "peer": [
+      "192.168.4.1",
+      54957
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 16,
+      "uptime_ms": 364217,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689174.4261172,
+    "peer": [
+      "192.168.4.1",
+      54958
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 17,
+      "uptime_ms": 364731,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689174.9396508,
+    "peer": [
+      "192.168.4.1",
+      54959
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 18,
+      "uptime_ms": 365245,
+      "free_heap": 231236
+    }
+  },
+  {
+    "received_at": 1795689175.4540024,
+    "peer": [
+      "192.168.4.1",
+      54960
+    ],
+    "body": {
+      "device": "esp32",
+      "sequence": 19,
+      "uptime_ms": 365759,
+      "free_heap": 231236
+    }
+  }
+]

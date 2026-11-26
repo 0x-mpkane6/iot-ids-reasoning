@@ -1,0 +1,114 @@
+[
+  {
+    "received_at": 1795685747.830644,
+    "peer": [
+      "192.168.4.1",
+      50721
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "normal",
+      "sequence": 0,
+      "uptime_ms": 62179,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685748.844616,
+    "peer": [
+      "192.168.4.1",
+      50722
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "normal",
+      "sequence": 1,
+      "uptime_ms": 63192,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685749.8732274,
+    "peer": [
+      "192.168.4.1",
+      50723
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "normal",
+      "sequence": 2,
+      "uptime_ms": 64217,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685750.8986511,
+    "peer": [
+      "192.168.4.1",
+      50724
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "normal",
+      "sequence": 3,
+      "uptime_ms": 65247,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685754.92814,
+    "peer": [
+      "192.168.4.1",
+      50725
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "burst",
+      "sequence": 0,
+      "uptime_ms": 69272,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685755.0014853,
+    "peer": [
+      "192.168.4.1",
+      50726
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "burst",
+      "sequence": 1,
+      "uptime_ms": 69350,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685755.0653925,
+    "peer": [
+      "192.168.4.1",
+      50727
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "burst",
+      "sequence": 2,
+      "uptime_ms": 69412,
+      "free_heap": 231232
+    }
+  },
+  {
+    "received_at": 1795685755.1318784,
+    "peer": [
+      "192.168.4.1",
+      50728
+    ],
+    "body": {
+      "device": "esp32",
+      "scenario": "burst",
+      "sequence": 3,
+      "uptime_ms": 69477,
+      "free_heap": 231232
+    }
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "model_sha256": "e21b526fe13b40d8510705146a28d30c0b6da843d4e73bd2ebe18aa934121d64",
+  "threshold": 0.7,
+  "heldout_runs": [
+    {
+      "run": "v2_test_01",
+      "pcap_sha256": "b4e879cdce85c2f0f7a8819dd220ab363723d85716716123a4bee8315c7c46ac",
+      "features_sha256": "f8c159725cafc1cb1403803148088d904a99994fa1c501fc46026da6c3a1a200",
+      "predictions_sha256": "a208464c430667fde76fea5d06e9da853f4228fb7ffc47f1c76412b431a49a5c",
+      "scenarios_sha256": "c80430ef401963306b291a25a8521c18cf3bfae932ec59aa2d6865eb8e41bd13",
+      "flows": 64
+    },
+    {
+      "run": "v2_test_02",
+      "pcap_sha256": "5f622a03fd22f81af3206fdd0b0b1b87c4bd9d04021af3a41236414f52457d22",
+      "features_sha256": "21bdb56bf3e8e31b4b21eecf3b0e6ce980bb8aa23a5685a98824fc2d61c757b9",
+      "predictions_sha256": "35615e17b57fbb653d35163ec9c106f17c59d50216ebc1085b850f8f7236d0a3",
+      "scenarios_sha256": "b619a77e58d1cd335b0e05d2bbf4b0485a1be6dfd42e7a311fd6b298dd96aed2",
+      "flows": 80
+    }
+  ],
+  "v2": {
+    "flows": 144,
+    "confusion_matrix_normal_scan": [
+      [
+        90,
+        0
+      ],
+      [
+        6,
+        48
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.8888888888888888,
+    "scan_f1": 0.9411764705882353,
+    "by_scenario": {
+      "normal": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "multiservice": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "healthcheck": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 18,
+        "alerts": 16
+      },
+      "openscan": {
+        "flows": 18,
+        "alerts": 16
+      },
+      "slow_scan": {
+        "flows": 18,
+        "alerts": 16
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "v2_test_01",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 0.9395873546600342
+      },
+      {
+        "run": "v2_test_01",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 2.5924086570739746
+      },
+      {
+        "run": "v2_test_01",
+        "scenario": "slow_scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 6.075773000717163
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 0.9885451793670654
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 2.612348794937134
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "slow_scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": 6.731311798095703
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference.",
+    "argmax_confusion_matrix_normal_scan": [
+      [
+        88,
+        2
+      ],
+      [
+        2,
+        52
+      ]
+    ]
+  },
+  "v1": {
+    "flows": 144,
+    "confusion_matrix_normal_scan": [
+      [
+        84,
+        6
+      ],
+      [
+        32,
+        22
+      ]
+    ],
+    "false_positive_rate": 0.06666666666666667,
+    "scan_precision": 0.7857142857142857,
+    "scan_recall": 0.4074074074074074,
+    "scan_f1": 0.5365853658536586,
+    "by_scenario": {
+      "normal": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "multiservice": {
+        "flows": 18,
+        "alerts": 6
+      },
+      "healthcheck": {
+        "flows": 18,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 18,
+        "alerts": 16
+      },
+      "openscan": {
+        "flows": 18,
+        "alerts": 6
+      },
+      "slow_scan": {
+        "flows": 18,
+        "alerts": 0
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "v2_test_01",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_test_01",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_test_01",
+        "scenario": "slow_scan",
+        "detected": false,
+        "first_alert_probe_number": null,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_test_02",
+        "scenario": "slow_scan",
+        "detected": false,
+        "first_alert_probe_number": null,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference.",
+    "argmax_confusion_matrix_normal_scan": [
+      [
+        82,
+        8
+      ],
+      [
+        12,
+        42
+      ]
+    ]
+  },
+  "comparison": "Both models scored on identical held-out captures; latency is measured only for live v2.",
+  "limitations": "Single ESP32/PC in one lab. Scenario phases separated by 11s to clear context. No concurrent mixed workload, malware, DoS, MITM or scans slower than tested intervals. Early probes are included as misses."
+}

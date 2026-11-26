@@ -1,0 +1,293 @@
+{
+  "created_utc": "2026-11-26T19:55:03.386564+00:00",
+  "contract": {
+    "version": "lab-tcp-context-v2",
+    "features": [
+      "Tot_Fwd_Pkts",
+      "Tot_Bwd_Pkts",
+      "SYN_Flag_Cnt",
+      "ACK_Flag_Cnt",
+      "Fwd_Act_Data_Pkts",
+      "Long_Connections",
+      "Long_Unanswered_Ports",
+      "Long_Answered_Ports",
+      "Current_SynAck",
+      "Current_Handshake"
+    ],
+    "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+    "context_sha256": "fe4cbc5343e5da42a5a58e463d2a0da15fb7822e1a24cdaa081315ec0024b1fd",
+    "legacy_context_sha256": "44b1bfee57473e425db82b08783bb6b00fe1616f305812eeeaee625465514f27",
+    "lifecycle_sha256": "eca91fc4d71e58be6a14b5d9a2f6779f23761893f30d8b0f00cfbe326d326cda",
+    "close_grace_ms": 250
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 5,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "trainer_sha256": "e053a7ca315490bfd3a8a0f429576ae547b2036d8693163f550ca5c399df5b3c",
+  "label_policy": {
+    "normal": "Normal",
+    "burst": "Normal",
+    "unavailable": "Normal",
+    "multiservice": "Normal",
+    "healthcheck": "Normal",
+    "scan": "PortScan",
+    "openscan": "PortScan",
+    "slow_scan": "PortScan"
+  },
+  "train": [
+    {
+      "run": "v2_train_02",
+      "pcap_sha256": "ce4395f133eacfcc98236dfbad2df805925fb8c138c5ba914cda0f3e8e3e209f",
+      "features_sha256": "034d1b46fbb5f263d1ecf37862940164df0ff460c4e9d6683d21bc28a66ef71f",
+      "predictions_sha256": "41737b322e70117218f0c6774e6d582d22fe875fc77f29b7cabdc15cd76a4a8b",
+      "scenarios_sha256": "3b6968b89dde293c0bd9f5d2d40ed3c52e7914e313620f8f0a92d757717e10e9",
+      "flows": 36
+    },
+    {
+      "run": "v2_train_03",
+      "pcap_sha256": "ce9107a00a979f329bb12ac8026fb88422074a5518b589046e7ed013fdf60c79",
+      "features_sha256": "d2b4e40a20abc9f857376054bf5ba669086400666e272b20e6057fa5d1835262",
+      "predictions_sha256": "6a7b84da4afb91e54508a0dc8c4da295b7d8add40cfabf1bfdcad3c46366f212",
+      "scenarios_sha256": "5e10b3885c90af05a4a5b0ca5d3209fe6d0518143a81f9f1971de677078c0938",
+      "flows": 48
+    }
+  ],
+  "validation": [
+    {
+      "run": "v2_validation_01",
+      "pcap_sha256": "55d1653deca8ffefaaea387ae95630f6cb4e4c50b1ab4d07f840c07aac58080e",
+      "features_sha256": "b2a6ddc5c4d83aff2c3d5788e9bc6fb44fd425bf2bc5d6180495ae6747e6e49e",
+      "predictions_sha256": "209a8d9f817f46ddb3f21c2d09d4d0af8a2bf58fa9abe1159ce21b1543233415",
+      "scenarios_sha256": "3be8589a04b5334cf91d8528e2b99d23491f63005f58dd19ad9db1e134e80a2c",
+      "flows": 56
+    }
+  ],
+  "threshold": 0.7,
+  "training_metrics": {
+    "flows": 84,
+    "confusion_matrix_normal_scan": [
+      [
+        48,
+        0
+      ],
+      [
+        6,
+        30
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.8333333333333334,
+    "scan_f1": 0.9090909090909091,
+    "by_scenario": {
+      "normal": {
+        "flows": 6,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 6,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "multiservice": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "healthcheck": {
+        "flows": 12,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 12,
+        "alerts": 10
+      },
+      "openscan": {
+        "flows": 12,
+        "alerts": 10
+      },
+      "slow_scan": {
+        "flows": 12,
+        "alerts": 10
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "v2_train_02",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_train_02",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_train_02",
+        "scenario": "slow_scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_train_03",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_train_03",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_train_03",
+        "scenario": "slow_scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference.",
+    "argmax_confusion_matrix_normal_scan": [
+      [
+        46,
+        2
+      ],
+      [
+        2,
+        34
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "flows": 56,
+    "confusion_matrix_normal_scan": [
+      [
+        35,
+        0
+      ],
+      [
+        3,
+        18
+      ]
+    ],
+    "false_positive_rate": 0.0,
+    "scan_precision": 1.0,
+    "scan_recall": 0.8571428571428571,
+    "scan_f1": 0.9230769230769231,
+    "by_scenario": {
+      "normal": {
+        "flows": 7,
+        "alerts": 0
+      },
+      "burst": {
+        "flows": 7,
+        "alerts": 0
+      },
+      "unavailable": {
+        "flows": 7,
+        "alerts": 0
+      },
+      "multiservice": {
+        "flows": 7,
+        "alerts": 0
+      },
+      "healthcheck": {
+        "flows": 7,
+        "alerts": 0
+      },
+      "scan": {
+        "flows": 7,
+        "alerts": 6
+      },
+      "openscan": {
+        "flows": 7,
+        "alerts": 6
+      },
+      "slow_scan": {
+        "flows": 7,
+        "alerts": 6
+      }
+    },
+    "scan_episodes": [
+      {
+        "run": "v2_validation_01",
+        "scenario": "openscan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_validation_01",
+        "scenario": "scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      },
+      {
+        "run": "v2_validation_01",
+        "scenario": "slow_scan",
+        "detected": true,
+        "first_alert_probe_number": 2,
+        "live_delay_s": null
+      }
+    ],
+    "note": "Per-flow metrics include early probes before enough temporal evidence; no warmup rows excluded. Episode delay includes existing gateway idle timeout and inference.",
+    "argmax_confusion_matrix_normal_scan": [
+      [
+        34,
+        1
+      ],
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "feature_importances": {
+    "Tot_Fwd_Pkts": 0.06258253121765918,
+    "Tot_Bwd_Pkts": 0.053484287914554354,
+    "SYN_Flag_Cnt": 0.0015898333385030814,
+    "ACK_Flag_Cnt": 0.059345465495657376,
+    "Fwd_Act_Data_Pkts": 0.058004576193387045,
+    "Long_Connections": 0.11392220178757138,
+    "Long_Unanswered_Ports": 0.4436561626196134,
+    "Long_Answered_Ports": 0.20259650142380914,
+    "Current_SynAck": 0.002252312700371058,
+    "Current_Handshake": 0.0025661273088740523
+  },
+  "model_sha256": "e21b526fe13b40d8510705146a28d30c0b6da843d4e73bd2ebe18aa934121d64"
+}

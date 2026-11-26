@@ -1,0 +1,15 @@
+{
+  "purpose": "Improve real ESP32 lab alert quality without modifying the IoTID20 baseline",
+  "split_unit": "independent capture session; never random rows",
+  "train": ["lab_train_01", "lab_train_02"],
+  "validation": ["lab_validation_01"],
+  "holdout_after_model_freeze": ["lab_test_01", "lab_test_02"],
+  "labels": {"normal": "Normal", "burst": "Normal", "unavailable": "Normal", "scan": "PortScan"},
+  "model": {"type": "RandomForestClassifier", "n_estimators": 200, "max_depth": 4, "min_samples_leaf": 3, "max_features": null, "class_weight": "balanced", "random_state": 42},
+  "alert_threshold": 0.7,
+  "selection": "Fixed model and threshold before validation/holdout; report every early scan miss",
+  "features": ["Tot_Fwd_Pkts", "Tot_Bwd_Pkts", "SYN_Flag_Cnt", "RST_Flag_Cnt", "ACK_Flag_Cnt", "Recent_Connections", "Recent_Dst_Ports", "Recent_Same_Port_Connections"],
+  "context_window_seconds": 3,
+  "controls": ["benign burst at one service", "repeated failed connections to one service", "varied scenario order, delays, counts and destination-port offsets between sessions"],
+  "scope_limit": "One ESP32 and PC, controlled multi-port probing only; no DoS/Mirai/MITM or production generalization claim"
+}

@@ -1,0 +1,66 @@
+{
+  "source": "real_esp32_wifi",
+  "extractor": "lab-tcp-v1",
+  "baseline_equivalence": "unverified",
+  "model_sha256": "e7f31493831db123e8ae9e4c1f09b6ebc687c1bad5e81d7d5e01e47e7144d269",
+  "pcap_sha256": "a10e8b1bd594bac8ccd638b730142ff5b892d380d3ead20f99f3ac5f804e19cd",
+  "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+  "firmware_sha256": "19eaf8ca907223aa291d1b1ebc7642a1c16a6a5eab4659175608ab5ae20e8555",
+  "features": 79,
+  "packets": 76,
+  "flows": 12,
+  "alerts": 12,
+  "threshold": 0.7,
+  "http_requests": 8,
+  "elapsed_seconds": 45.86200666427612,
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "start": 1795685747.8189394,
+      "end": 1795685750.9134774
+    },
+    {
+      "scenario": "burst",
+      "start": 1795685754.9140432,
+      "end": 1795685755.1464093
+    },
+    {
+      "scenario": "scan",
+      "start": 1795685759.157296,
+      "end": 1795685760.7279406
+    }
+  ],
+  "by_scenario": {
+    "scan": {
+      "flows": 4,
+      "alerts": 4,
+      "prediction_counts": {
+        "DoS": 4
+      },
+      "alert_fraction": 1.0
+    },
+    "burst": {
+      "flows": 4,
+      "alerts": 4,
+      "prediction_counts": {
+        "DoS": 4
+      },
+      "alert_fraction": 1.0
+    },
+    "normal": {
+      "flows": 4,
+      "alerts": 4,
+      "prediction_counts": {
+        "DoS": 4
+      },
+      "alert_fraction": 1.0
+    }
+  },
+  "limitations": [
+    "lab-tcp-v1 formulas are explicit but not proven equivalent to the IoTID20 extractor.",
+    "Normal telemetry alerts are false positives; burst is a bounded load test, not proven DoS.",
+    "RF labels are predictions, not proof of Mirai/ARP spoofing or attack success.",
+    "PC is the collection endpoint and IDS gateway process; it is not forwarding third-party traffic.",
+    "No LLM, firewall mitigation, or baseline retraining is performed."
+  ]
+}

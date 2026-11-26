@@ -1,0 +1,157 @@
+{
+  "source": "real_esp32_wifi",
+  "extractor": "lab-tcp-v1",
+  "baseline_equivalence": "unverified",
+  "model_sha256": "4ded42e35111ea90e1b1401804b0a06784ac419bbafdba1bb266819befa52cd9",
+  "pcap_sha256": "55d1653deca8ffefaaea387ae95630f6cb4e4c50b1ab4d07f840c07aac58080e",
+  "model_path": "models\\experiments\\esp32_lab_rf_v1\\RandomForest.joblib",
+  "model_name": "ESP32 Lab RF v1 (Normal / PortScan)",
+  "model_contract": "matched_lab_training",
+  "context_sha256": "fe4cbc5343e5da42a5a58e463d2a0da15fb7822e1a24cdaa081315ec0024b1fd",
+  "context_version": "lab-tcp-context-v2",
+  "legacy_context_sha256": "44b1bfee57473e425db82b08783bb6b00fe1616f305812eeeaee625465514f27",
+  "close_grace_ms": 250,
+  "flow_lifecycle": "receipt_clock_drain_v1",
+  "lifecycle_sha256": "eca91fc4d71e58be6a14b5d9a2f6779f23761893f30d8b0f00cfbe326d326cda",
+  "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+  "firmware_sha256": "c17828f6eb6a14e1a89b94c90f58bdc157d8526ea2161f763eacf86906c610ec",
+  "gateway_sha256": "a57c27e34331f749453889809e7aeec3ba8ebf842309ef96291dd3deb08f2c63",
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pyserial": "3.5"
+  },
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "features": 8,
+  "measured_features": 87,
+  "packets": 308,
+  "flows": 56,
+  "alerts": 12,
+  "threshold": 0.7,
+  "http_requests": 21,
+  "elapsed_seconds": 185.29777932167053,
+  "scenarios": [
+    {
+      "scenario": "healthcheck",
+      "start": 1795722701.5957325,
+      "end": 1795722702.2465765
+    },
+    {
+      "scenario": "normal",
+      "start": 1795722713.2524412,
+      "end": 1795722717.6575778
+    },
+    {
+      "scenario": "openscan",
+      "start": 1795722728.6649134,
+      "end": 1795722729.309803
+    },
+    {
+      "scenario": "unavailable",
+      "start": 1795722740.3102107,
+      "end": 1795722743.3902135
+    },
+    {
+      "scenario": "multiservice",
+      "start": 1795722754.3961182,
+      "end": 1795722755.0223029
+    },
+    {
+      "scenario": "slow_scan",
+      "start": 1795722766.0263944,
+      "end": 1795722791.305072
+    },
+    {
+      "scenario": "burst",
+      "start": 1795722802.3133988,
+      "end": 1795722803.054264
+    },
+    {
+      "scenario": "scan",
+      "start": 1795722814.069465,
+      "end": 1795722817.1462464
+    }
+  ],
+  "by_scenario": {
+    "burst": {
+      "flows": 7,
+      "alerts": 0,
+      "prediction_counts": {
+        "Normal": 7
+      },
+      "alert_fraction": 0.0
+    },
+    "normal": {
+      "flows": 7,
+      "alerts": 0,
+      "prediction_counts": {
+        "Normal": 7
+      },
+      "alert_fraction": 0.0
+    },
+    "scan": {
+      "flows": 7,
+      "alerts": 6,
+      "prediction_counts": {
+        "PortScan": 7
+      },
+      "alert_fraction": 0.8571428571428571
+    },
+    "unavailable": {
+      "flows": 7,
+      "alerts": 0,
+      "prediction_counts": {
+        "Normal": 6,
+        "PortScan": 1
+      },
+      "alert_fraction": 0.0
+    },
+    "openscan": {
+      "flows": 7,
+      "alerts": 3,
+      "prediction_counts": {
+        "Normal": 4,
+        "PortScan": 3
+      },
+      "alert_fraction": 0.42857142857142855
+    },
+    "multiservice": {
+      "flows": 7,
+      "alerts": 3,
+      "prediction_counts": {
+        "Normal": 4,
+        "PortScan": 3
+      },
+      "alert_fraction": 0.42857142857142855
+    },
+    "slow_scan": {
+      "flows": 7,
+      "alerts": 0,
+      "prediction_counts": {
+        "PortScan": 7
+      },
+      "alert_fraction": 0.0
+    },
+    "healthcheck": {
+      "flows": 7,
+      "alerts": 0,
+      "prediction_counts": {
+        "Normal": 7
+      },
+      "alert_fraction": 0.0
+    }
+  },
+  "expected_http_requests": 21,
+  "http_delivery_complete": true,
+  "inference_ms_mean": 25.801757142614537,
+  "live_from_first_packet_ms_mean": 1329.3547332286835,
+  "limitations": [
+    "lab-tcp-v1 formulas are explicit but not proven equivalent to the IoTID20 extractor.",
+    "Normal telemetry alerts are false positives; burst is a bounded load test, not proven DoS.",
+    "RF labels are predictions, not proof of Mirai/ARP spoofing or attack success.",
+    "PC is the collection endpoint and IDS gateway process; it is not forwarding third-party traffic.",
+    "No LLM, firewall mitigation, or baseline retraining is performed.",
+    "The separate lab model, if selected, recognizes Normal versus PortScan only; burst and unavailable are benign lab controls."
+  ]
+}

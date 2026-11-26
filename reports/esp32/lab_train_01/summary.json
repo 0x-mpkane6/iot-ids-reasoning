@@ -1,0 +1,97 @@
+{
+  "source": "real_esp32_wifi",
+  "extractor": "lab-tcp-v1",
+  "baseline_equivalence": "unverified",
+  "model_sha256": "e7f31493831db123e8ae9e4c1f09b6ebc687c1bad5e81d7d5e01e47e7144d269",
+  "pcap_sha256": "1f574e83ea319c1b4933ed58972d4c1c7a2c79f5158ae8ddba5f10275903f873",
+  "model_path": "models\\RandomForest\\RandomForest.joblib",
+  "model_name": "IoTID20 baseline RF",
+  "model_contract": "unverified_IoTID20",
+  "context_sha256": "44b1bfee57473e425db82b08783bb6b00fe1616f305812eeeaee625465514f27",
+  "extractor_sha256": "84f89fa0fadaf920178382dfaa3a47e777e182611bd1aa246b72153b3903c7b4",
+  "firmware_sha256": "5ed77ed575531c0ae3c82efaa0182395bb5dd4da5bd3b2abeddb731c977946bb",
+  "gateway_sha256": "0a5a8f08ed2efde210bcc3b900be1b2dadbbfa2c476fc0ffb560ac58d1ecd355",
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pyserial": "3.5"
+  },
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "features": 79,
+  "measured_features": 82,
+  "packets": 320,
+  "flows": 64,
+  "alerts": 64,
+  "threshold": 0.7,
+  "http_requests": 32,
+  "elapsed_seconds": 61.033387184143066,
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "start": 1795688870.3062866,
+      "end": 1795688875.1136796
+    },
+    {
+      "scenario": "unavailable",
+      "start": 1795688879.1255105,
+      "end": 1795688885.673244
+    },
+    {
+      "scenario": "burst",
+      "start": 1795688889.6771035,
+      "end": 1795688890.7071784
+    },
+    {
+      "scenario": "scan",
+      "start": 1795688894.7095647,
+      "end": 1795688901.2545803
+    }
+  ],
+  "by_scenario": {
+    "burst": {
+      "flows": 16,
+      "alerts": 16,
+      "prediction_counts": {
+        "DoS": 16
+      },
+      "alert_fraction": 1.0
+    },
+    "normal": {
+      "flows": 16,
+      "alerts": 16,
+      "prediction_counts": {
+        "DoS": 16
+      },
+      "alert_fraction": 1.0
+    },
+    "scan": {
+      "flows": 16,
+      "alerts": 16,
+      "prediction_counts": {
+        "DoS": 16
+      },
+      "alert_fraction": 1.0
+    },
+    "unavailable": {
+      "flows": 16,
+      "alerts": 16,
+      "prediction_counts": {
+        "DoS": 16
+      },
+      "alert_fraction": 1.0
+    }
+  },
+  "expected_http_requests": 32,
+  "http_delivery_complete": true,
+  "inference_ms_mean": 24.07679843750543,
+  "live_from_first_packet_ms_mean": 2091.3009978830814,
+  "limitations": [
+    "lab-tcp-v1 formulas are explicit but not proven equivalent to the IoTID20 extractor.",
+    "Normal telemetry alerts are false positives; burst is a bounded load test, not proven DoS.",
+    "RF labels are predictions, not proof of Mirai/ARP spoofing or attack success.",
+    "PC is the collection endpoint and IDS gateway process; it is not forwarding third-party traffic.",
+    "No LLM, firewall mitigation, or baseline retraining is performed.",
+    "The separate lab model, if selected, recognizes Normal versus PortScan only; burst and unavailable are benign lab controls."
+  ]
+}
