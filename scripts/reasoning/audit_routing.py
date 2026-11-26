@@ -362,8 +362,9 @@ def main() -> None:
         f"{tc['rf_errors_routed']:,}/{tc['rf_errors_in_original_alerts']:,} lỗi "
         f"({percent(tc['error_capture_pct'])}).",
         f"Nếu chọn ngẫu nhiên {tc['calls']:,} alert từ {tst['tau_sweep'][1]['calls']:,} "
-        f"alert cũ, kỳ vọng chỉ chứa khoảng {random_expected:.1f} lỗi RF; đây là "
-        "kỳ vọng toán học, chưa phải một lượt chạy đối chứng ngẫu nhiên.",
+        f"alert cũ, kỳ vọng chứa khoảng {random_expected:.1f} lỗi RF. "
+        "[Đối chứng ngẫu nhiên cùng ngân sách](routing_controls.md) đã chạy "
+        "2.000 lượt và liệt kê cả các lỗi RF bị bỏ qua.",
         "",
         "| Lớp thật trên test | Alert cũ | Alert mới | % giữ lại | Lỗi RF trong "
         "alert cũ | Lỗi RF được gửi |",

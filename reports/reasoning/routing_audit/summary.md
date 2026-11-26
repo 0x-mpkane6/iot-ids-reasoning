@@ -58,7 +58,7 @@ mức chi phí và lỗi bị bỏ qua có thể chấp nhận.
 | 20% | 1 | 4,889 | 679/691 | 4,990 | 626/640 |
 
 **θ đã chọn:** validation 4,117 lời gọi (9.72%), giữ 671/691 lỗi RF (97.11%); test 4,202 lời gọi (9.92%), giữ 616/640 lỗi (96.25%).
-Nếu chọn ngẫu nhiên 4,202 alert từ 42,357 alert cũ, kỳ vọng chỉ chứa khoảng 63.5 lỗi RF; đây là kỳ vọng toán học, chưa phải một lượt chạy đối chứng ngẫu nhiên.
+Nếu chọn ngẫu nhiên 4,202 alert từ 42,357 alert cũ, kỳ vọng chứa khoảng 63.5 lỗi RF. [Đối chứng ngẫu nhiên cùng ngân sách](routing_controls.md) đã chạy 2.000 lượt và liệt kê cả các lỗi RF bị bỏ qua.
 
 | Lớp thật trên test | Alert cũ | Alert mới | % giữ lại | Lỗi RF trong alert cũ | Lỗi RF được gửi |
 |---|---:|---:|---:|---:|---:|
