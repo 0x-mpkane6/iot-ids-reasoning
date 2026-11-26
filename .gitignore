@@ -11,3 +11,4 @@ models/**/*.pt
 firmware/back_WOL/
 
 .venv-flow/
+.plot_deps
