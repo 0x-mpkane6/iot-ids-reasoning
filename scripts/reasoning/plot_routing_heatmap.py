@@ -7,6 +7,11 @@ This does not call an LLM or use test labels for threshold selection.
 from __future__ import annotations
 
 import csv
+import os
+from pathlib import Path
+import tempfile
+
+os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "iot-ids-matplotlib"))
 
 import matplotlib
 
@@ -14,9 +19,11 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
+import seaborn as sns
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
-from audit_routing import CALL_BUDGET, OUT, TAU, choose_theta, read_predictions
+from audit_routing import CALL_BUDGET, OUT, ROOT, TAU, choose_theta, read_predictions
 
 
 TAUS = (0.70, 0.80, 0.90, 0.95, 0.99, 1.00)
@@ -54,36 +61,38 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(records)
 
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.7), constrained_layout=True)
+    sns.set_theme(style="white", context="paper", font="DejaVu Sans")
+    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.5))
+    fig.subplots_adjust(left=0.075, right=0.97, bottom=0.17, top=0.88, wspace=0.23)
     panels = (
-        (axes[0], calls, "LLM calls / original alerts (%)", "Blues", 0, 15),
-        (axes[1], errors, "RF errors routed / all RF errors (%)", "Greens", 0, 100),
+        (axes[0], calls, "LLM calls / original alerts (%)",
+         ["#f4f7f8", "#d7e8ea", "#91bdc1", "#438592", "#205568"], 12),
+        (axes[1], errors, "RF errors routed / all RF errors (%)",
+         ["#f5f8f3", "#dcebd5", "#97c69b", "#438f74", "#185d4e"], 100),
     )
-    for ax, matrix, title, color, lower, upper in panels:
-        image = ax.imshow(matrix, cmap=color, vmin=lower, vmax=upper, aspect="auto")
-        ax.set_title(title, fontsize=12, weight="bold")
-        ax.set_xlabel("theta: RF confidence cutoff")
-        ax.set_ylabel("tau_alert: anomaly cutoff")
-        ax.set_xticks(range(len(thetas)), [f"{value:.3g}" for value in thetas])
-        ax.set_yticks(range(len(TAUS)), [f"{value:.2f}" for value in TAUS])
-        for i in range(len(TAUS)):
-            for j in range(len(thetas)):
-                value = matrix[i, j]
-                label = f"{value:.1f}"
-                text_color = "white" if value > (lower + upper) / 2 else "black"
-                ax.text(j, i, label, ha="center", va="center", fontsize=8,
-                        color=text_color, weight="semibold")
+    for ax, matrix, title, colors, upper in panels:
+        cmap = LinearSegmentedColormap.from_list("threshold_map", colors)
+        sns.heatmap(matrix, ax=ax, cmap=cmap, vmin=0, vmax=upper,
+                    annot=True, fmt=".1f", linewidths=0.8, linecolor="white",
+                    xticklabels=[f"{value:.3g}" for value in thetas],
+                    yticklabels=[f"{value:.2f}" for value in TAUS],
+                    cbar_kws={"shrink": 0.82, "pad": 0.02, "label": "Percent"},
+                    annot_kws={"fontsize": 10, "fontweight": "medium"})
+        ax.set_title(title, fontsize=12, weight="semibold", pad=13)
+        ax.set_xlabel("θ · RF confidence cutoff", labelpad=9)
+        ax.set_ylabel("τ · anomaly cutoff", labelpad=9)
+        ax.tick_params(axis="both", length=0, labelsize=10)
+        ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+        for label, value in zip(ax.texts, matrix.flat):
+            label.set_color("white" if value > 0.55 * upper else "#263b46")
         chosen_i = TAUS.index(TAU)
         chosen_j = thetas.index(selected_theta)
-        ax.add_patch(Rectangle((chosen_j - 0.5, chosen_i - 0.5), 1, 1,
-                               fill=False, edgecolor="#D33A2C", linewidth=2.5))
-        fig.colorbar(image, ax=ax, shrink=0.85)
-    fig.suptitle("RF-to-LLM threshold sweep | IoTID20 validation only\n"
-                 f"Red boxes: tau={TAU:.2f}, theta={selected_theta:.3g} "
-                 f"({CALL_BUDGET:.0%} call budget)",
-                 fontsize=16, weight="bold")
-    png_path = OUT / "heatmap_validation.png"
-    fig.savefig(png_path, dpi=180, bbox_inches="tight")
+        ax.add_patch(Rectangle((chosen_j, chosen_i), 1, 1,
+                               fill=False, edgecolor="#c95443", linewidth=3))
+    figure_dir = ROOT / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    png_path = figure_dir / "rq4-validation-threshold-heatmap.png"
+    fig.savefig(png_path, dpi=300, facecolor="white")
     plt.close(fig)
     selected = next(row for row in records if row["tau_alert"] == TAU
                     and row["theta_max_rf_probability"] == selected_theta)

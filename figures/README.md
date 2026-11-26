@@ -9,3 +9,5 @@ python scripts/figure/confusion_matrices.py
 ```
 
 Cần `seaborn`, `matplotlib`, `pandas` và `numpy`. Script đối chiếu nhãn, số mẫu, độ chính xác và checksum tập test giữa các mô hình trước khi vẽ. Hình được lưu ở 300 dpi.
+
+`rq4-validation-threshold-heatmap.png` là heatmap quét ngưỡng trên **validation** cho RQ4. Hai panel lần lượt biểu diễn tỷ lệ lời gọi so với alert ban đầu và tỷ lệ toàn bộ lỗi RF được chuyển tiếp; khung màu cam đánh dấu $\tau=0.70$, $\theta=0.99$. Tạo lại bằng `python scripts/reasoning/plot_routing_heatmap.py`. Số liệu mỗi ô nằm ở `reports/reasoning/routing_audit/heatmap_validation_grid.csv`.
