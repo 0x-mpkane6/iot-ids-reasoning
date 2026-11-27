@@ -1,4 +1,4 @@
-"""Plot one compact landscape 2x3 figure from saved test confusion matrices."""
+"""Plot one portrait 3x2 figure from saved test confusion matrices."""
 import argparse
 import json
 import os
@@ -17,9 +17,9 @@ import seaborn as sns
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = {
-    "DecisionTree": "Decision Tree (DT)",
-    "RandomForest": "Random Forest (RF)",
-    "KNN": "K-Nearest Neighbors (KNN)",
+    "DecisionTree": "DT",
+    "RandomForest": "RF",
+    "KNN": "KNN",
     "CNN": "CNN",
     "LSTM": "LSTM",
     "CNN_LSTM": "CNN-LSTM",
@@ -68,36 +68,47 @@ def main():
 
     labels = json.loads(args.data_config.read_text(encoding="utf-8"))["classes"]
     matrices = load_matrices(args.evaluation_dir, labels)
-    short_labels = ["Normal", "DoS", "Mirai", "Scan", "MITM / ARP"]
+    short_labels = ["Normal", "DoS", "Mirai", "Scan", "MITM"]
     cmap = LinearSegmentedColormap.from_list(
         "academic_teal", ["#f4f7f8", "#d6e7e9", "#85b5b9", "#397e88", "#184551"]
     )
     sns.set_theme(style="white", context="paper", font="DejaVu Sans")
-    plt.rcParams.update({"font.size": 10, "axes.titleweight": "semibold"})
-    fig, axes = plt.subplots(2, 3, figsize=(16.8, 9.8))
-    fig.subplots_adjust(left=0.08, right=0.91, bottom=0.13, top=0.94,
-                        wspace=0.25, hspace=0.36)
+    # At a 16 cm report text width, this 11.7 in source is scaled by ~0.54.
+    # The smallest 16 pt source label therefore remains above 8 pt on the page.
+    plt.rcParams.update({"font.size": 16, "axes.titleweight": "semibold"})
+    fig, axes = plt.subplots(3, 2, figsize=(11.7, 15.5))
+    fig.subplots_adjust(left=0.11, right=0.88, bottom=0.08, top=0.96,
+                        wspace=0.18, hspace=0.48)
 
     for ax, (model, matrix) in zip(axes.flat, matrices.items()):
         row_percent = 100 * matrix / matrix.sum(axis=1, keepdims=True)
-        counts = np.array([[f"{value:,}" for value in row] for row in matrix])
+        # Compact high counts keep every cell readable when the whole 3x2
+        # figure is reduced to the report text width. Exact values remain in CSV.
+        counts = np.array([[
+            f"{value / 1000:.1f}k" if value >= 1000 else f"{value:,}"
+            for value in row
+        ] for row in matrix])
         sns.heatmap(row_percent, ax=ax, cmap=cmap, vmin=0, vmax=100,
                     annot=counts, fmt="", cbar=False, linewidths=0.8,
                     linecolor="#ffffff", square=True,
-                    annot_kws={"fontsize": 10.5, "fontweight": "medium"})
+                    annot_kws={"fontsize": 16, "fontweight": "medium"})
         for annotation, percent in zip(ax.texts, row_percent.flat):
             annotation.set_color("white" if percent >= 55 else "#263b46")
         accuracy = 100 * np.trace(matrix) / matrix.sum()
-        ax.set_title(f"{MODELS[model]}  |  {accuracy:.2f}%", pad=8, fontsize=12)
-        ax.set_xticklabels(short_labels, rotation=30, ha="right", rotation_mode="anchor")
+        ax.set_title(f"{MODELS[model]}  |  {accuracy:.2f}%", pad=12, fontsize=19)
+        ax.set_xticklabels(short_labels, rotation=28, ha="right", rotation_mode="anchor")
         ax.set_yticklabels(short_labels, rotation=0)
-        ax.tick_params(axis="both", length=0, labelsize=10)
-        ax.set_xlabel("Predicted class" if ax in axes[-1, :] else "", labelpad=5)
-        ax.set_ylabel("Actual class" if ax in axes[:, 0] else "", labelpad=6)
+        ax.tick_params(axis="both", length=0, labelsize=16)
+        ax.set_xlabel("")
+        ax.set_ylabel("")
 
-    cax = fig.add_axes((0.94, 0.19, 0.014, 0.62))
+    fig.supxlabel("Predicted class", y=0.018, fontsize=17)
+    fig.supylabel("Actual class", x=0.012, fontsize=17)
+    cax = fig.add_axes((0.92, 0.22, 0.022, 0.56))
     colorbar = fig.colorbar(ScalarMappable(norm=Normalize(0, 100), cmap=cmap), cax=cax)
-    colorbar.set_label("Share within actual class (%)", rotation=270, labelpad=17)
+    colorbar.set_label("Share within actual class (%)", rotation=270, labelpad=23,
+                       fontsize=16)
+    colorbar.ax.tick_params(labelsize=16)
     colorbar.outline.set_visible(False)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     path = args.output_dir / "rq1-confusion-matrices.png"
