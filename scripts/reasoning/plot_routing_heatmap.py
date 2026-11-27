@@ -62,8 +62,11 @@ def main() -> None:
         writer.writerows(records)
 
     sns.set_theme(style="white", context="paper", font="DejaVu Sans")
-    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.5))
-    fig.subplots_adjust(left=0.075, right=0.97, bottom=0.17, top=0.88, wspace=0.23)
+    # A 9.4 in source scaled to a 16 cm report width keeps 14 pt labels
+    # above 9 pt in the final document while fitting values within cells.
+    plt.rcParams.update({"font.size": 14})
+    fig, axes = plt.subplots(2, 1, figsize=(9.4, 8.2))
+    fig.subplots_adjust(left=0.13, right=0.88, bottom=0.10, top=0.94, hspace=0.56)
     panels = (
         (axes[0], calls, "LLM calls / original alerts (%)",
          ["#f4f7f8", "#d7e8ea", "#91bdc1", "#438592", "#205568"], 12),
@@ -77,12 +80,15 @@ def main() -> None:
                     xticklabels=[f"{value:.3g}" for value in thetas],
                     yticklabels=[f"{value:.2f}" for value in TAUS],
                     cbar_kws={"shrink": 0.82, "pad": 0.02, "label": "Percent"},
-                    annot_kws={"fontsize": 10, "fontweight": "medium"})
-        ax.set_title(title, fontsize=12, weight="semibold", pad=13)
-        ax.set_xlabel("θ · RF confidence cutoff", labelpad=9)
-        ax.set_ylabel("τ · anomaly cutoff", labelpad=9)
-        ax.tick_params(axis="both", length=0, labelsize=10)
+                    annot_kws={"fontsize": 14, "fontweight": "medium"})
+        ax.set_title(title, fontsize=16, weight="semibold", pad=10)
+        ax.set_xlabel("θ · RF confidence", labelpad=7, fontsize=14)
+        ax.set_ylabel("τ · anomaly cutoff", labelpad=7, fontsize=14)
+        ax.tick_params(axis="both", length=0, labelsize=14)
         ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+        colorbar = ax.collections[0].colorbar
+        colorbar.set_label("Percent", fontsize=14)
+        colorbar.ax.tick_params(labelsize=14)
         for label, value in zip(ax.texts, matrix.flat):
             label.set_color("white" if value > 0.55 * upper else "#263b46")
         chosen_i = TAUS.index(TAU)
