@@ -1,7 +1,7 @@
 """Real ESP32 -> TCP capture -> measured flow/context features -> RF -> alerts.
 
 Experimental extractor contract; baseline equivalence is NOT established.
-No CSV replay, synthetic features, forced predictions, or LLM calls.
+No synthetic features or forced predictions. Optional asynchronous LLM advice.
 """
 from __future__ import annotations
 
@@ -56,8 +56,17 @@ def main():
     parser.add_argument('--count', type=int, default=12)
     parser.add_argument('--pcap', type=Path, help='Re-extract an existing capture; no device commands')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--llm', action='store_true', help='Explain RF alerts with real Gemini API')
+    parser.add_argument('--llm-model', default='gemini-3.5-flash-lite')
+    parser.add_argument('--llm-max-calls', type=int, default=6)
     parser.add_argument('--wireshark', type=Path, default=Path('C:/Program Files/Wireshark'))
     args = parser.parse_args()
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if not 1 <= args.llm_max_calls <= 20:
+        parser.error('--llm-max-calls must be 1..20')
+    if args.llm and args.pcap:
+        parser.error('LLM demo requires live capture; omit --llm for PCAP verification')
     if not 1 <= args.count <= 100:
         parser.error('--count must be 1..100')
     if any(not 20 <= gap <= 10000 for gap in [args.normal_gap_ms, args.burst_gap_ms, args.probe_gap_ms, args.slow_gap_ms]):
@@ -116,6 +125,7 @@ def main():
     packet_count = 0
     packet_frames = set()
     flow_index = 0
+    reasoner = None
     start = time.time()
     pcap = args.pcap.resolve() if args.pcap else out / 'traffic.pcapng'
     capture_filter = f'host 192.168.4.1 and host {args.gateway_ip} and tcp portrange 18080-18104'
@@ -232,6 +242,8 @@ def main():
         print(f"{'ALERT' if record['triggered'] else 'NO_ALERT'} {flow_id} {scenario} "
               f"{first.src}:{first.sport} -> {first.dst}:{first.dport} "
               f"RF={detection.label} score={detection.anomaly_score:.4f}", flush=True)
+        if reasoner is not None:
+            reasoner.submit(record, measured)
 
     events = queue.Queue()
     def read_capture():
@@ -240,6 +252,12 @@ def main():
         events.put(None)
 
     try:
+        if args.llm:
+            if selected_context is not lab_context_v2 or not contract:
+                raise ValueError('LLM demo requires RF lab v2')
+            from scripts.demo.live_llm import AlertReasoner
+            reasoner = AlertReasoner(out, model=args.llm_model, max_calls=args.llm_max_calls)
+            print(f'LLM enabled: {args.llm_model}; max {args.llm_max_calls} calls; advice only', flush=True)
         if not args.pcap:
             import serial
             for port in [18080, 18101, 18102, 18103, 18104]:
@@ -310,6 +328,9 @@ def main():
         if not predictions:
             raise RuntimeError('No TCP flows captured; check Wi-Fi and firewall')
         assert sum(p['packets'] for p in predictions) == packet_count
+        if reasoner is not None:
+            print('Waiting for queued LLM explanations (RF capture has finished)...', flush=True)
+            reasoner.close()
         summary = dict(source='pcap_reextraction' if args.pcap else 'real_esp32_wifi',
                        extractor=VERSION, baseline_equivalence='unverified',
                        model_sha256=digest(model_path), pcap_sha256=digest(pcap),
@@ -330,6 +351,7 @@ def main():
                        scenarios=scenario_times, by_scenario={})
         summary['expected_http_requests'] = None if args.pcap else args.count * sum(s in ('normal', 'burst', 'multiservice') for s in args.scenarios)
         summary['http_delivery_complete'] = None if args.pcap else len(requests) == summary['expected_http_requests']
+        summary['llm'] = reasoner.summary() if reasoner is not None else {'enabled': False}
         summary['inference_ms_mean'] = sum(p['inference_ms'] for p in predictions) / len(predictions)
         summary['live_from_first_packet_ms_mean'] = None if args.pcap else sum(p['live_from_first_packet_ms'] for p in predictions) / len(predictions)
         for scenario in {p['scenario'] for p in predictions}:
@@ -344,7 +366,7 @@ def main():
             'Normal telemetry alerts are false positives; burst is a bounded load test, not proven DoS.',
             'RF labels are predictions, not proof of Mirai/ARP spoofing or attack success.',
             'PC is the collection endpoint and IDS gateway process; it is not forwarding third-party traffic.',
-            'No LLM, firewall mitigation, or baseline retraining is performed.',
+            'Optional LLM output is advice only; no firewall mitigation or baseline retraining is performed.',
             'The separate lab model, if selected, recognizes Normal versus PortScan only; burst and unavailable are benign lab controls.']
         (out / 'summary.json').write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary, indent=2), flush=True)
@@ -368,6 +390,8 @@ def main():
         (out / 'serial.json').write_text(json.dumps(serial_lines, indent=2))
         (out / 'requests.json').write_text(json.dumps(requests, indent=2))
         (out / 'scenarios.json').write_text(json.dumps(scenario_times, indent=2))
+        if reasoner is not None:
+            reasoner.close()
 
 
 if __name__ == '__main__':

@@ -14,6 +14,9 @@ firmware/back_WOL/
 .plot_deps
 
 .pytest_cache/
+API_key.md
+HUONG_DAN_QUAY_VIDEO_DEMO.md
+.env
 # Small frozen lab artifacts are shipped so the ESP32 demo runs after cloning.
 !models/experiments/esp32_lab_rf_v1/RandomForest.joblib
 !models/experiments/esp32_lab_rf_v2/RandomForest.joblib

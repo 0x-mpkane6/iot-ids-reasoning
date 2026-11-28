@@ -1,0 +1,12 @@
+{
+  "source": "saved_esp32_alert_reanalysis",
+  "capture_run": "reports\\esp32\\v2_test_01",
+  "model": "gemini-3.5-flash-lite",
+  "submitted": 1,
+  "successful": 1,
+  "errors": 0,
+  "skipped": 0,
+  "max_calls": 1,
+  "cooldown_seconds": 15,
+  "mitigation_executed": false
+}
