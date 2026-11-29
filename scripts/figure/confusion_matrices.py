@@ -1,4 +1,4 @@
-"""Plot one portrait 3x2 figure from saved test confusion matrices."""
+"""Plot one landscape 2x3 figure from saved test confusion matrices."""
 import argparse
 import json
 import os
@@ -73,42 +73,47 @@ def main():
         "academic_teal", ["#f4f7f8", "#d6e7e9", "#85b5b9", "#397e88", "#184551"]
     )
     sns.set_theme(style="white", context="paper", font="DejaVu Sans")
-    # At a 16 cm report text width, this 11.7 in source is scaled by ~0.54.
-    # The smallest 16 pt source label therefore remains above 8 pt on the page.
-    plt.rcParams.update({"font.size": 16, "axes.titleweight": "semibold"})
-    fig, axes = plt.subplots(3, 2, figsize=(11.7, 15.5))
-    fig.subplots_adjust(left=0.11, right=0.88, bottom=0.08, top=0.96,
-                        wspace=0.18, hspace=0.48)
+    # The figure keeps the 11.7 in width of the portrait version, so at a 16 cm
+    # report text width it is still scaled by ~0.54. A 13 pt source label
+    # therefore lands near 7 pt on the page, the floor for this figure family.
+    plt.rcParams.update({"font.size": 13, "axes.titleweight": "semibold"})
+    fig, axes = plt.subplots(2, 3, figsize=(11.7, 9.0))
+    fig.subplots_adjust(left=0.085, right=0.86, bottom=0.105, top=0.93,
+                        wspace=0.10, hspace=0.40)
 
     for ax, (model, matrix) in zip(axes.flat, matrices.items()):
         row_percent = 100 * matrix / matrix.sum(axis=1, keepdims=True)
-        # Compact high counts keep every cell readable when the whole 3x2
+        # Compact high counts keep every cell readable when the whole 2x3
         # figure is reduced to the report text width. Exact values remain in CSV.
         counts = np.array([[
             f"{value / 1000:.1f}k" if value >= 1000 else f"{value:,}"
             for value in row
         ] for row in matrix])
         sns.heatmap(row_percent, ax=ax, cmap=cmap, vmin=0, vmax=100,
-                    annot=counts, fmt="", cbar=False, linewidths=0.8,
+                    annot=counts, fmt="", cbar=False, linewidths=0.6,
                     linecolor="#ffffff", square=True,
-                    annot_kws={"fontsize": 16, "fontweight": "medium"})
+                    annot_kws={"fontsize": 13, "fontweight": "medium"})
         for annotation, percent in zip(ax.texts, row_percent.flat):
             annotation.set_color("white" if percent >= 55 else "#263b46")
         accuracy = 100 * np.trace(matrix) / matrix.sum()
-        ax.set_title(f"{MODELS[model]}  |  {accuracy:.2f}%", pad=12, fontsize=19)
+        ax.set_title(f"{MODELS[model]}  |  {accuracy:.2f}%", pad=9, fontsize=16)
         ax.set_xticklabels(short_labels, rotation=28, ha="right", rotation_mode="anchor")
         ax.set_yticklabels(short_labels, rotation=0)
-        ax.tick_params(axis="both", length=0, labelsize=16)
+        ax.tick_params(axis="both", length=0, labelsize=13)
+        # Only the first column carries class names; repeating them in columns
+        # 2-3 pushes them into the previous panel once the gap is this narrow.
+        if ax.get_subplotspec().colspan.start > 0:
+            ax.tick_params(labelleft=False)
         ax.set_xlabel("")
         ax.set_ylabel("")
 
-    fig.supxlabel("Predicted class", y=0.018, fontsize=17)
-    fig.supylabel("Actual class", x=0.012, fontsize=17)
-    cax = fig.add_axes((0.92, 0.22, 0.022, 0.56))
+    fig.supxlabel("Predicted class", y=0.028, fontsize=14)
+    fig.supylabel("Actual class", x=0.012, fontsize=14)
+    cax = fig.add_axes((0.875, 0.30, 0.012, 0.40))
     colorbar = fig.colorbar(ScalarMappable(norm=Normalize(0, 100), cmap=cmap), cax=cax)
-    colorbar.set_label("Share within actual class (%)", rotation=270, labelpad=23,
-                       fontsize=16)
-    colorbar.ax.tick_params(labelsize=16)
+    colorbar.set_label("Share within actual class (%)", rotation=270, labelpad=12,
+                       fontsize=13)
+    colorbar.ax.tick_params(labelsize=13)
     colorbar.outline.set_visible(False)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     path = args.output_dir / "rq1-confusion-matrices.png"
