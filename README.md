@@ -1,99 +1,71 @@
-# iot-ids-reasoning
+# TÁI HIỆN VÀ MỞ RỘNG PHƯƠNG PHÁP PHÁT HIỆN TẤN CÔNG MẠNG TRONG MÔI TRƯỜNG IOT BẰNG HỌC MÁY VÀ MÔ HÌNH NGÔN NGỮ LỚN
 
-Reproduction and extension of *Think Fast: Real-Time IoT Intrusion Reasoning Using IDS
-and LLMs at the Edge Gateway*. Two tiers: an ML detector that scores every flow, and an
-LLM tier that explains only the alerts a routing gate lets through.
+Đề tài tái hiện và mở rộng kiến trúc IDS--LLM của ThinkFast, gồm một tầng học máy phát hiện bất thường trên lưu lượng mạng và một tầng LLM bổ sung nhận định, mức độ nghiêm trọng và khuyến nghị cho cảnh báo. Repository được tổ chức theo ba phần chính: đánh giá sáu mô hình IDS trên IoTID20; khảo sát ngưỡng và chính sách chuyển tiếp cảnh báo nhằm giảm số lời gọi LLM; triển khai testbed ESP32--PC với mô hình Random Forest riêng, lưu bằng chứng cảnh báo và minh họa phân tích hậu kiểm bằng Gemini.
 
-## Layout
+## Cấu trúc repository
 
-| Path | Contents |
+| Thư mục/tệp | Nội dung |
 |---|---|
-| `dataset/` | IoTID20 reduced to 79 features, frozen train/validation/test indices, split report; the raw CSV is fetched separately |
-| `configs/` | One JSON per model, plus `baselines.lock.json` pinning the six frozen baselines |
-| `scripts/` | Data preparation, per-model train/evaluate entry points, audits, reasoning CLIs, figure and gateway scripts |
-| `models/` | `training.json` provenance per model; the two ESP32 lab RF bundles are committed, baseline weights stay local and are gitignored |
-| `evaluation/` | Per-model validation/test metrics, per-class reports, confusion matrices, curves, predictions |
-| `threshold-audit/` | Routing study: plan, baseline snapshot, theta selection, control checks |
-| `reasoning/` | Detector wrapper, prompt builder, LLM client, pipeline, mitigation, telemetry |
-| `reports/` | Reasoning runs, routing audit, ESP32 captures and model audits |
-| `firmware/` | ESP32 gateway and demo sketches |
-| `figures/` | Figures generated for the report |
-| `tests/` | pytest suite: frozen baselines, config lock, inference, lab models, reasoning |
+| `configs/` | Cấu hình dữ liệu, mô hình, reasoning và các khóa cấu hình baseline |
+| `dataset/` | Dữ liệu IoTID20 đã xử lý, chỉ số các tập train/validation/test và hướng dẫn tải dữ liệu thô |
+| `scripts/` | Script chuẩn bị dữ liệu, huấn luyện, đánh giá, reasoning, audit, vẽ hình và chạy gateway |
+| `models/` | Thông tin huấn luyện và các mô hình được lưu; trọng số baseline không được commit |
+| `evaluation/` | Kết quả validation/test, dự đoán, báo cáo theo lớp và ma trận nhầm lẫn |
+| `reasoning/` | Pipeline IDS--LLM, prompt, client API, telemetry và mitigation |
+| `threshold-audit/` | Chọn ngưỡng trên validation, kiểm chứng baseline và đánh giá routing |
+| `reports/` | Kết quả reasoning, routing audit và các lượt chạy testbed ESP32 |
+| `firmware/` | Firmware ESP32 cho gateway và chương trình demo |
+| `figures/` | Các hình được tạo cho báo cáo |
+| `tests/` | Kiểm thử cấu hình, suy luận, reasoning và mô hình testbed |
 
-## Three parts of the study
+## Tái lập kết quả
 
-### 1. Offline baselines
-
-Six models (DT, RF, KNN, CNN, LSTM, CNN-LSTM) are trained on the same 79-feature splits and
-scored on 46 194 held-out flows. RF leads with 98.55% accuracy and 97.57% macro-F1 and trains
-in ~194 s, against 1 018-1 368 s for the deep models. All six are frozen in
-`configs/baselines.lock.json`: `train_baselines.py` reuses a frozen model when its artifact is
-present, and `scripts/audit_baselines.py` re-verifies configs, checksums, splits and reloaded
-inference.
-
-The same tier feeds the LLM study: an alert is an anomaly score `1 - P(Normal) >= 0.70`, which
-gives 42 357 test alerts for the LLM tier to explain.
-
-### 2. Threshold and routing audit
-
-Sending every alert to an LLM is the cost problem the report measures. A second gate forwards
-an alert only when the RF probabilities are flat, `max(P_RF(class)) < theta`. Theta is selected
-on validation alone (4 117 of 42 344 alerts, 9.72%), then held fixed on test (4 202 of 42 357,
-9.92%). On test the gate keeps 616 of 640 RF errors, while an equal-size random sample keeps
-about 63 of 640. The study is retrospective and is labelled as such, not preregistered.
-
-### 3. ESP32 testbed
-
-The live tier runs on an ESP32 soft-AP with a host gateway, using a separate 10-feature
-Normal/PortScan model (`models/experiments/esp32_lab_rf_v2`) because lab traces do not carry the
-IoTID20 extractor fields. On the recorded runs: 0 of 90 benign flows alerted, 48 of 54 scan
-flows alerted, 6 of 6 scan episodes detected, 54 of 54 HTTP requests delivered. LLM output on
-testbed alerts is explanation only; suggested actions are never executed.
-
-## Reproduce
+### 1. Cài đặt môi trường
 
 ```powershell
 python -m pip install -r requirements.txt
-python scripts/train_baselines.py            # trains the baselines, reusing frozen ones when present
-python scripts/figure/confusion_matrices.py  # figures/rq1-confusion-matrices.png
-python threshold-audit/verify_baseline.py
-python scripts/reasoning/plot_routing_heatmap.py   # validation-only grid
-python threshold-audit/select_threshold.py         # freezes theta
 ```
 
-`scripts/prepare_iotid20.py` regenerates the splits and needs the raw CSV at the path set in
-`configs/iotid20.json`. Baseline weights are not committed, so a fresh clone can rebuild the
-figures and tables from the committed `evaluation/` artifacts without retraining, and needs a
-training run only to score new data. The routing scripts read saved RF predictions and saved LLM
-outputs; none of them retrains a model or calls an API.
+### 2. Baseline và phân tích routing
 
-## Reading the numbers
+```powershell
+python scripts/train_baselines.py
+python scripts/figure/confusion_matrices.py
+python threshold-audit/verify_baseline.py
+python scripts/reasoning/plot_routing_heatmap.py
+python threshold-audit/select_threshold.py
+```
 
-- Timings are batch totals divided by row count, not single-flow latency.
-- The RF scores are uncalibrated; the routing gate exploits their concentration near 1.0, not
-  their probability meaning.
-- Offline and testbed results come from different models and different data, so their F1 values
-  are not comparable side by side.
+`train_baselines.py` tái sử dụng mô hình đã đóng băng nếu có. Với bản clone mới, cần tải dữ liệu thô theo [hướng dẫn](dataset/raw/DOWNLOAD_IOTID20.md) và kiểm tra đường dẫn trong `configs/iotid20.json` để huấn luyện lại. Các script routing sử dụng dự đoán RF và phản hồi LLM đã lưu, không gọi lại API.
 
-## Live demo
+### 3. Demo trực tiếp trên testbed ESP32--PC
 
-Put a Gemini key in the git-ignored `API_key.md` (or set `GEMINI_API_KEY`), install
-`requirements-reasoning.txt` and `scripts/demo/requirements-gateway.txt`, then:
+Cài thêm dependency cho gateway và Gemini:
+
+```powershell
+python -m pip install -r scripts/demo/requirements-gateway.txt -r requirements-reasoning.txt
+```
+
+Đặt Gemini API key trong `API_key.md` hoặc biến môi trường `GEMINI_API_KEY`, kết nối ESP32 rồi chạy:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\CHAY_DEMO_LLM.ps1 -Count 8
 ```
 
-This makes one connectivity check and at most six background explanations using
-`gemini-3.5-flash-lite`; results land in `llm_results.jsonl`. Keep Internet on Ethernet/USB
-tethering while Wi-Fi is attached to the ESP32. Video-day commands are in
-[LENH_QUAY_VIDEO_DEMO.md](LENH_QUAY_VIDEO_DEMO.md).
+Cổng mặc định là `COM3`; có thể đổi bằng tham số `-Port`. Khi Wi-Fi của PC kết nối với ESP32, cần duy trì Internet qua Ethernet hoặc USB tethering để gọi Gemini. Chi tiết các lệnh và cách đọc kết quả nằm trong [LENH_QUAY_VIDEO_DEMO.md](LENH_QUAY_VIDEO_DEMO.md).
 
-## Further reading
+## Video demo
 
-- [reasoning/README.md](reasoning/README.md) - pipeline, prompts, providers
-- [reports/README.md](reports/README.md) - LLM run results and summaries
-- [scripts/README.md](scripts/README.md) - training configs and evaluation artifacts
-- [configs/README.md](configs/README.md) - hyperparameter provenance
-- [threshold-audit/results.md](threshold-audit/results.md) - routing findings
-- [reports/esp32/README.md](reports/esp32/README.md) and [ESP32_RESULTS.md](ESP32_RESULTS.md) - testbed runs
+[Xem video demo testbed ESP32--PC trên Google Drive](https://drive.google.com/drive/folders/1UCCTxAtwCXm89Gee3IvQpz4kyuq2amQB)
+
+Thư mục gồm hai video:
+
+- **Demo đầy đủ:** toàn bộ tám kịch bản thử nghiệm trên testbed.
+- **Demo nhanh:** hai kịch bản tiêu biểu.
+
+## Tài liệu kết quả
+
+- [Kết quả testbed ESP32](ESP32_RESULTS.md)
+- [Kết quả phân tích routing](threshold-audit/results.md)
+- [Tổng hợp các báo cáo thực nghiệm](reports/README.md)
+- [Hướng dẫn các script](scripts/README.md)
