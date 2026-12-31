@@ -2,6 +2,8 @@
 
 Đề tài tái hiện và mở rộng kiến trúc IDS--LLM của ThinkFast, gồm một tầng học máy phát hiện bất thường trên lưu lượng mạng và một tầng LLM bổ sung nhận định, mức độ nghiêm trọng và khuyến nghị cho cảnh báo. Repository được tổ chức theo ba phần chính: đánh giá sáu mô hình IDS trên IoTID20; khảo sát ngưỡng và chính sách chuyển tiếp cảnh báo nhằm giảm số lời gọi LLM; triển khai testbed ESP32--PC với mô hình Random Forest riêng, lưu bằng chứng cảnh báo và minh họa phân tích hậu kiểm bằng Gemini.
 
+***Môn học:** NT204 - Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập*
+
 ## Cấu trúc repository
 
 | Thư mục/tệp | Nội dung |
